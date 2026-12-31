@@ -263,7 +263,7 @@ export const careers: CareerEntry[] = [
     startDate: new Date(2026, 6),
     title: 'IVS SPIKATHON 優勝',
     organization: 'IVS',
-    description: 'IVS 2026にてSPIKATHON優勝',
+    description: 'IVS 2026にてチーム「AIer」でSPIKATHON優勝',
     category: 'award',
   },
   {
@@ -310,7 +310,7 @@ export const careers: CareerEntry[] = [
     startDate: new Date(2025, 5),
     title: 'Tongali ビジネスプランコンテスト2025 SMBC日興証券賞',
     organization: 'Tongali',
-    description: '「ハッカソン支援エージェント」で準決勝・決勝に進出',
+    description: '「ハッカソン支援エージェント」（チーム「Plannect」）で準決勝・決勝に進出',
     category: 'award',
   },
   {

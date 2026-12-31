@@ -64,7 +64,7 @@ export const products: Product[] = [
   },
   {
     name: 'ハッカソン支援エージェント',
-    description: 'アイデア出しから技術選定、進行管理まで、ハッカソンの参加者に伴走するAIエージェント。',
+    description: 'アイデア出しから技術選定、進行管理まで、ハッカソンの参加者に伴走するAIエージェント。チーム「Plannect」で開発しました。',
     awards: ['Tongali ビジネスプランコンテスト2025 SMBC日興証券賞', '100program 優秀AI賞', '技育展 2025 決勝進出'],
     githubUrl: 'https://github.com/vyuma/hackson_support_agent',
   },
