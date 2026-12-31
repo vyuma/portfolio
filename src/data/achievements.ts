@@ -1300,6 +1300,26 @@ export const achievements: Achievement[] = [
     results: '',
   },
   {
+    id: 560,
+    date: new Date(2026, 10),
+    title: 'GMO DESIGN AWARD 2026',
+    description: '「PiiiN」がプロダクト部門の一次審査を通過し、入選しました。最終結果は2027年2月に発表されます。',
+    urlDescription: ['入選作品'],
+    url: ['https://gmo-design-award.com/'],
+    tags: ['award'],
+    results: '入選',
+  },
+  {
+    id: 561,
+    date: new Date(2026, 9),
+    title: 'DevFest Kansai 出場',
+    description: '',
+    urlDescription: [],
+    url: [],
+    tags: ['hackathon'],
+    results: '',
+  },
+  {
     id: 558,
     date: new Date(2026, 11),
     title: '未踏 合同PMミーティング',
@@ -1323,10 +1343,10 @@ export const achievements: Achievement[] = [
 
 export type AchievementKind = 'award' | 'selected' | 'activity';
 
-/** results の文言から、受賞 / 採択・修了 / 活動 を判定する */
+/** results の文言（採択は題名も）から、受賞 / 採択・修了 / 活動 を判定する */
 export function kindOf(a: Achievement): AchievementKind {
-  if (/賞|優勝|グランプリ|冠|位|MVP|顕彰/.test(a.results)) return 'award';
-  if (/採択|選出|認定|合格|修了|取得|通過|進出/.test(a.results)) return 'selected';
+  if (/賞|優勝|グランプリ|入選|冠|位|MVP|顕彰/.test(a.results)) return 'award';
+  if (/採択|選出|認定|合格|修了|取得|通過|進出/.test(a.results) || /採択/.test(a.title)) return 'selected';
   return 'activity';
 }
 

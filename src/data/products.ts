@@ -23,7 +23,7 @@ export const products: Product[] = [
   {
     name: 'PiiiN',
     description: '背筋を伸ばすと「ピーン」と鳴り、ピンアナゴが集まる姿勢改善アプリ。Web、macOS、Windows、iPhoneで動きます。',
-    awards: ['技育展 2026 準優勝・CyberAgent賞・Works Human Intelligence賞', 'Hack-1グランプリ 2026 オンライン枠 グランプリ・オーディエンス賞', 'グッドデザイン・ニューホープ賞 入選', '技育博 2026 vol.2 CARTA HOLDINGS賞', 'GMOデザインアワード 入選'],
+    awards: ['技育展 2026 準優勝・CyberAgent賞・Works Human Intelligence賞', 'Hack-1グランプリ 2026 オンライン枠 グランプリ・オーディエンス賞', 'グッドデザイン・ニューホープ賞 入選', '技育博 2026 vol.2 CARTA HOLDINGS賞', 'GMO DESIGN AWARD 2026 入選'],
     image: piiin,
     url: 'https://www.piiin.app/',
     githubUrl: 'https://github.com/vyuma/posture-app',
@@ -32,7 +32,7 @@ export const products: Product[] = [
   {
     name: 'Poietra',
     description: 'AIへの指示と手作業の編集を行き来しながら、友人と同じ画面で動画を作れるモーションスタジオ。',
-    awards: ['OpenAI Codex Student Builder Fest 2026 優勝', 'U-22プログラミング・コンテスト 経済産業省\u200b商務情報政策局長賞', 'DevFest ハッカソン 優勝'],
+    awards: ['OpenAI Codex Student Builder Fest 2026 優勝', 'U-22プログラミング・コンテスト 経済産業省\u200b商務情報政策局長賞'],
     image: poietra,
     matted: true,
     url: 'https://poietra.com',

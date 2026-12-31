@@ -14,7 +14,7 @@ const { product, large = false } = Astro.props;
 <article class:list={['tile', { large }]}>
   {product.image && (
     <a class:list={['shot', { matted: product.matted }]} href={product.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-      <Image src={product.image} alt={`${product.name}の画面`} widths={[480, 800, 1200]} sizes={large ? '(min-width: 900px) 660px, 100vw' : '(min-width: 900px) 370px, 100vw'} />
+      <Image src={product.image} alt={`${product.name}の画面`} widths={[480, 720, 960, 1200]} quality={70} sizes={large ? '(min-width: 900px) 660px, calc(100vw - 2.5rem)' : '(min-width: 900px) 370px, calc(100vw - 2.5rem)'} />
     </a>
   )}
   <div class="body">

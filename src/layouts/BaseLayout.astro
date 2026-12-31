@@ -43,7 +43,7 @@ const jsonLd = JSON.stringify({
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     {import.meta.env.DEV
-      ? <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet" />
+      ? <Fragment set:html={[400, 500].map(w => `<link rel="preload" href="/dev-fonts/${w}.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"IBM Plex Sans JP";font-weight:${w};font-display:optional;src:url(/dev-fonts/${w}.woff2) format("woff2")}</style>`).join('')} />
       : <meta name="site-fonts" />}
     <title>{pageTitle}</title>
     <link rel="alternate" type="application/rss+xml" title="坊田裕磨（やづや）のブログ" href="/rss.xml" />

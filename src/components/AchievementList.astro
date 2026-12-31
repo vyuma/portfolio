@@ -7,6 +7,8 @@ const kinds: Record<AchievementKind, string> = {
   activity: '登壇・活動',
 };
 
+// 最初に見せる種類。HTMLの時点で絞っておき、開いた直後に画面がずれるのを防ぐ
+const FIRST: AchievementKind = 'award';
 const items = [...achievements]
   .sort((a, b) => b.date.getTime() - a.date.getTime())
   .map(a => ({ ...a, kind: kindOf(a) }));
@@ -21,11 +23,11 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
 </div>
 
 {years.map(year => (
-  <section class="year" data-year>
+  <section class="year" data-year hidden={!items.some(i => i.date.getFullYear() === year && i.kind === FIRST)}>
     <h2>{year}</h2>
     <ul>
       {items.filter(i => i.date.getFullYear() === year).map(item => (
-        <li data-kind={item.kind}>
+        <li data-kind={item.kind} hidden={item.kind !== FIRST}>
           <time datetime={`${year}-${String(item.date.getMonth() + 1).padStart(2, '0')}`}>{item.date.getMonth() + 1}月</time>
           <div>
             <h3>{item.title}</h3>
@@ -46,6 +48,8 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
   </section>
 ))}
 
+<noscript><style is:inline>.year[hidden], .year li[hidden] { display: grid !important; }</style></noscript>
+
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 
@@ -63,7 +67,6 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
   }
 
   buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter!)));
-  apply('award');
 </script>
 
 <style>
