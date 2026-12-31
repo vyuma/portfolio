@@ -28,6 +28,7 @@ const readingMinutes = Math.max(1, Math.round((post.body ?? '').length / 500));
 ---
 <BaseLayout pageTitle={`${post.data.title} | 坊田裕磨（やづや）`}
   description={post.data.description}
+  ogType="article"
   crumbs={[['ブログ', '/blog/'], [post.data.title, `/blog/${post.id}/`]]}
   schema={[blogPosting(Astro.site!, `/blog/${post.id}/`, post.data)]}>
   <article class="post">

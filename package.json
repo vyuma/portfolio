@@ -17,6 +17,8 @@
     "preact": "^10.26.2"
   },
   "devDependencies": {
+    "@ibm/plex-sans-jp": "^3.0.0",
+    "subset-font": "^2.10.0",
     "wrangler": "^4.177.0"
   }
 }

@@ -14,12 +14,12 @@ const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
 <div class="food-card">
   {food.imageUrl && (
     <div class="food-image">
-      <Image src={food.imageUrl} alt={food.name} width={800} widths={[400, 640, 800]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" quality={70} loading={eager ? 'eager' : 'lazy'} />
+      <Image src={food.imageUrl} alt={food.name} width={800} widths={[400, 640, 800]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" quality={70} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
     </div>
   )}
   <div class="food-body">
     <div class="food-header">
-      <h3 class="food-name">{food.name}</h3>
+      <h2 class="food-name">{food.name}</h2>
       <span class="food-category">{food.category}</span>
     </div>
     {rating > 0 && (
