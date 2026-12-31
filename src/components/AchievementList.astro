@@ -1,25 +1,35 @@
 ---
 import { achievements, kindOf, type AchievementKind } from '../data/achievements';
+import { month, useLang } from '../i18n';
+import { achievementsEn } from '../i18n/achievements.en';
+
+const { en, l, t } = useLang(Astro.url);
 
 const kinds: Record<AchievementKind, string> = {
-  award: '受賞',
-  selected: '採択・修了',
-  activity: '登壇・活動',
+  award: l('受賞', 'Awards'),
+  selected: l('採択・修了', 'Programs'),
+  activity: l('登壇・活動', 'Talks & activities'),
 };
 
 // 最初に見せる種類。HTMLの時点で絞っておき、開いた直後に画面がずれるのを防ぐ
 const FIRST: AchievementKind = 'award';
 const items = [...achievements]
   .sort((a, b) => b.date.getTime() - a.date.getTime())
-  .map(a => ({ ...a, kind: kindOf(a) }));
+  .map(a => ({ ...a, kind: kindOf(a) }))
+  .map(a => {
+    if (!en) return a;
+    const tr = achievementsEn[a.id];
+    if (!tr) console.warn(`[英訳なし] 実績 ${a.id} ${a.title}`);
+    return tr ? { ...a, title: tr[0], description: tr[1] ?? '', results: tr[2] ?? '' } : a;
+  });
 const years = [...new Set(items.map(i => i.date.getFullYear()))];
 const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
 ---
-<div class="filters" role="group" aria-label="種類で絞り込む">
-  <button type="button" data-filter="award" aria-pressed="true">受賞 {count('award')}</button>
-  <button type="button" data-filter="selected" aria-pressed="false">採択・修了 {count('selected')}</button>
-  <button type="button" data-filter="activity" aria-pressed="false">登壇・活動 {count('activity')}</button>
-  <button type="button" data-filter="all" aria-pressed="false">すべて {items.length}</button>
+<div class="filters" role="group" aria-label={l('種類で絞り込む', 'Filter by type')}>
+  <button type="button" data-filter="award" aria-pressed="true">{kinds.award} {count('award')}</button>
+  <button type="button" data-filter="selected" aria-pressed="false">{kinds.selected} {count('selected')}</button>
+  <button type="button" data-filter="activity" aria-pressed="false">{kinds.activity} {count('activity')}</button>
+  <button type="button" data-filter="all" aria-pressed="false">{l('すべて', 'All')} {items.length}</button>
 </div>
 
 {years.map(year => (
@@ -28,7 +38,7 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
     <ul>
       {items.filter(i => i.date.getFullYear() === year).map(item => (
         <li data-kind={item.kind} hidden={item.kind !== FIRST}>
-          <time datetime={`${year}-${String(item.date.getMonth() + 1).padStart(2, '0')}`}>{item.date.getMonth() + 1}月</time>
+          <time datetime={`${year}-${String(item.date.getMonth() + 1).padStart(2, '0')}`}>{l(`${item.date.getMonth() + 1}月`, month(item.date.getMonth()))}</time>
           <div>
             <h3>{item.title}</h3>
             {item.results && <p class="result">{item.results}</p>}
@@ -36,7 +46,7 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
             {item.urlDescription.length > 0 && (
               <p class="links">
                 {item.urlDescription.map((label, i) => (
-                  <a class="text-link" href={item.url[i]} target="_blank" rel="noopener noreferrer">{label}</a>
+                  <a class="text-link" href={item.url[i]} target="_blank" rel="noopener noreferrer">{t(label)}</a>
                 ))}
               </p>
             )}

@@ -3,12 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { achievements } from '../data/achievements';
 import AchievementList from '../components/AchievementList.astro';
+import { useLang } from '../i18n';
+
+const { l } = useLang(Astro.url);
 ---
-<BaseLayout pageTitle="受賞・登壇実績 | 坊田裕磨（やづや）"
-  description={`坊田裕磨（やづや）の受賞、採択、登壇の一覧（${achievements.length}件）。OpenAI Codex Student Builder Fest優勝、U-22プログラミング・コンテスト入賞、未踏アドバンスト採択などを年ごとに掲載しています。`}
-  crumbs={[['受賞・登壇実績', '/achievements/']]}
+<BaseLayout pageTitle={l('受賞・登壇実績 | 坊田裕磨（やづや）', 'Awards and talks | Yuma Boda (yaduya)')}
+  description={l(
+    `坊田裕磨（やづや）の受賞、採択、登壇の一覧（${achievements.length}件）。OpenAI Codex Student Builder Fest優勝、U-22プログラミング・コンテスト入賞、未踏アドバンスト採択などを年ごとに掲載しています。`,
+    `${achievements.length} awards, programs and talks by Yuma Boda (yaduya), including 1st place at OpenAI Codex Student Builder Fest and selection for MITOU Advanced.`,
+  )}
+  crumbs={[[l('受賞・登壇実績', 'Awards and talks'), '/achievements/']]}
   fullWidth>
-  <PageHero title="受賞・登壇実績" subtitle="2022年からの受賞、採択、登壇、活動の記録です。" />
+  <PageHero title={l('受賞・登壇実績', 'Awards and talks')} subtitle={l('2022年からの受賞、採択、登壇、活動の記録です。', 'Awards, programs, talks and activities since 2022. Most links lead to pages in Japanese.')} />
   <div class="container">
     <AchievementList />
   </div>

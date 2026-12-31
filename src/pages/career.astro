@@ -3,18 +3,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
 import { profile } from '../data/profile';
+import { useLang } from '../i18n';
+
+const { l, t } = useLang(Astro.url);
 ---
-<BaseLayout pageTitle="経歴・プロフィール | 坊田裕磨（やづや）"
-  description="坊田裕磨（やづや）のプロフィールと経歴。名古屋大学 理学部物理学科から大学院 医学系研究科へ進み、研究と並行して開発と起業活動をしています。学業、役職、インターン、所属をまとめています。"
-  crumbs={[['経歴・プロフィール', '/career/']]}
+<BaseLayout pageTitle={l('経歴・プロフィール | 坊田裕磨（やづや）', 'Career and profile | Yuma Boda (yaduya)')}
+  description={l(
+    '坊田裕磨（やづや）のプロフィールと経歴。名古屋大学 理学部物理学科から大学院 医学系研究科へ進み、研究と並行して開発と起業活動をしています。学業、役職、インターン、所属をまとめています。',
+    'Profile and career of Yuma Boda (yaduya), who moved from physics to medicine at Nagoya University, and builds products and startups alongside research.',
+  )}
+  crumbs={[[l('経歴・プロフィール', 'Career and profile'), '/career/']]}
   fullWidth>
-  <PageHero title="経歴・プロフィール" subtitle="物理学から医学へ。学業、役職、インターン、受賞の歩みです。" />
-  <p class="container summary">{profile.summary}</p>
+  <PageHero title={l('経歴・プロフィール', 'Career and profile')} subtitle={l('物理学から医学へ。学業、役職、インターン、受賞の歩みです。', 'From physics to medicine: studies, roles, internships and awards.')} />
+  <p class="container summary">{t(profile.summary)}</p>
   <div class="container layout">
     <CareerTimeline />
     <aside>
-      <h2>所属とコミュニティ</h2>
-      <ul>{profile.organizations.map(o => <li>{o}</li>)}</ul>
+      <h2>{l('所属とコミュニティ', 'Communities')}</h2>
+      <ul>{profile.organizations.map(o => <li>{t(o)}</li>)}</ul>
     </aside>
   </div>
 </BaseLayout>

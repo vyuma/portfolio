@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { useLang } from '../i18n';
 import type { FoodPlace } from '../data/foods';
 
 interface Props {
@@ -8,28 +9,29 @@ interface Props {
   eager?: boolean;
 }
 
+const { l, t } = useLang(Astro.url);
 const { food, eager = false } = Astro.props;
 const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
 ---
 <div class="food-card">
   {food.imageUrl && (
     <div class="food-image">
-      <Image src={food.imageUrl} alt={food.name} width={800} height={450} fit="cover" widths={[400, 560, 720, 800]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, calc(100vw - 2.5rem)" quality={60} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+      <Image src={food.imageUrl} alt={t(food.name)} width={800} height={450} fit="cover" widths={[400, 560, 720, 800]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, calc(100vw - 2.5rem)" quality={60} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
     </div>
   )}
   <div class="food-body">
     <div class="food-header">
-      <h2 class="food-name">{food.name}</h2>
-      <span class="food-category">{food.category}</span>
+      <h2 class="food-name">{t(food.name)}</h2>
+      <span class="food-category">{t(food.category)}</span>
     </div>
     {rating > 0 && (
-      <div class="food-rating" aria-label={`${rating}点（5点満点）`}>
+      <div class="food-rating" aria-label={l(`${rating}点（5点満点）`, `${rating} out of 5`)}>
         {Array.from({ length: 5 }).map((_, i) => (
           <span class={i < rating ? 'star filled' : 'star'}>&#9733;</span>
         ))}
       </div>
     )}
-    <p class="food-comment">{food.comment}</p>
+    <p class="food-comment">{t(food.comment)}</p>
     <div class="food-links">
       <a href={food.mapUrl} target="_blank" rel="noopener noreferrer" class="food-link">
         Google Maps

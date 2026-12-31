@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import OpenButton from './OpenButton.astro';
+import { useLang } from '../i18n';
 import type { Product } from '../data/products';
 
 interface Props {
@@ -9,27 +10,28 @@ interface Props {
   large?: boolean;
 }
 
+const { l, t } = useLang(Astro.url);
 const { product, large = false } = Astro.props;
 ---
 <article class:list={['tile', { large }]}>
   {product.image && (
     <a class:list={['shot', { matted: product.matted }]} href={product.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-      <Image src={product.image} alt={`${product.name}の画面`} widths={[480, 720, 960, 1200]} quality={70} sizes={large ? '(min-width: 900px) 660px, calc(100vw - 2.5rem)' : '(min-width: 900px) 370px, calc(100vw - 2.5rem)'} />
+      <Image src={product.image} alt={l(`${product.name}の画面`, `Screenshot of ${t(product.name)}`)} widths={[480, 720, 960, 1200]} quality={70} sizes={large ? '(min-width: 900px) 660px, calc(100vw - 2.5rem)' : '(min-width: 900px) 370px, calc(100vw - 2.5rem)'} />
     </a>
   )}
   <div class="body">
     <h3>
-      {product.name}
-      {product.role && <span class="role">{product.role}</span>}
+      {t(product.name)}
+      {product.role && <span class="role">{t(product.role)}</span>}
     </h3>
-    <p>{product.description}</p>
+    <p>{t(product.description)}</p>
     {product.awards.length > 0 && (
-      <ul class="awards">{product.awards.map(a => <li>{a}</li>)}</ul>
+      <ul class="awards">{product.awards.map(a => <li>{t(a)}</li>)}</ul>
     )}
     {(product.url || product.githubUrl) && (
       <p class="links">
-        {product.url && <OpenButton href={product.url} label={`${product.name}を開く`} small />}
-        {product.githubUrl && <OpenButton href={product.githubUrl} label="GitHubを開く" small quiet />}
+        {product.url && <OpenButton href={product.url} label={l(`${product.name}を開く`, `Open ${t(product.name)}`)} small />}
+        {product.githubUrl && <OpenButton href={product.githubUrl} label={l('GitHubを開く', 'Open GitHub')} small quiet />}
       </p>
     )}
   </div>

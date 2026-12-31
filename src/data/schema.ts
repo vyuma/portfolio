@@ -12,22 +12,23 @@ export const highlightText = (h: Highlight) => {
   return clean(`${y}年${m}月 ${h.event} ${h.result}${h.product ? `（${h.product}）` : ''}`);
 };
 
-const awards = highlightGroups
+const awardItems = highlightGroups
   .flatMap(g => g.items)
-  .filter(h => /賞|優勝|グランプリ|顕彰|位|1st|Award/.test(h.result + h.event) && !/^採択|^国内プログラム採択/.test(h.result))
-  .map(highlightText);
+  .filter(h => /賞|優勝|グランプリ|顕彰|位|1st|Award/.test(h.result + h.event) && !/^採択|^国内プログラム採択/.test(h.result));
 
 const personRef = (site: URL) => ({ '@type': 'Person', '@id': abs('/#person', site), name: profile.name, url: site.href });
 
-export const person = (site: URL) => ({
+/** t を渡すと英語になる */
+export const person = (site: URL, t?: (s: string) => string) => ({
   ...personRef(site),
-  alternateName: profile.alternateNames,
-  description: profile.summary,
-  jobTitle: 'フルスタックエンジニア',
-  affiliation: { '@type': 'CollegeOrUniversity', name: '名古屋大学大学院 医学系研究科' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: '名古屋大学 理学部物理学科' },
-  knowsAbout: profile.interests,
-  award: awards,
+  ...(t && { name: profile.nameEn }),
+  alternateName: t ? [profile.name, 'yaduya', 'やづや', 'bodayuma'] : profile.alternateNames,
+  description: t ? t(profile.summary) : profile.summary,
+  jobTitle: t ? 'Full-stack engineer' : 'フルスタックエンジニア',
+  affiliation: { '@type': 'CollegeOrUniversity', name: t ? 'Graduate School of Medicine, Nagoya University' : '名古屋大学大学院 医学系研究科' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: t ? 'Department of Physics, Nagoya University' : '名古屋大学 理学部物理学科' },
+  knowsAbout: t ? profile.interests.map(t) : profile.interests,
+  award: t ? awardItems.map(h => `${h.date} ${t(h.event)}: ${t(h.result)}`) : awardItems.map(highlightText),
   sameAs: socials.map(s => s.url),
 });
 
@@ -37,13 +38,13 @@ export const website = (site: URL) => ({
   url: site.href,
   name: '坊田 裕磨（やづや）',
   alternateName: ['やづや', 'bodayuma'],
-  inLanguage: 'ja',
+  inLanguage: ['ja', 'en'],
   publisher: { '@id': abs('/#person', site) },
 });
 
-export const breadcrumb = (site: URL, ...items: [name: string, path: string][]) => ({
+export const breadcrumb = (site: URL, home: string, homePath: string, ...items: [name: string, path: string][]) => ({
   '@type': 'BreadcrumbList',
-  itemListElement: [['トップ', '/'] as [string, string], ...items].map(([name, path], i) => ({
+  itemListElement: [[home, homePath] as [string, string], ...items].map(([name, path], i) => ({
     '@type': 'ListItem', position: i + 1, name, item: abs(path, site),
   })),
 });
@@ -55,19 +56,19 @@ const geneon: Product = {
   url: 'https://geneon.ai',
 };
 
-export const productList = (site: URL) => ({
+export const productList = (site: URL, t: (s: string) => string = clean) => ({
   '@type': 'ItemList',
-  name: '坊田裕磨の開発プロダクト',
+  name: t('開発プロダクト'),
   itemListElement: [geneon, ...products].map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     item: {
       '@type': 'CreativeWork',
-      name: p.name,
-      description: p.description,
+      name: t(p.name),
+      description: t(p.description),
       ...(p.url && { url: p.url }),
       ...(p.githubUrl && { sameAs: p.githubUrl }),
-      ...(p.awards.length && { award: p.awards.map(clean) }),
+      ...(p.awards.length && { award: p.awards.map(t) }),
       contributor: { '@id': abs('/#person', site) },
     },
   })),

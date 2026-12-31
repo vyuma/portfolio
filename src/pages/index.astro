@@ -7,26 +7,29 @@ import { products } from '../data/products';
 import { achievements, highlightGroups } from '../data/achievements';
 import { profile } from '../data/profile';
 import mitou from '../assets/mitou-advanced.png';
+import { useLang } from '../i18n';
+
+const { en, l, t, to } = useLang(Astro.url);
 
 const shown = products.filter(p => p.image);
 const story = [
-  { when: '2022年から2026年', title: '物理学', text: '名古屋大学 理学部物理学科。計算生物物理研究室で、生物物理学を研究しました。' },
-  { when: '2026年から', title: '医学', text: '名古屋大学大学院 医学系研究科 修士1年。データ駆動生物学研究室で、意思決定系の研究をしています。' },
+  { when: l('2022年から2026年', '2022 to 2026'), title: l('物理学', 'Physics'), text: l('名古屋大学 理学部物理学科。計算生物物理研究室で、生物物理学を研究しました。', 'Department of Physics, Nagoya University. I studied biophysics in the computational biophysics lab.') },
+  { when: l('2026年から', 'Since 2026'), title: l('医学', 'Medicine'), text: l('名古屋大学大学院 医学系研究科 修士1年。データ駆動生物学研究室で、意思決定系の研究をしています。', 'First-year master\'s student at the Graduate School of Medicine, Nagoya University. I study decision-making in a data-driven biology lab.') },
   {
-    when: '2026年6月 採択',
-    title: '未踏アドバンスト',
+    when: l('2026年6月 採択', 'Selected June 2026'),
+    title: l('未踏アドバンスト', 'MITOU Advanced'),
     logo: mitou,
-    text: '未踏アドバンスト事業のイノベータ。高周波回路をAIで自動設計する「Geneon」を、3人チームの機械学習エンジニアとして開発しています。応募206件から17件の採択です。',
+    text: l('未踏アドバンスト事業のイノベータ。高周波回路をAIで自動設計する「Geneon」を、3人チームの機械学習エンジニアとして開発しています。応募206件から17件の採択です。', 'Innovator in MITOU Advanced, a Japanese government-backed program for IT talent run by IPA. I am the machine learning engineer in a team of three building Geneon, which designs high-frequency circuits with AI. 17 of 206 applications were selected.'),
     links: [
-      { label: 'Geneonを開く', url: 'https://geneon.ai' },
-      { label: 'IPAのプロジェクト概要を開く', url: 'https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html' },
+      { label: l('Geneonの詳細', 'About Geneon'), url: 'https://geneon.ai' },
+      { label: l('IPAのプロジェクト概要を開く', 'Project summary by IPA (Japanese)'), url: 'https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html' },
     ],
   },
   {
-    when: '2025年から',
-    title: 'ビジネス',
-    text: '名大アントレ部「NueStar」の代表。東海地区の大学による起業家育成プロジェクト「Tongali」では、代表を務める物理学習サービス「Physiquest」でアイディアピッチコンテスト3冠、インド研修のピッチコンテスト1位を獲得しました。ビジネスプランコンテストは2年続けて決勝に進んでいます。',
-    links: [{ label: '実績を見る', url: '#business' }],
+    when: l('2025年から', 'Since 2025'),
+    title: l('ビジネス', 'Business'),
+    text: l('名大アントレ部「NueStar」の代表。東海地区の大学による起業家育成プロジェクト「Tongali」では、代表を務める物理学習サービス「Physiquest」でアイディアピッチコンテスト3冠、インド研修のピッチコンテスト1位を獲得しました。ビジネスプランコンテストは2年続けて決勝に進んでいます。', 'I lead NueStar, the entrepreneurship club at Nagoya University. In Tongali, a startup program run by universities in the Tokai region, my physics service Physiquest won three awards at the idea pitch contest and 1st place in the India training pitch contest. I have also reached the business plan contest final two years in a row.'),
+    links: [{ label: l('実績を見る', 'See results'), url: '#business' }],
   },
 ];
 // 作品ごとの光。左上は白く抜いて文字を読みやすくする
@@ -38,18 +41,20 @@ const tones = [
   ['#8fb8ff', '#6fe0f5', '#b6b3ff'],
 ];
 ---
-<BaseLayout fullWidth schema={[{ '@type': 'ProfilePage', url: Astro.site!.href, inLanguage: 'ja', mainEntity: { '@id': new URL('/#person', Astro.site).href } }]}>
+<BaseLayout fullWidth schema={[{ '@type': 'ProfilePage', url: new URL(to('/'), Astro.site).href, inLanguage: l('ja', 'en'), mainEntity: { '@id': new URL('/#person', Astro.site).href } }]}>
   <section class="hero">
     <canvas class="light" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1>{profile.name}<span>{profile.handle}</span></h1>
-      <p>フルスタックエンジニア<br />医学系の研究をしながら<br class="wide" />ビジネスとエンジニアリングとアカデミアの間で、<br class="wide" />プロダクトをつくっています。</p>
+      <h1>{t(profile.name)}<span>{t(profile.handle)}</span></h1>
+      {en
+        ? <p>Full-stack engineer<br />building products between<br class="wide" /> business, engineering and academia,<br class="wide" /> alongside medical research.</p>
+        : <p>フルスタックエンジニア<br />医学系の研究をしながら<br class="wide" />ビジネスとエンジニアリングとアカデミアの間で、<br class="wide" />プロダクトをつくっています。</p>}
       <Social />
     </div>
-    <a class="cue" href="#story" aria-label="下へスクロール"><span class="track" aria-hidden="true"></span></a>
+    <a class="cue" href="#story" aria-label={l('下へスクロール', 'Scroll down')}><span class="track" aria-hidden="true"></span></a>
   </section>
 
-  <section class="story wrap" id="story" aria-label="経歴">
+  <section class="story wrap" id="story" aria-label={l('経歴', 'Career')}>
     {story.map(s => (
       <div class="beat">
         <h2>{s.logo ? <Image class="logo" src={s.logo} alt={s.title} /> : s.title}</h2>
@@ -62,17 +67,17 @@ const tones = [
     ))}
   </section>
 
-  <section class="products" id="products" aria-label="プロダクト">
+  <section class="products" id="products" aria-label={l('プロダクト', 'Products')}>
     {shown.map((p, i) => (
       <article class="panel" style={tones[i % tones.length].map((c, n) => `--c${n + 1}:${c}`).join(';')}>
         <div class="wrap">
           <div>
             <h2>{p.name}</h2>
-            <p>{p.description}</p>
-            {p.awards.length > 0 && <ul>{p.awards.slice(0, 3).map(a => <li>{a}</li>)}</ul>}
-            <OpenButton href={p.url!} label={`${p.name}を開く`} />
+            <p>{t(p.description)}</p>
+            {p.awards.length > 0 && <ul>{p.awards.slice(0, 3).map(a => <li>{t(a)}</li>)}</ul>}
+            <OpenButton href={p.url!} label={l(`${p.name}を開く`, `Open ${p.name}`)} />
           </div>
-          <Image src={p.image!} alt={`${p.name}の画面`} widths={[480, 720, 960, 1200, 1800]} quality={75} sizes="(min-width: 900px) 60vw, calc(100vw - 2.5rem)" />
+          <Image src={p.image!} alt={l(`${p.name}の画面`, `Screenshot of ${p.name}`)} widths={[480, 720, 960, 1200, 1800]} quality={75} sizes="(min-width: 900px) 60vw, calc(100vw - 2.5rem)" />
         </div>
       </article>
     ))}
@@ -82,15 +87,15 @@ const tones = [
     <div class="wrap">
       {highlightGroups.map(g => (
         <div class="group" id={g.title === 'ビジネス' ? 'business' : undefined}>
-          <h2 class="section-title">{g.title}</h2>
+          <h2 class="section-title">{g.title === '優勝' ? l(g.title, 'Wins') : t(g.title)}</h2>
           <ul>
             {g.items.map(h => (
               <li>
                 <span class="event">
-                  {h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{h.event}</a> : h.event}
+                  {h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer">{t(h.event)}</a> : t(h.event)}
                 </span>
-                <span class="result">{h.result}</span>
-                <span class="product">{h.product}</span>
+                <span class="result">{t(h.result)}</span>
+                <span class="product">{h.product && t(h.product)}</span>
                 <time>{h.date}</time>
               </li>
             ))}
@@ -98,15 +103,15 @@ const tones = [
         </div>
       ))}
       <p class="more">
-        <a class="text-link" href="/achievements/">すべての実績（{achievements.length}件）</a>
-        <a class="text-link" href="/products/">すべてのプロダクト（{products.length}件）</a>
+        <a class="text-link" href={to('/achievements/')}>{l(`すべての実績（${achievements.length}件）`, `All ${achievements.length} achievements`)}</a>
+        <a class="text-link" href={to('/products/')}>{l(`すべてのプロダクト（${products.length}件）`, `All ${products.length} products`)}</a>
       </p>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2 class="section-title">連絡先</h2>
+      <h2 class="section-title">{l('連絡先', 'Contact')}</h2>
       <Social />
     </div>
   </section>

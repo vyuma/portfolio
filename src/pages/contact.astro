@@ -2,12 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Social from '../components/Social.astro';
+import { useLang } from '../i18n';
+
+const { l } = useLang(Astro.url);
 ---
-<BaseLayout pageTitle="連絡先・SNS | 坊田裕磨（やづや）"
-  description="坊田裕磨（やづや）への連絡先。共同研究、開発、登壇のご相談は、X（@yaduya2）かLinkedInのメッセージで受け付けています。GitHub、Qiita、Facebookのリンクもあります。"
-  crumbs={[['連絡先', '/contact/']]}
+<BaseLayout pageTitle={l('連絡先・SNS | 坊田裕磨（やづや）', 'Contact | Yuma Boda (yaduya)')}
+  description={l(
+    '坊田裕磨（やづや）への連絡先。共同研究、開発、登壇のご相談は、X（@yaduya2）かLinkedInのメッセージで受け付けています。GitHub、Qiita、Facebookのリンクもあります。',
+    'How to reach Yuma Boda (yaduya) about research, development and speaking: message @yaduya2 on X, or on LinkedIn. Also on GitHub, Qiita and Facebook.',
+  )}
+  crumbs={[[l('連絡先', 'Contact'), '/contact/']]}
   fullWidth>
-  <PageHero title="連絡先" subtitle="共同研究、開発、登壇のご相談は、XかLinkedInのメッセージでお送りください。" />
+  <PageHero title={l('連絡先', 'Contact')} subtitle={l('共同研究、開発、登壇のご相談は、XかLinkedInのメッセージでお送りください。', 'For research, development or speaking, send me a message on X or LinkedIn.')} />
   <div class="container">
     <Social detailed />
   </div>

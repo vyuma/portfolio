@@ -1,21 +1,33 @@
 ---
+import { useLang } from '../i18n';
+
+const { en, l, to, other } = useLang(Astro.url);
 const currentPath = Astro.url.pathname;
 
 const links = [
-  { href: '/achievements/', label: '実績' },
-  { href: '/products/', label: 'プロダクト' },
-  { href: '/career/', label: '経歴' },
-  { href: '/blog/', label: 'ブログ' },
-  { href: '/contact/', label: '連絡先' },
+  { href: '/achievements/', label: l('実績', 'Achievements') },
+  { href: '/products/', label: l('プロダクト', 'Products') },
+  { href: '/career/', label: l('経歴', 'Career') },
+  { href: '/blog/', label: l('ブログ', 'Blog') },
+  { href: '/contact/', label: l('連絡先', 'Contact') },
 ];
 ---
 <div class="nav-links" id="site-links">
   {links.map(link => (
-    <a href={link.href} aria-current={currentPath.startsWith(link.href) ? 'page' : undefined}>
+    <a href={to(link.href)} aria-current={currentPath.startsWith(to(link.href)) ? 'page' : undefined}>
       {link.label}
     </a>
   ))}
+  <a class="lang" href={other} lang={en ? 'ja' : 'en'} hreflang={en ? 'ja' : 'en'} data-lang={en ? 'ja' : 'en'} data-astro-prefetch="false">{en ? '日本語' : 'English'}</a>
 </div>
+
+<script>
+  // 選んだ言語を覚える。次に開いたときも同じ言語で表示する（worker/index.js）
+  document.querySelector<HTMLAnchorElement>('[data-lang]')!.addEventListener('click', e => {
+    const lang = (e.currentTarget as HTMLElement).dataset.lang;
+    document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
+  });
+</script>
 
 <style>
   .nav-links {
@@ -38,6 +50,7 @@ const links = [
     color: var(--color-text);
   }
 
+  .lang { color: var(--color-text-muted); font-weight: 400; }
   a:hover { text-decoration: none; color: var(--color-primary); }
 
   @media screen and (min-width: 768px) {

@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getCollection } from 'astro:content';
 import { articles } from '../../data/articles';
+import { useLang } from '../../i18n';
+
+const { en, l, t } = useLang(Astro.url);
 
 const posts = [
   ...(await getCollection('blog', ({ data }) => !data.draft)).map(p => ({ ...p.data, href: `/blog/${p.id}/`, site: undefined })),
@@ -13,8 +16,8 @@ function fmtDate(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 ---
-<BaseLayout pageTitle="ブログ | 坊田裕磨（やづや）" description="坊田裕磨（やづや）のブログ。開発、ハッカソン、研究の記録です。" crumbs={[['ブログ', '/blog/']]} fullWidth>
-  <PageHero title="ブログ" subtitle="開発、ハッカソン、研究の記録です。" />
+<BaseLayout pageTitle={l('ブログ | 坊田裕磨（やづや）', 'Blog | Yuma Boda (yaduya)')} description={l('坊田裕磨（やづや）のブログ。開発、ハッカソン、研究の記録です。', 'Blog by Yuma Boda (yaduya) on development, hackathons and research. Posts are in Japanese.')} crumbs={[[l('ブログ', 'Blog'), '/blog/']]} fullWidth>
+  <PageHero title={l('ブログ', 'Blog')} subtitle={l('開発、ハッカソン、研究の記録です。', 'Notes on development, hackathons and research. Posts are in Japanese.')} />
 
   <div class="page-container">
     {posts.length === 0 ? (
@@ -28,12 +31,12 @@ function fmtDate(d: Date) {
                 {fmtDate(post.pubDate)}
               </time>
               <div class="post-main">
-                <h2 class="post-title">{post.title}</h2>
-                <p class="post-desc">{post.description}{post.site && `（${post.site}）`}</p>
+                <h2 class="post-title">{t(post.title)}</h2>
+                <p class="post-desc">{t(post.description)}{post.site && l(`（${post.site}）`, ` (${post.site})`)}</p>
                 {post.tags.length > 0 && (
                   <div class="post-tags">
                     {post.tags.map(tag => (
-                      <span class="post-tag">{tag}</span>
+                      <span class="post-tag">{t(tag)}</span>
                     ))}
                   </div>
                 )}
@@ -46,8 +49,7 @@ function fmtDate(d: Date) {
     )}
 
     <div class="blog-footer">
-      <a href="/tags/" class="footer-link">タグ一覧</a>
-      <span class="footer-sep">·</span>
+      {!en && <><a href="/tags/" class="footer-link">タグ一覧</a><span class="footer-sep">·</span></>}
       <a href="/rss.xml" class="footer-link">RSS</a>
     </div>
   </div>

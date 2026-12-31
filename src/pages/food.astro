@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import FoodCard from '../components/FoodCard.astro';
 import { foods } from '../data/foods';
+import { useLang } from '../i18n';
+
+const { l } = useLang(Astro.url);
 ---
-<BaseLayout pageTitle="好きなお店 | 坊田裕磨（やづや）"
-  description="坊田裕磨（やづや）のお気に入りのお店を、写真とあわせて紹介しています。"
-  crumbs={[['好きなお店', '/food/']]}
+<BaseLayout pageTitle={l('好きなお店 | 坊田裕磨（やづや）', 'Favorite places to eat | Yuma Boda (yaduya)')}
+  description={l('坊田裕磨（やづや）のお気に入りのお店を、写真とあわせて紹介しています。', 'Restaurants and cafes in Japan that Yuma Boda (yaduya) likes, with photos.')}
+  crumbs={[[l('好きなお店', 'Favorite places to eat'), '/food/']]}
   fullWidth>
-  <PageHero title="好きなお店" subtitle="お気に入りのお店です。" />
+  <PageHero title={l('好きなお店', 'Favorite places to eat')} subtitle={l('お気に入りのお店です。', 'Restaurants and cafes I like.')} />
   <div class="container">
     <div class="food-grid">
       {foods.map((food, i) => (

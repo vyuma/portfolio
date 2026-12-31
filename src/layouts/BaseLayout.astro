@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import { breadcrumb, person, website } from '../data/schema';
+import { useLang } from '../i18n';
 
 interface Props {
   pageTitle?: string;
@@ -18,9 +19,10 @@ interface Props {
   ogType?: 'website' | 'article';
 }
 
+const { en, l, t, to, pair } = useLang(Astro.url);
 const {
-  pageTitle = '坊田 裕磨（やづや）– ポートフォリオ',
-  description = '坊田 裕磨（bodayuma）のポートフォリオサイトです。フルスタックエンジニアリングをしながら幅広い開発を行なっています。',
+  pageTitle = l('坊田 裕磨（やづや）– ポートフォリオ', 'Yuma Boda (yaduya) – Portfolio'),
+  description = l('坊田 裕磨（bodayuma）のポートフォリオサイトです。フルスタックエンジニアリングをしながら幅広い開発を行なっています。', 'Portfolio of Yuma Boda (bodayuma), a full-stack engineer who builds a wide range of products alongside medical research at Nagoya University.'),
   fullWidth = false,
   noindex = false,
   crumbs = [],
@@ -31,10 +33,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const site = Astro.site!;
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@graph': [website(site), person(site), ...(crumbs.length ? [breadcrumb(site, ...crumbs)] : []), ...schema],
+  '@graph': [website(site), person(site, en ? t : undefined), ...(crumbs.length ? [breadcrumb(site, l('トップ', 'Home'), to('/'), ...crumbs.map(([n, p]): [string, string] => [n, to(p)]))] : []), ...schema],
 }).replaceAll('<', '\\u003c');
 ---
-<html lang="ja">
+<html lang={l('ja', 'en')}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
@@ -46,22 +48,29 @@ const jsonLd = JSON.stringify({
       ? <Fragment set:html={[400, 500].map(w => `<link rel="preload" href="/dev-fonts/${w}.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"IBM Plex Sans JP";font-weight:${w};font-display:optional;src:url(/dev-fonts/${w}.woff2) format("woff2")}</style>`).join('')} />
       : <meta name="site-fonts" />}
     <title>{pageTitle}</title>
-    <link rel="alternate" type="application/rss+xml" title="坊田裕磨（やづや）のブログ" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={l('坊田裕磨（やづや）のブログ', 'Blog by Yuma Boda (in Japanese)')} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="alternate" type="text/plain" title="AI向けの要約（llms.txt）" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title={l('AI向けの要約（llms.txt）', 'Summary for AI (llms.txt)')} href="/llms.txt" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {pair && !noindex && (
+      <>
+        <link rel="alternate" hreflang="ja" href={new URL(pair, site)} />
+        <link rel="alternate" hreflang="en" href={new URL(`/en${pair}`, site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(pair, site)} />
+      </>
+    )}
     <script type="application/ld+json" is:inline set:html={jsonLd} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="坊田 裕磨（やづや）" />
-    <meta property="og:locale" content="ja_JP" />
-    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:site_name" content={l('坊田 裕磨（やづや）', 'Yuma Boda (yaduya)')} />
+    <meta property="og:locale" content={l('ja_JP', 'en_US')} />
+    <meta property="og:image" content={new URL(l('/og.jpg', '/og-en.jpg'), Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="光る試験管の写真と、坊田 裕磨（やづや）のポートフォリオの文字" />
+    <meta property="og:image:alt" content={l('光る試験管の写真と、坊田 裕磨（やづや）のポートフォリオの文字', 'Glowing test tubes next to the words Yuma Boda, Portfolio')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@yaduya2" />
   </head>

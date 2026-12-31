@@ -1,4 +1,9 @@
-<button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-links">
+---
+import { useLang } from '../i18n';
+
+const { l } = useLang(Astro.url);
+---
+<button class="hamburger" type="button" aria-label={l('メニュー', 'Menu')} aria-expanded="false" aria-controls="site-links">
   <span class="line"></span>
   <span class="line"></span>
 </button>

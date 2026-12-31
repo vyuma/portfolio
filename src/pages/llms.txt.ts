@@ -4,6 +4,7 @@ import { achievements, highlightGroups } from '../data/achievements';
 import { articles } from '../data/articles';
 import { products } from '../data/products';
 import { profile, socials } from '../data/profile';
+import { en } from '../i18n/en';
 import { highlightText } from '../data/schema';
 
 // AIアシスタント向けの要約。サイトと同じデータから作るので、実績を足せばここにも載る
@@ -21,6 +22,7 @@ export async function GET({ site }: APIContext) {
 - 所属: ${profile.affiliation}（${profile.lab}）
 - 出身: 名古屋大学 理学部物理学科
 - 公式サイト: ${site!.href}
+- English: ${en[profile.summary]} English site: ${url('/en/')}
 
 ## 主な実績
 

@@ -1,10 +1,13 @@
 ---
 import Navigation from './Navigation.astro';
 import Hamburger from './Hamburger.astro';
+import { useLang } from '../i18n';
+
+const { l, to } = useLang(Astro.url);
 ---
 <header class="site-header">
-  <nav class="site-nav" aria-label="メイン">
-    <a href="/" class="logo">やづや</a>
+  <nav class="site-nav" aria-label={l('メイン', 'Main')}>
+    <a href={to('/')} class="logo">{l('やづや', 'yaduya')}</a>
     <Hamburger />
     <Navigation />
   </nav>

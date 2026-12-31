@@ -1,24 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import OpenButton from './OpenButton.astro';
+import { useLang } from '../i18n';
 import mitou from '../assets/mitou-advanced.png';
 // 未踏アドバンスト採択プロジェクト。出典: IPA 2026年度上期実施プロジェクト概要
+const { l } = useLang(Astro.url);
 ---
 <section class="geneon" aria-labelledby="geneon-title">
   <div class="inner">
     <div>
-      <Image class="logo" src={mitou} alt="未踏アドバンスト" />
+      <Image class="logo" src={mitou} alt={l('未踏アドバンスト', 'MITOU Advanced')} />
       <h2 id="geneon-title">Geneon</h2>
-      <p class="lead">6G時代に需要が増える高周波回路の設計を、AIエージェントで自動化するプロジェクトです。3人チームの機械学習エンジニアとして開発しています。</p>
+      <p class="lead">{l('6G時代に需要が増える高周波回路の設計を、AIエージェントで自動化するプロジェクトです。3人チームの機械学習エンジニアとして開発しています。', 'A project that uses AI agents to automate the design of high-frequency circuits, in growing demand for 6G. I work on it as the machine learning engineer in a team of three.')}</p>
       <p class="links">
-        <OpenButton href="https://geneon.ai" label="Geneonを開く" small />
-        <OpenButton href="https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html" label="IPAのプロジェクト概要を開く" small quiet />
+        <OpenButton href="https://geneon.ai" label={l('Geneonの詳細', 'About Geneon')} small />
+        <OpenButton href="https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html" label={l('IPAのプロジェクト概要を開く', 'Project summary by IPA (Japanese)')} small quiet />
       </p>
     </div>
     <dl>
-      <div><dt>プロジェクト名</dt><dd>生成AIを活用した高周波回路を自動設計できるシステム</dd></div>
-      <div><dt>採択</dt><dd>IPA 2026年度上期（応募206件から17件）</dd></div>
-      <div><dt>担当PM</dt><dd>藤井 彰人 氏</dd></div>
+      <div><dt>{l('プロジェクト名', 'Project title')}</dt><dd>{l('生成AIを活用した高周波回路を自動設計できるシステム', 'A system that automatically designs high-frequency circuits with generative AI')}</dd></div>
+      <div><dt>{l('採択', 'Selected')}</dt><dd>{l('IPA 2026年度上期（応募206件から17件）', 'IPA, first half of fiscal 2026 (17 of 206 applications)')}</dd></div>
+      <div><dt>{l('担当PM', 'Project manager')}</dt><dd>{l('藤井 彰人 氏', 'Akihito Fujii')}</dd></div>
     </dl>
   </div>
 </section>

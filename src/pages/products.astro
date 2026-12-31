@@ -5,15 +5,21 @@ import Geneon from '../components/Geneon.astro';
 import ProductTile from '../components/ProductTile.astro';
 import { productList } from '../data/schema';
 import { products } from '../data/products';
+import { useLang } from '../i18n';
+
+const { l, t } = useLang(Astro.url);
 
 const [first, ...rest] = products;
 ---
-<BaseLayout pageTitle="開発プロダクト | 坊田裕磨（やづや）"
-  description="坊田裕磨（やづや）が開発したプロダクトの一覧。高周波回路をAIで設計するGeneon、姿勢改善アプリPiiiN、動画制作ツールPoietra、物理学習サービスPhysiquestなどを紹介しています。"
-  crumbs={[['開発プロダクト', '/products/']]}
-  schema={[productList(Astro.site!)]}
+<BaseLayout pageTitle={l('開発プロダクト | 坊田裕磨（やづや）', 'Products | Yuma Boda (yaduya)')}
+  description={l(
+    '坊田裕磨（やづや）が開発したプロダクトの一覧。高周波回路をAIで設計するGeneon、姿勢改善アプリPiiiN、動画制作ツールPoietra、物理学習サービスPhysiquestなどを紹介しています。',
+    'Products by Yuma Boda (yaduya): Geneon, which designs high-frequency circuits with AI, the posture app PiiiN, the video tool Poietra, the physics platform Physiquest and more.',
+  )}
+  crumbs={[[t('開発プロダクト'), '/products/']]}
+  schema={[productList(Astro.site!, t)]}
   fullWidth>
-  <PageHero title="開発プロダクト" />
+  <PageHero title={t('開発プロダクト')} />
   <Geneon />
   <div class="container list">
     <ProductTile product={first} large />
