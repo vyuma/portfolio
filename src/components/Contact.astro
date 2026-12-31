@@ -1,0 +1,97 @@
+---
+import { useLang } from '../i18n';
+import { icons } from '../data/icons';
+import { socials } from '../data/profile';
+
+const { t } = useLang(Astro.url);
+// 相談の窓口はこの2つに絞る
+const main = socials.filter(s => s.id === 'x' || s.id === 'linkedin');
+---
+<ul class="contact-links">
+  {main.map(s => (
+    <li>
+      <a href={s.url} target="_blank" rel="me noopener noreferrer">
+        <span class="service">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icons[s.id]} /></svg>
+          {t(s.label)}
+        </span>
+        <span class="account">{t(s.account)}</span>
+        <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 14 14 6M7.5 6H14v6.5" />
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .contact-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-md);
+  }
+
+  li { margin: 0; }
+
+  /* トップの光と同じ色を、2枚を通して 紫→青→水色→緑 と淡く流す。カーソルを乗せると少し濃くなる */
+  li { --tint: linear-gradient(115deg, #ece7ff, #dfe9ff 50%, #d6f0ff); --deep: linear-gradient(115deg, #d9d0ff, #c3d7ff 50%, #b5e6ff); }
+  li + li { --tint: linear-gradient(115deg, #d6f0ff, #d6f7fa 50%, #dcfaee); --deep: linear-gradient(115deg, #b5e6ff, #adeef5 50%, #b4f3da); }
+  :global([data-theme='dark']) li { --tint: linear-gradient(115deg, #211f47, #1b2a52 50%, #173450); --deep: linear-gradient(115deg, #2d2a61, #24396e 50%, #1d476b); }
+  :global([data-theme='dark']) li + li { --tint: linear-gradient(115deg, #173450, #163c4a 50%, #164240); --deep: linear-gradient(115deg, #1d476b, #1b5162 50%, #1c5852); }
+
+  a {
+    --orb: 1.5rem;
+    --edge: clamp(1.25rem, 3vw, 2rem);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(9rem, 20vw, 13rem);
+    padding: var(--edge);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--tint);
+    color: var(--color-text);
+  }
+
+  a::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--deep);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .service { display: flex; align-items: center; gap: 0.625rem; font-size: var(--text-sm); font-weight: 500; }
+  .service svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .account {
+    padding-right: calc(var(--orb) * 2 + var(--space-md));
+    font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.375rem);
+    font-weight: 500;
+    line-height: calc(var(--orb) * 2);
+    white-space: nowrap;
+  }
+
+  .arrow {
+    position: absolute;
+    right: var(--edge);
+    bottom: var(--edge);
+    width: calc(var(--orb) * 2);
+    height: calc(var(--orb) * 2);
+    padding: 0.8rem;
+    border-radius: 50%;
+    background: var(--color-button);
+    transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  a:hover, a:focus-visible { color: var(--color-text); text-decoration: none; }
+  a:hover::before, a:focus-visible::before { opacity: 1; }
+  a:hover .arrow, a:focus-visible .arrow { transform: translate(3px, -3px); }
+</style>

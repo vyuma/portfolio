@@ -3,12 +3,14 @@ import Social from './Social.astro';
 import { useLang } from '../i18n';
 
 const { l, t, to } = useLang(Astro.url);
+// 連絡先ページは本文に同じリンクがあるので、くり返さない
+const onContact = Astro.url.pathname.startsWith(to('/contact/'));
 ---
 <footer class="site-footer">
   <canvas class="light" aria-hidden="true"></canvas>
   <div class="footer-inner">
     <p>© {new Date().getFullYear()} {t('坊田裕磨')}{l('（', ' (')}<a href={to('/food/')}>{l('好きなお店', 'favorite places to eat')}</a>{l('）', ')')}</p>
-    <Social />
+    {!onContact && <Social />}
   </div>
 </footer>
 

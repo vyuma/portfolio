@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/Contact.astro';
 import OpenButton from '../components/OpenButton.astro';
 import Social from '../components/Social.astro';
 import { products } from '../data/products';
@@ -113,7 +114,8 @@ const tones = [
   <section class="contact" id="contact">
     <div class="wrap">
       <h2 class="section-title">{l('連絡先', 'Contact')}</h2>
-      <Social />
+      <p>{l('共同研究、開発、登壇のご相談は、XかLinkedInのメッセージでお送りください。', 'For research, development or speaking, send me a message on X or LinkedIn.')}</p>
+      <Contact />
     </div>
   </section>
 </BaseLayout>
@@ -320,6 +322,7 @@ const tones = [
 
   .contact { padding-top: clamp(3rem, 8vh, 6rem); }
   .contact .section-title { margin-bottom: var(--space-md); }
+  .contact p { margin: 0 0 var(--space-xl); color: var(--color-text-muted); }
 
   @media (max-width: 640px) {
     .wide { display: none; }
