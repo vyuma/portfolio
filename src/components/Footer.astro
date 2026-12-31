@@ -2,23 +2,35 @@
 import Social from './Social.astro';
 ---
 <footer class="site-footer">
+  <canvas class="light" aria-hidden="true"></canvas>
   <div class="footer-inner">
     <p>© {new Date().getFullYear()} 坊田裕磨（<a href="/food">好きなお店</a>）</p>
     <Social />
   </div>
 </footer>
 
+<script>
+  // トップとフッターの光の帯をまとめて動かす（画面の外にある間は止まる）
+  import { startLight } from '../scripts/light';
+  document.querySelectorAll<HTMLCanvasElement>('.light').forEach(startLight);
+</script>
+
 <style>
   .site-footer {
     position: relative;
     z-index: 1;
+    overflow: hidden;
+    min-height: clamp(24rem, 60svh, 36rem);
     margin-top: var(--space-3xl);
     padding: var(--space-xl) clamp(1.25rem, 4vw, 3rem);
     background-color: var(--color-bg);
-    border-top: 1px solid var(--color-border);
   }
 
+  /* 帯の下端の白へのぼかしを画面の外に出し、波のままページを終える */
+  .site-footer .light { height: 128%; }
+
   .footer-inner {
+    position: relative;
     max-width: calc(var(--max-width) - 2 * clamp(1.25rem, 4vw, 3rem));
     margin: 0 auto;
     display: flex;

@@ -341,3 +341,15 @@ pre code {
     scroll-behavior: auto !important;
   }
 }
+
+/* 青から緑へ流れる光の帯（トップとフッター） */
+.light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.light[data-ready] { opacity: 1; }
