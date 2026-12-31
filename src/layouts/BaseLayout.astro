@@ -14,11 +14,12 @@ const {
   description = '坊田裕磨（やづや）のポートフォリオ。名古屋大学大学院医学系研究科 修士1年、2026年度上期 未踏アドバンスト イノベータ。研究、プロダクト、受賞歴をまとめています。',
   fullWidth = false,
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
@@ -26,10 +27,12 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />

@@ -101,6 +101,7 @@
 
 html {
   font-family: var(--font-sans);
+  font-synthesis-weight: none;
   background-color: var(--color-bg);
   color: var(--color-text);
   scroll-behavior: smooth;

@@ -50,10 +50,12 @@ export function startLight(canvas: HTMLCanvasElement) {
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const at = { x: 0.7, y: 0.4, tx: 0.7, ty: 0.4 };
-  let raf = 0, last = 0, time = 8, onScreen = false;
+  let raf = 0, last = 0, moved = -1e4, time = 8, onScreen = false;
 
   function frame(ms: number) {
     raf = 0;
+    // 流れはゆっくりなので、カーソルが動いていない間は約30fpsで足りる
+    if (!still.matches && ms - moved > 1500 && ms - last < 30) return queue();
     const dt = Math.min(0.05, Math.max(0, (ms - last) / 1000));
     last = ms;
     if (!still.matches) time += dt;
@@ -82,6 +84,7 @@ export function startLight(canvas: HTMLCanvasElement) {
   addEventListener('resize', queue);
   canvas.parentElement!.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch' || still.matches) return;
+    moved = performance.now();
     const box = canvas.getBoundingClientRect();
     at.tx = (e.clientX - box.left) / box.width;
     at.ty = 1 - (e.clientY - box.top) / box.height;

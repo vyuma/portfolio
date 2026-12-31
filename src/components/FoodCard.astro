@@ -1,17 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import type { FoodPlace } from '../data/foods';
 
 interface Props {
   food: FoodPlace;
+  /** 最初に見える写真だけ、先に読み込む */
+  eager?: boolean;
 }
 
-const { food } = Astro.props;
+const { food, eager = false } = Astro.props;
 const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
 ---
 <div class="food-card">
   {food.imageUrl && (
     <div class="food-image">
-      <img src={food.imageUrl} alt={food.name} />
+      <Image src={food.imageUrl} alt={food.name} widths={[400, 640, 800]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" quality={70} loading={eager ? 'eager' : 'lazy'} />
     </div>
   )}
   <div class="food-body">
@@ -78,7 +81,7 @@ const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
 
   .food-name {
     font-size: var(--text-lg);
-    font-weight: 700;
+    font-weight: 500;
     margin: 0;
   }
 
@@ -131,7 +134,7 @@ const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
     color: #fff;
     border-radius: var(--radius-sm);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     transition: background-color 0.2s;
   }

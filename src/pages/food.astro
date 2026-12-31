@@ -8,8 +8,8 @@ import { foods } from '../data/foods';
   <PageHero title="好きなお店" subtitle="お気に入りのお店です。" />
   <div class="container">
     <div class="food-grid">
-      {foods.map(food => (
-        <FoodCard food={food} />
+      {foods.map((food, i) => (
+        <FoodCard food={food} eager={i === 0} />
       ))}
     </div>
   </div>
