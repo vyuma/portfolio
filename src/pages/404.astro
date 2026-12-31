@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<BaseLayout pageTitle="ページが見つかりません | 坊田裕磨（やづや）" fullWidth>
+  <PageHero title="ページが見つかりません" subtitle="URLが変わったか、削除された可能性があります。" />
+  <p class="back"><a class="text-link" href="/">トップへ戻る</a></p>
+</BaseLayout>
+
+<style>
+  .back { max-width: var(--max-width); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem) var(--space-3xl); }
+</style>

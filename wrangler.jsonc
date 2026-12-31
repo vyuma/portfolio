@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yaduya-portfolio",
+  "compatibility_date": "2026-12-31",
+  "routes": [{ "pattern": "bodayuma.com", "custom_domain": true }],
+  // 公開先は独自ドメインだけにする
+  "workers_dev": false,
+  "preview_urls": false,
+  // 静的サイトなのでWorkerのコードはなく、distをそのまま配信する
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

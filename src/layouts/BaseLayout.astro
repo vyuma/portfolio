@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  pageTitle = '坊田裕磨（やづや）',
-  description = '坊田裕磨（やづや）のポートフォリオ。名古屋大学大学院医学系研究科 修士1年、2026年度上期 未踏アドバンスト イノベータ。研究、プロダクト、受賞歴をまとめています。',
+  pageTitle = '坊田 裕磨（やづや）– ポートフォリオ',
+  description = '坊田 裕磨（bodayuma）のポートフォリオサイトです。フルスタックエンジニアリングをしながら幅広い開発を行なっています。',
   fullWidth = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -31,13 +31,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       rel="stylesheet"
     />
     <title>{pageTitle}</title>
+    <link rel="alternate" type="application/rss+xml" title="坊田裕磨（やづや）のブログ" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="坊田 裕磨（やづや）" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="光る試験管の写真と、坊田 裕磨（やづや）のポートフォリオの文字" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@yaduya2" />
   </head>
   <body>
