@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import mitou from '../assets/mitou-advanced.png';
+// 未踏アドバンスト採択プロジェクト。出典: IPA 2026年度上期実施プロジェクト概要
+---
+<section class="geneon" aria-labelledby="geneon-title">
+  <div class="inner">
+    <div>
+      <Image class="logo" src={mitou} alt="未踏アドバンスト" />
+      <h2 id="geneon-title">Geneon</h2>
+      <p class="lead">6G時代に需要が増える高周波回路の設計を、AIエージェントで自動化するプロジェクトです。3人チームの機械学習エンジニアとして開発しています。</p>
+      <dl>
+        <div><dt>プロジェクト名</dt><dd>生成AIを活用した高周波回路を自動設計できるシステム</dd></div>
+        <div><dt>採択</dt><dd>IPA 2026年度上期（応募206件から17件）</dd></div>
+        <div><dt>担当PM</dt><dd>藤井 彰人 氏</dd></div>
+      </dl>
+      <p class="links">
+        <a class="text-link" href="https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html" target="_blank" rel="noopener noreferrer">IPAのプロジェクト概要</a>
+        <a class="text-link" href="https://geneon.ai" target="_blank" rel="noopener noreferrer">Geneonのサイト</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .geneon {
+    border-radius: 32px;
+    background:
+      radial-gradient(45% 110% at 100% 0%, #6fe9c4, transparent),
+      radial-gradient(45% 120% at 88% 110%, #58ccff, transparent),
+      radial-gradient(40% 90% at 60% 130%, #8f9bff, transparent),
+      #fff;
+  }
+
+  .inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .inner :global(.logo) { width: 204px; height: auto; margin-bottom: var(--space-lg); border-radius: 0; mix-blend-mode: multiply; }
+  h2 { margin: 0 0 var(--space-lg); font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); font-weight: 500; line-height: 1.35; }
+  .lead { font-size: var(--text-lg); }
+
+  dl { margin: var(--space-xl) 0; }
+  dl div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-md); padding: var(--space-sm) 0; border-top: 1px solid var(--color-border); }
+  dt { color: var(--color-text-muted); font-size: var(--text-sm); padding-top: 0.1rem; }
+  dd { margin: 0; font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); margin: 0; }
+
+  /* 狭い画面では文字が全幅になるので、光を右上と下端に寄せる */
+  @media (max-width: 899px) {
+    .geneon {
+      border-radius: 24px;
+      background:
+        radial-gradient(75% 14rem at 100% 0%, #6fe9c4, transparent),
+        radial-gradient(90% 11rem at 85% 100%, #58ccff, transparent),
+        radial-gradient(80% 9rem at 15% 100%, #a9b3ff, transparent),
+        #fff;
+    }
+    .inner { padding-bottom: 7rem; }
+  }
+  @media (max-width: 480px) { dl div { grid-template-columns: 1fr; gap: 0; } }
+  @media (min-width: 900px) { .inner { grid-template-columns: 1.15fr 1fr; gap: var(--space-3xl); } }
+</style>

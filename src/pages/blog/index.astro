@@ -10,8 +10,8 @@ function fmtDate(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 ---
-<BaseLayout pageTitle="Blog - vyuma" description="vyumaのブログ。開発・ハッカソン・研究の記録。" fullWidth>
-  <PageHero title="Blog" subtitle="ブログ" />
+<BaseLayout pageTitle="ブログ | 坊田裕磨（やづや）" description="やづやのブログ。開発・ハッカソン・研究の記録。" fullWidth>
+  <PageHero title="ブログ" subtitle="開発、ハッカソン、研究の記録です。" />
 
   <div class="page-container">
     {posts.length === 0 ? (
@@ -53,9 +53,9 @@ function fmtDate(d: Date) {
 <style>
   .page-container {
     width: 100%;
-    max-width: 800px;
+    max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 var(--space-md) var(--space-3xl);
+    padding: 0 clamp(1.25rem, 4vw, 3rem) var(--space-3xl);
   }
 
   .empty {

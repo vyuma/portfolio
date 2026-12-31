@@ -7,41 +7,39 @@ interface Props {
 const { title, subtitle } = Astro.props;
 ---
 <section class="page-hero">
-  <div class="page-hero-inner">
-    {subtitle && <p class="page-hero-kicker">{subtitle}</p>}
-    <h1 class="page-hero-title">{title}</h1>
-  </div>
+  <div class="glow" aria-hidden="true"></div>
+  <h1>{title}</h1>
+  {subtitle && <p>{subtitle}</p>}
 </section>
 
 <style>
-  .page-hero {
-    text-align: center;
-    padding: var(--space-2xl) var(--space-md);
-    margin-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
+  /* トップの光の帯を、ページ上端に薄く敷く */
+  .glow {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22rem;
+    background:
+      radial-gradient(38% 80% at 100% 0%, #5fe8b8, transparent),
+      radial-gradient(42% 75% at 76% 0%, #4bcdfb, transparent),
+      radial-gradient(40% 60% at 50% 0%, #86a2ff, transparent);
+    opacity: 0.6;
   }
 
-  .page-hero-inner {
+  .page-hero {
+    position: static;
     max-width: var(--max-width);
     margin: 0 auto;
+    padding: var(--space-3xl) clamp(1.25rem, 4vw, 3rem) var(--space-2xl);
   }
 
-  .page-hero-kicker {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+  h1 {
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
     font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-text-light);
-    margin: 0 auto var(--space-xs);
-    max-width: none;
-  }
-
-  .page-hero-title {
-    font-size: var(--text-4xl);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--color-text);
     margin: 0;
   }
+
+  p { margin: var(--space-md) 0 0; color: var(--color-text-muted); }
 </style>

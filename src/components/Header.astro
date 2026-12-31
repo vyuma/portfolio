@@ -1,14 +1,12 @@
 ---
 import Navigation from './Navigation.astro';
 import Hamburger from './Hamburger.astro';
-import ThemeIcon from './ThemeIcon.astro';
 ---
 <header class="site-header">
-  <nav class="site-nav">
-    <a href="/" class="logo">vyuma</a>
+  <nav class="site-nav" aria-label="メイン">
+    <a href="/" class="logo">やづや</a>
     <Hamburger />
     <Navigation />
-    <ThemeIcon />
   </nav>
 </header>
 
@@ -17,33 +15,42 @@ import ThemeIcon from './ThemeIcon.astro';
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
-    transition: background-color 0.3s;
+    background-color: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      background-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      animation: header-solid linear both;
+      animation-timeline: scroll();
+      animation-range: 0 80px;
+    }
+  }
+
+  @keyframes header-solid {
+    from { background-color: rgb(255 255 255 / 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+    to { background-color: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   }
 
   .site-nav {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     max-width: var(--max-width);
+    min-height: var(--header-height);
     margin: 0 auto;
-    padding: 0.75rem var(--space-md);
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
   }
 
   .logo {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 700;
+    font-size: var(--text-base);
+    font-weight: 600;
     color: var(--color-text);
-    text-decoration: none;
-    letter-spacing: -0.02em;
-    transition: color var(--transition-fast);
   }
 
-  .logo:hover {
-    color: var(--color-text-muted);
-    text-decoration: none;
-  }
+  .logo:hover { text-decoration: none; }
 </style>

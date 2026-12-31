@@ -13,7 +13,7 @@ const categoryMap: Record<string, { label: string; className: string }> = {
   role: { label: '役職', className: 'cat-role' },
   intern: { label: 'インターン', className: 'cat-intern' },
   award: { label: '受賞', className: 'cat-award' },
-  certification: { label: '資格', className: 'cat-certification' },
+  certification: { label: '採択・修了', className: 'cat-certification' },
 };
 
 const cat = categoryMap[entry.category] || categoryMap.education;
@@ -111,7 +111,7 @@ const dateStr = `${entry.startDate.getFullYear()}/${String(entry.startDate.getMo
 
   .career-title {
     font-size: var(--text-lg);
-    font-weight: 700;
+    font-weight: 500;
     margin: var(--space-xs) 0;
   }
 

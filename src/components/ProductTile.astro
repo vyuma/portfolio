@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  /** large: 画像と文章を横並びにする */
+  large?: boolean;
+}
+
+const { product, large = false } = Astro.props;
+---
+<article class:list={['tile', { large }]}>
+  {product.image && (
+    <a class:list={['shot', { matted: product.matted }]} href={product.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+      <Image src={product.image} alt="" widths={[480, 800, 1200]} sizes={large ? '(min-width: 900px) 660px, 100vw' : '(min-width: 900px) 370px, 100vw'} />
+    </a>
+  )}
+  <div class="body">
+    <h3>
+      {product.name}
+      {product.role && <span class="role">{product.role}</span>}
+    </h3>
+    <p>{product.description}</p>
+    {product.awards.length > 0 && (
+      <ul class="awards">{product.awards.map(a => <li>{a}</li>)}</ul>
+    )}
+    {(product.url || product.githubUrl) && (
+      <p class="links">
+        {product.url && <a class="text-link" href={product.url} target="_blank" rel="noopener noreferrer">{product.name}を開く</a>}
+        {product.githubUrl && <a class="text-link" href={product.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .shot {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .shot :global(img) {
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
+  }
+
+  .matted {
+    padding: 11% 11% 0;
+    background: linear-gradient(120deg, #dfe7ff, #d8f4fc 55%, #dcfaf0);
+  }
+
+  .matted :global(img) {
+    aspect-ratio: 936 / 498;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  h3 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+
+  .role {
+    margin-left: var(--space-sm);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-text-muted);
+  }
+
+  p { margin: 0; color: var(--color-text-muted); font-size: 0.9375rem; }
+
+  .awards {
+    list-style: none;
+    margin: var(--space-md) 0 0;
+    padding: 0 0 0 var(--space-md);
+    border-left: 2px solid;
+    border-image: linear-gradient(var(--neon-cyan), var(--neon-mint)) 1;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-sm); }
+
+  @media (min-width: 900px) {
+    .large { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--space-2xl); align-items: center; }
+    .large .shot { margin: 0; }
+    .large .shot :global(img) { aspect-ratio: 16 / 10; }
+    .large h3 { font-size: var(--text-4xl); }
+    .large p { font-size: var(--text-base); }
+  }
+</style>

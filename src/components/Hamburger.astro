@@ -1,38 +1,35 @@
----
----
-<div class="hamburger">
+<button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-links">
   <span class="line"></span>
   <span class="line"></span>
-  <span class="line"></span>
-</div>
+</button>
 
 <style>
   .hamburger {
-    padding: 0.5rem;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 10px;
+    border: 0;
+    background: none;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 6px;
-    z-index: 50;
+    gap: 7px;
   }
 
   .line {
     display: block;
-    width: 30px;
-    height: 3px;
+    width: 24px;
+    height: 2px;
     background-color: var(--color-text);
-    border-radius: var(--radius-full);
-    transition: all var(--transition-fast);
+    transition: transform var(--transition-fast);
   }
 
-  .hamburger:hover .line {
-    background-color: var(--color-primary);
-  }
+  .hamburger[aria-expanded='true'] .line:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .hamburger[aria-expanded='true'] .line:last-child { transform: translateY(-4.5px) rotate(-45deg); }
 
   @media screen and (min-width: 768px) {
-    .hamburger {
-      display: none;
-    }
+    .hamburger { display: none; }
   }
 </style>

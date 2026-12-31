@@ -1,55 +1,106 @@
+import type { ImageMetadata } from 'astro';
+import piiin from '../assets/products/piiin.jpg';
+import poietra from '../assets/products/poietra.jpg';
+import tokenwar from '../assets/products/tokenwar.jpg';
+import physiquest from '../assets/products/physiquest.jpg';
+import vivant from '../assets/products/vivant.jpg';
+
 export interface Product {
   name: string;
   description: string;
-  tags: string[];
   awards: string[];
+  image?: ImageMetadata;
+  /** 画面が暗いプロダクトは、明るい台紙の上に載せて見せる */
+  matted?: boolean;
+  /** 公開中のサイト */
+  url?: string;
   githubUrl?: string;
-  demoUrl?: string;
+  /** 担当・関わり方 */
+  role?: string;
 }
 
 export const products: Product[] = [
   {
-    name: 'SUDO',
-    description: 'ゲーミフィケーションを最大限に導入した学習プラットフォーム。JPHACKSとサポーターズ技育博で多数受賞。',
-    tags: ['AI', 'Education', 'Gamification'],
-    awards: ['JPHACKS Award Day 審査員特別賞', 'JPHACKS innovator認定', 'CyberAgent賞', 'ハウテレビジョン賞', 'JPHACKs パソナ賞', '技育博 WIngArc1st賞', '技育博 CARTA賞'],
+    name: 'PiiiN',
+    description: '背筋を伸ばすと「ピーン」と鳴り、ピンアナゴが集まる姿勢改善アプリ。Web、macOS、Windows、iPhoneで動きます。',
+    awards: ['技育展 2026 準優勝・CyberAgent賞・Works Human Intelligence賞', 'Hack-1グランプリ 2026 オンライン枠 グランプリ・オーディエンス賞', 'グッドデザイン・ニューホープ賞 入選', '技育博 2026 vol.2 CARTA HOLDINGS賞', 'GMOデザインアワード 入選'],
+    image: piiin,
+    url: 'https://www.piiin.app/',
+    githubUrl: 'https://github.com/vyuma/posture-app',
+    role: 'PM',
+  },
+  {
+    name: 'Poietra',
+    description: 'AIへの指示と手作業の編集を行き来しながら、友人と同じ画面で動画を作れるモーションスタジオ。',
+    awards: ['OpenAI Codex Student Builder Fest 2026 優勝', 'U-22プログラミング・コンテスト 経済産業省\u200b商務情報政策局長賞', 'DevFest ハッカソン 優勝'],
+    image: poietra,
+    matted: true,
+    url: 'https://poietra.com',
   },
   {
     name: 'Physiquest',
-    description: 'テキストから物理シミュレーションアニメーションを自動生成するAI教育ツール。物理学の直感的理解を支援する。',
-    tags: ['AI', 'Animation', 'Physics', 'Education'],
-    awards: ['LINE Yahoo 最優秀賞', 'Happy Hacking賞', '100program Social Impact賞', 'Tongali優秀賞', '海外チャレンジ賞', '野村證券賞', 'Hack with AI 優秀賞', '技育博 DeNA賞', '技育博 CARTA賞'],
+    description: 'アニメーションと教科書攻略、掲示板で、物理学を体感しながら学べる無料のプラットフォーム。',
+    awards: ['Tongali アイディアピッチコンテスト 3冠（優秀賞・海外チャレンジ賞・野村證券賞）', 'Tongali インド研修 ピッチコンテスト 1st place', 'LINEヤフー Open Hack U 最優秀賞・Happy Hacking賞', '100program Social Impact賞', '技育博 DeNA賞・CARTA賞', 'Hack with AI 優秀賞', 'JPHACKS 2025 審査員特別賞・innovator認定・CyberAgent賞・ハウテレビジョン賞・パソナ賞（SUDO）'],
+    image: physiquest,
+    url: 'https://www.physiquest.net/planets',
     githubUrl: 'https://github.com/vyuma/physiquest_animation_generator',
+    role: '代表',
+  },
+  {
+    name: 'TOKEN WAR 2026',
+    description: 'Claude CodeやCodexで1年に使ったトークン数を診断し、ポスターとランキングにするサイト。',
+    awards: [],
+    image: tokenwar,
+    url: 'https://tokenwar.vivant.tv/',
+    role: '開発協力',
+  },
+  {
+    name: 'VIVANT.TV',
+    description: 'ドラマ『VIVANT』の「任務成果報告」画面で自分の報告書を作れる、非公式ファンサイト。',
+    awards: [],
+    image: vivant,
+    matted: true,
+    url: 'https://vivant.tv/',
   },
   {
     name: 'ハッカソン支援エージェント',
-    description: 'ハッカソン参加者を支援するAIエージェント。アイデア出しからプロジェクト管理、技術選定までをサポート。',
-    tags: ['AI', 'Agent', 'Hackathon'],
-    awards: ['100program 優秀AI賞'],
+    description: 'アイデア出しから技術選定、進行管理まで、ハッカソンの参加者に伴走するAIエージェント。',
+    awards: ['Tongali ビジネスプランコンテスト2025 SMBC日興証券賞', '100program 優秀AI賞', '技育展 2025 決勝進出'],
+    githubUrl: 'https://github.com/vyuma/hackson_support_agent',
   },
   {
     name: 'MRSTUDY / WebStudy',
-    description: 'AIポンコツ受験生に教えて育てる学習アプリケーション。「ラーニング・バイ・ティーチング」を実現。',
-    tags: ['AI', 'Education', 'Web'],
-    awards: ['Hack1 日テレ賞', '技育博 WIngArc1st賞', '技育博 サイバーエージェント賞'],
+    description: 'ポンコツなAI受験生に教えて育てることで、自分の理解が深まる学習アプリ。',
+    awards: ['Hack1グランプリ 日テレ賞', '技育博 WingArc1st賞・サイバーエージェント賞'],
+    githubUrl: 'https://github.com/vyuma/web-mrstudy',
   },
   {
-    name: 'ねむりチャット',
-    description: 'jack Hackで作成したねむりちゃんと話せるアプリケーション。チャットシステムで会話できるv1, チャットと音声認識の二つで会話できるv2を開発。',
-    tags: ['AI', 'Healthcare', 'Chat'],
-    awards: [],
+    name: 'MathGirl',
+    description: '3Dキャラクターの「アリス」と声で会話しながら勉強を進められる学習サポートアプリ。',
+    awards: ['技育博 2026 vol.1 CARTA HOLDINGS賞'],
+    githubUrl: 'https://github.com/vyuma/mathgirl',
   },
   {
     name: 'Anima Link / planty',
-    description: '植物とコミュニケーションするIoT×AIプロダクト。センサーデータをAIが解釈し、植物の状態を言語化して伝える。メーテレハッカソン二連覇。',
-    tags: ['IoT', 'AI', 'Nature', 'SF Prototyping'],
-    awards: ['SFプロトタイプハッカソン2024 優勝', 'プログラミング賞', 'SFプロトタイプハッカソン2025 デザイン賞'],
+    description: 'センサーの値をAIが読み解き、植物の状態を言葉にして伝えるIoTプロダクト。',
+    awards: ['SFプロトタイプハッカソン 2024 優勝・プログラミング賞', 'SFプロトタイプハッカソン 2025 デザイン賞'],
+  },
+  {
+    name: 'ねむりチャット',
+    description: '「ねむりちゃん」と文字や音声で話せるチャットアプリ。v3まで作り続けています。',
+    awards: [],
+    githubUrl: 'https://github.com/vyuma/nemurichat-v2',
   },
   {
     name: 'Carm Engineer',
-    description: 'ITエンジニアの働きすぎをAIで感知し、健康管理を支援するアプリケーション。JPHacks 2023にて開発。',
-    tags: ['AI', 'HealthTech', 'Web'],
-    awards: ['JPHacks BFTスポンサー賞'],
+    description: 'ITエンジニアの働きすぎをAIで検知し、健康管理を助けるアプリ。',
+    awards: ['JPHACKS 2023 BFTスポンサー賞'],
     githubUrl: 'https://github.com/jphacks/NG_2309',
+  },
+  {
+    name: 'I-arm',
+    description: 'ロボットによる義手。',
+    awards: ['Tongali ビジネスプランコンテスト2026 tongali賞 3位・海外チャレンジ賞', 'Tongali STAPS 優秀賞'],
+    role: 'メンバー',
   },
 ];
