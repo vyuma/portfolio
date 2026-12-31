@@ -37,7 +37,7 @@ export const website = (site: URL) => ({
   '@id': abs('/#website', site),
   url: site.href,
   name: '坊田 裕磨（やづや）',
-  alternateName: ['やづや', 'bodayuma'],
+  alternateName: ['やづや', 'yaduya', 'bodayuma'],
   inLanguage: ['ja', 'en'],
   publisher: { '@id': abs('/#person', site) },
 });

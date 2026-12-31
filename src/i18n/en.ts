@@ -4,8 +4,8 @@ export const en: Record<string, string> = {
   '坊田裕磨': 'Yuma Boda',
   'やづや': 'yaduya',
   '名古屋大学大学院 医学系研究科 医科学専攻 修士1年': 'First-year master\'s student, Graduate School of Medicine, Nagoya University',
-  '坊田裕磨（ぼうだ ゆうま、ハンドルネームはやづや）は、名古屋大学大学院 医学系研究科の修士1年で、フルスタックエンジニアです。データ駆動生物学研究室で意思決定系を研究しながら、IPA 未踏アドバンスト事業のイノベータとして、高周波回路をAIで自動設計する「Geneon」を開発しています。物理学習サービス「Physiquest」と名大アントレ部「NueStar」の代表も務めています。':
-    'Yuma Boda (坊田裕磨, also known as yaduya) is a full-stack engineer and a first-year master\'s student at the Graduate School of Medicine, Nagoya University. Yuma studies decision-making in a data-driven biology lab, and is building Geneon, which designs high-frequency circuits with AI, as an innovator in the IPA MITOU Advanced program. Yuma also leads Physiquest, a service for learning physics, and NueStar, an entrepreneurship club at Nagoya University.',
+  '坊田裕磨（ぼうだ ゆうま、ハンドルネームはやづや / yaduya）は、名古屋大学大学院 医学系研究科の修士1年で、フルスタックエンジニアです。データ駆動生物学研究室で意思決定系を研究しながら、IPA 未踏アドバンスト事業のイノベータとして、高周波回路をAIで自動設計する「Geneon」を開発しています。物理学習サービス「Physiquest」と名大アントレ部「NueStar」の代表も務めています。':
+    'Yuma Boda (坊田裕磨, also known as yaduya / やづや) is a full-stack engineer and a first-year master\'s student at the Graduate School of Medicine, Nagoya University. Yuma studies decision-making in a data-driven biology lab, and is building Geneon, which designs high-frequency circuits with AI, as an innovator in the IPA MITOU Advanced program. Yuma also leads Physiquest, a service for learning physics, and NueStar, an entrepreneurship club at Nagoya University.',
   'X（旧Twitter）': 'X (Twitter)',
   '機械学習': 'Machine learning', '人工知能': 'Artificial intelligence', '哲学': 'Philosophy', '教育理論': 'Education theory', '勉強法': 'Study methods',
   'ベイズ統計学': 'Bayesian statistics', '心理学（ゲーミフィケーション・モチベーション理論）': 'Psychology (gamification, motivation theory)',

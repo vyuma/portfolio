@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "astro build && node indexnow.mjs check && wrangler deploy && node indexnow.mjs send",
     "deploy:redirect": "wrangler deploy -c redirect/wrangler.jsonc"
   },
   "dependencies": {
