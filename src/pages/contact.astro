@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Contact from '../components/Contact.astro';
 import PageHero from '../components/PageHero.astro';
 import Social from '../components/Social.astro';
 import { useLang } from '../i18n';
@@ -16,12 +15,6 @@ const { l } = useLang(Astro.url);
   fullWidth>
   <PageHero title={l('連絡先', 'Contact')} subtitle={l('共同研究、開発、登壇のご相談は、XかLinkedInのメッセージでお送りください。', 'For research, development or speaking, send me a message on X or LinkedIn.')} />
   <div class="container">
-    <Contact />
-    <h2>{l('ほかのアカウント', 'Elsewhere')}</h2>
-    <Social only={['github', 'qiita', 'facebook']} accounts />
+    <Social detailed />
   </div>
 </BaseLayout>
-
-<style>
-  h2 { margin: var(--space-3xl) 0 var(--space-sm); font-size: var(--text-base); font-weight: 500; }
-</style>
