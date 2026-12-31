@@ -51,6 +51,7 @@ const tones = [
         : <p>フルスタックエンジニア<br />医学系の研究をしながら<br class="wide" />ビジネスとエンジニアリングとアカデミアの間で、<br class="wide" />プロダクトをつくっています。</p>}
       <Social />
     </div>
+    <div class="greeting" role="status" data-text={l('あけましておめでとうございます', 'Happy New Year')}></div>
     <a class="cue" href="#story" aria-label={l('下へスクロール', 'Scroll down')}><span class="track" aria-hidden="true"></span></a>
   </section>
 
@@ -117,6 +118,32 @@ const tones = [
   </section>
 </BaseLayout>
 
+<script>
+  // 毎年1月1日から3日だけの隠し要素。トップの波を続けて3回押すと、初日の出が昇る
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const greeting = hero.querySelector<HTMLElement>('.greeting')!;
+  const now = new Date();
+  let taps: number[] = [], showing = false;
+
+  const sun = (on: boolean) => hero.querySelector('.light')!.dispatchEvent(new CustomEvent('sunrise', { detail: on }));
+
+  if (now.getMonth() === 0 && now.getDate() <= 3) {
+    hero.addEventListener('click', e => {
+      if (showing || (e.target as Element).closest('a, p, h1')) return;
+      taps = [...taps.filter(t => e.timeStamp - t < 1200), e.timeStamp];
+      if (taps.length < 3) return;
+      taps = [];
+      showing = true;
+      getSelection()?.removeAllRanges();
+      greeting.textContent = `${greeting.dataset.text} ${now.getFullYear()}`;
+      greeting.classList.add('shown');
+      sun(true);
+      setTimeout(() => greeting.classList.remove('shown'), 10000);
+      setTimeout(() => { sun(false); showing = false; }, 15000);
+    });
+  }
+</script>
+
 <style>
   .wrap {
     width: 100%;
@@ -134,6 +161,22 @@ const tones = [
   }
 
   .hero .wrap { position: relative; }
+
+  /* 続けて押しても、スマホの画面が拡大しないようにする */
+  .hero { touch-action: manipulation; }
+
+  .greeting {
+    position: absolute;
+    bottom: clamp(6rem, 17svh, 10rem);
+    width: 100%;
+    text-align: center;
+    font-size: var(--text-lg);
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s;
+  }
+  .greeting.shown { opacity: 1; transition: opacity 2s 1.8s; }
 
   h1 { margin: 0 0 var(--space-lg); font-size: var(--text-lg); font-weight: 500; }
   h1 span { margin-left: 0.8em; font-weight: 400; color: var(--color-text-muted); }
@@ -192,7 +235,7 @@ const tones = [
   }
 
   /* 横向きのスマホなど、文字と重なる高さでは出さない */
-  @media (max-height: 600px) { .cue { display: none; } }
+  @media (max-height: 600px) { .cue, .greeting { display: none; } }
 
   /* ===== 経歴 ===== */
   .story { padding-top: clamp(4rem, 10vh, 7rem); padding-bottom: clamp(5rem, 12vh, 9rem); }
