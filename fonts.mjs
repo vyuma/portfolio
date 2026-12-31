@@ -37,7 +37,7 @@ export const siteFonts = () => ({
       await Promise.all([...groups].map(async ([lang, group]) => {
         const chars = [...new Set([...ascii, ...group.map(([, t]) => t).join('')])].filter(c => c >= ' ').sort().join('');
 
-        // optional: 間に合わなければ端末の書体のまま表示する。あとから差し替わって、ヘッダーの文字がちらつくのを防ぐ
+        // swap: 端末の書体ですぐに文字を出し、フォントが届いたら差し替える。optional だと iPhone の Safari で、届くまで文字が消える
         let head = '';
         let css = '';
         for (const weight of Object.keys(WEIGHTS)) {
@@ -45,7 +45,7 @@ export const siteFonts = () => ({
           const file = `/_astro/plex-${lang}-${weight}.${createHash('sha256').update(font).digest('hex').slice(0, 8)}.woff2`;
           await writeFile(join(out, file), font);
           head += `<link rel="preload" href="${file}" as="font" type="font/woff2" crossorigin>`;
-          css += `@font-face{font-family:"IBM Plex Sans JP";font-weight:${weight};font-display:optional;src:url(${file}) format("woff2")}`;
+          css += `@font-face{font-family:"IBM Plex Sans JP";font-weight:${weight};font-display:swap;src:url(${file}) format("woff2")}`;
           logger.info(`${file} ${Math.round(font.length / 1024)}KB (${[...chars].length}文字)`);
         }
 
