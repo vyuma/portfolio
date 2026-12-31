@@ -19,6 +19,16 @@
 
   --color-border: #d9e6ef;
 
+  --color-veil: rgb(255 255 255 / 0.95);      /* 上に固定する帯 */
+  --color-hairline: rgb(27 42 68 / 0.14);     /* 光の上に引く線 */
+  --color-ink: #1b2a44;                       /* 明るい光の上の文字。ダークでも変えない */
+  --color-button: #ffffff;
+  --color-button-ring: #d3e3f0;
+  --quiet-light: linear-gradient(100deg, #e6ebff, #e0f6ff 50%, #e2fbf2);
+  --mat: linear-gradient(120deg, #dfe7ff, #d8f4fc 55%, #dcfaf0);
+  --panel-light: 100%;                        /* プロダクトの背景の光の強さ */
+  --glow-opacity: 0.6;
+
   /* 光の線 */
   --neon-blue: #3a63ff;
   --neon-cyan: #14c4ee;
@@ -93,6 +103,38 @@
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* ダークモード: 夜の濃紺に、同じ光を弱めて映す */
+:root[data-theme='dark'] {
+  --color-primary: #8ab4ff;
+  --color-primary-hover: #b3cfff;
+  --color-accent: #8ab4ff;
+  --color-accent-hover: #b3cfff;
+
+  --color-bg: #0c1424;
+  --color-surface: #131e33;
+  --color-surface-hover: #1a2842;
+
+  --color-text: #e6edf8;
+  --color-text-muted: #a9b7cf;
+  --color-text-light: #8c9cb8;
+  --color-border: #24324b;
+
+  --color-veil: rgb(12 20 36 / 0.95);
+  --color-hairline: rgb(230 237 248 / 0.18);
+  --color-button: #15213a;
+  --color-button-ring: #30415f;
+  --quiet-light: linear-gradient(100deg, #243357, #1f3d59 50%, #1f4549);
+  --mat: linear-gradient(120deg, #1d2a4d, #163650 55%, #163f43);
+  --panel-light: 32%;
+  --glow-opacity: 0.28;
+  --line: #3a4c6e;
+
+  --shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
 }
 
 /* ===== Base Styles ===== */
@@ -106,7 +148,6 @@ html {
   background-color: var(--color-bg);
   color: var(--color-text);
   scroll-behavior: smooth;
-  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'palt' 1;

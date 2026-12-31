@@ -161,11 +161,11 @@ const tones = [
     height: clamp(40px, 9svh, 72px);
     overflow: hidden;
     border-radius: 2px;
-    background: rgb(27 42 68 / 0.14);
+    background: var(--color-hairline);
     transition: background-color 0.3s;
   }
 
-  .cue:hover .track { background-color: rgb(27 42 68 / 0.32); }
+  .cue:hover .track { background-color: var(--color-text-light); }
 
   .track::after {
     content: '';
@@ -199,6 +199,8 @@ const tones = [
   .beat { display: grid; gap: var(--space-md); padding: clamp(2rem, 5vh, 3.25rem) 0; border-bottom: 1px solid var(--color-border); }
   .beat h2 { margin: 0; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); }
   .beat :global(.logo) { width: 204px; height: auto; border-radius: 0; mix-blend-mode: multiply; }
+  /* 白地の画像なので、明暗を反転して地を消す。赤は赤のまま */
+  :global([data-theme='dark']) .beat :global(.logo) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
   .beat p { margin: 0; max-width: 36em; line-height: 1.95; }
   .beat .when { font-size: var(--text-sm); color: var(--color-text-muted); }
   .beat .links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-md); }
@@ -206,10 +208,10 @@ const tones = [
   /* ===== プロダクト: 重なって切り替わる ===== */
   .panel {
     background:
-      radial-gradient(60% 75% at 100% 0%, var(--c1), transparent),
-      radial-gradient(70% 80% at 85% 105%, var(--c2), transparent),
-      radial-gradient(55% 60% at 25% 115%, var(--c3), transparent),
-      #fff;
+      radial-gradient(60% 75% at 100% 0%, color-mix(in srgb, var(--c1) var(--panel-light), transparent), transparent),
+      radial-gradient(70% 80% at 85% 105%, color-mix(in srgb, var(--c2) var(--panel-light), transparent), transparent),
+      radial-gradient(55% 60% at 25% 115%, color-mix(in srgb, var(--c3) var(--panel-light), transparent), transparent),
+      var(--color-bg);
     padding: var(--space-3xl) 0;
     border-radius: 24px 24px 0 0;
   }
@@ -219,11 +221,11 @@ const tones = [
   .panel .wrap { display: grid; gap: var(--space-2xl); align-items: center; }
   .panel h2 { margin: 0 0 var(--space-md); font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem); }
   .panel ul { list-style: none; margin: var(--space-lg) 0 0; padding: 0; font-size: var(--text-sm); font-weight: 500; }
-  .panel li { margin: 0; padding: 0.45rem 0; border-top: 1px solid rgb(27 42 68 / 0.14); }
+  .panel li { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--color-hairline); }
   .panel img { width: 100%; border-radius: 10px; box-shadow: 0 30px 60px -30px rgb(27 60 110 / 0.35); }
 
   /* ===== 実績 ===== */
-  .results { background: #fff; padding: clamp(5rem, 12vh, 9rem) 0; }
+  .results { background: var(--color-bg); padding: clamp(5rem, 12vh, 9rem) 0; }
   .group { scroll-margin-top: calc(var(--header-height) + 1.5rem); padding-bottom: clamp(3.5rem, 9vh, 6rem); }
   .group ul { list-style: none; margin: var(--space-lg) 0 0; padding: 0; }
 

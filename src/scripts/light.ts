@@ -1,13 +1,14 @@
-/** 白い画面をゆっくり流れる、青から緑の光の帯。点滅はしない。 */
+/** 画面をゆっくり流れる、青から緑の光の帯。点滅はしない。ダークモードでは濃紺の地に弱めて映す */
 const FRAG = `#version 300 es
-precision highp float; uniform vec2 size; uniform float time; out vec4 o;
+precision highp float; uniform vec2 size; uniform float time, dark; out vec4 o;
 vec3 spectrum(float t){
   t=clamp(t,0.,1.)*3.;
   vec3 a=vec3(.36,.28,1.), b=vec3(.06,.52,1.), c=vec3(.02,.84,.95), d=vec3(.22,.95,.60);
   return t<1.?mix(a,b,smoothstep(0.,1.,t)):t<2.?mix(b,c,smoothstep(0.,1.,t-1.)):mix(c,d,smoothstep(0.,1.,t-2.));
 }
 void main(){
-  vec2 p=gl_FragCoord.xy/size; float a=size.x/size.y, x=p.x*max(a,.8); vec3 col=vec3(1.);
+  vec3 bg=mix(vec3(1.),vec3(12.,20.,36.)/255.,dark);
+  vec2 p=gl_FragCoord.xy/size; float a=size.x/size.y, x=p.x*max(a,.8); vec3 col=bg;
   for(int i=0;i<8;i++){
     float k=float(i), y=.52-k*.070+p.x*.20
       +.11*sin(x*1.25+time*.19+k*.42)+.045*sin(x*2.7-time*.24+k*.95)+.018*sin(x*5.3+time*.3+k*2.1);
@@ -16,11 +17,11 @@ void main(){
     float edge=mix(.0035,.05,fold*fold), tail=.07+.17*fold;
     float glow=d>0.?exp(-d/edge):exp(d/tail);
     float hue=p.x*.8+.16*sin(x*.9+time*.11+k*.7)+(k-3.)*.035;
-    col=mix(col,spectrum(hue),glow*(.20+.30*(1.-fold)));
+    col=mix(col,spectrum(hue),glow*(.20+.30*(1.-fold))*mix(1.,.42,dark));
     // 折り目に乗る白い光
-    col=mix(col,vec3(1.),exp(-abs(d+edge)/.006)*(1.-fold)*.42);
+    col=mix(col,vec3(1.),exp(-abs(d+edge)/.006)*(1.-fold)*mix(.42,.12,dark));
   }
-  col=mix(vec3(1.),col,smoothstep(0.,.20,p.y));
+  col=mix(bg,col,smoothstep(0.,.20,p.y));
   col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
   o=vec4(col,1.);
 }`;
@@ -55,7 +56,7 @@ function run(canvas: HTMLCanvasElement) {
   const q = gl.getAttribLocation(prog, 'q');
   gl.enableVertexAttribArray(q);
   gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
-  const [size, clock] = ['size', 'time'].map(n => gl.getUniformLocation(prog, n));
+  const [size, clock, dark] = ['size', 'time', 'dark'].map(n => gl.getUniformLocation(prog, n));
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0, last = 0, time = 8, onScreen = false;
@@ -77,6 +78,7 @@ function run(canvas: HTMLCanvasElement) {
     }
     gl!.uniform2f(size, w, h);
     gl!.uniform1f(clock, time);
+    gl!.uniform1f(dark, document.documentElement.dataset.theme === 'dark' ? 1 : 0);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
     canvas.dataset.ready = '';
     if (!still.matches) queue();
@@ -87,4 +89,5 @@ function run(canvas: HTMLCanvasElement) {
 
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; queue(); }).observe(canvas);
   addEventListener('resize', queue);
+  new MutationObserver(queue).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 }

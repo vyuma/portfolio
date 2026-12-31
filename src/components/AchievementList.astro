@@ -88,7 +88,7 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
     flex-wrap: wrap;
     gap: var(--space-sm);
     padding: var(--space-md) 0;
-    background: rgb(255 255 255 / 0.95);
+    background: var(--color-veil);
   }
 
   button {
@@ -103,7 +103,7 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
   }
 
   button:hover { border-color: var(--color-primary); }
-  button[aria-pressed='true'] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  button[aria-pressed='true'] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-bg); }
 
   .year { display: grid; gap: var(--space-md); padding: var(--space-2xl) 0 0; }
   .year[hidden], li[hidden] { display: none; }

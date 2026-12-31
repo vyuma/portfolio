@@ -11,14 +11,18 @@
     "deploy:redirect": "wrangler deploy -c redirect/wrangler.jsonc"
   },
   "dependencies": {
-    "@astrojs/preact": "^4.0.4",
-    "@astrojs/rss": "^4.0.11",
-    "astro": "^5.3.0",
-    "preact": "^10.26.2"
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.5.5"
   },
   "devDependencies": {
     "@ibm/plex-sans-jp": "^3.0.0",
     "subset-font": "^2.10.0",
     "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }

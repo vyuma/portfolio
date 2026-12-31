@@ -133,7 +133,7 @@ const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
     gap: 0.25em;
     padding: var(--space-xs) var(--space-md);
     background-color: var(--color-primary);
-    color: #fff;
+    color: var(--color-bg);
     border-radius: var(--radius-sm);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -143,6 +143,6 @@ const rating = Math.max(0, Math.min(5, Math.round(food.rating ?? 0)));
 
   .food-link:hover {
     background-color: var(--color-primary-hover);
-    color: #fff;
+    color: var(--color-bg);
   }
 </style>

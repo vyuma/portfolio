@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import preact from "@astrojs/preact";
 import { siteFonts } from "./fonts.mjs";
 
 // https://astro.build/config
@@ -11,5 +10,9 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // CSSは小さいのでHTMLに含め、読み込み待ちをなくす
   build: { inlineStylesheets: 'always' },
-  integrations: [preact(), siteFonts()]
+  // 行内の要素どうしの空白を、これまでどおり残す
+  compressHTML: true,
+  // 指定しないと、スクロール連動のアニメーションが、ブラウザの読めない短い書き方に圧縮されて止まる
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
+  integrations: [siteFonts()]
 });

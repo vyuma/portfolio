@@ -155,6 +155,8 @@ export const en: Record<string, string> = {
   // ブログ
   'ハッカソンアイディア出しアンチパターン': 'Anti-patterns in hackathon brainstorming', '約50回のハッカソン経験をもとに、避けたいアイディアの型と、課題と解決策の絞り込み方をまとめた記事です。': 'What I learned from about 50 hackathons: ideas to avoid, and how to narrow down problems and solutions.',
   'ポートフォリオサイトをリニューアルしました': 'I redesigned my portfolio', 'デザインを全面刷新し、実績データの整理とブログ基盤の作り直しを行いました。設計方針のメモです。': 'Notes on a full redesign, reorganized achievements and a rebuilt blog.',
+  'ポートフォリオを白と光のデザインに作り直しました': 'Rebuilding my portfolio in white and light', '2026年冬のリニューアルの記録です。デザインの考え方、試してやめたこと、Astro、WebGL2、Cloudflare Workersを使った作り方をまとめました。': 'Notes on the winter 2026 redesign: the concept, what I tried and dropped, and how it is built with Astro, WebGL2 and Cloudflare Workers.',
+  'デザイン': 'Design',
   'お知らせ': 'News', '開発': 'Development',
 
   // 好きなお店

@@ -1,0 +1,51 @@
+---
+import { useLang } from '../i18n';
+
+const { l } = useLang(Astro.url);
+---
+<button class="theme" type="button" aria-label={l('ダークモード', 'Dark mode')} aria-pressed="false">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="moon" d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z" />
+    <g class="sun"><circle cx="10" cy="10" r="3.2" /><path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1" /></g>
+  </svg>
+</button>
+
+<script>
+  // 実際に色を変えるのは BaseLayout の先頭のスクリプト。ここでは選択を覚えて知らせる
+  const button = document.querySelector<HTMLButtonElement>('.theme')!;
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+  const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+  new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  sync();
+  button.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    // 端末の設定と同じに戻したら、また端末に合わせる
+    if (next === system) localStorage.removeItem('theme');
+    else localStorage.setItem('theme', next);
+    dispatchEvent(new Event('theme'));
+  });
+</script>
+
+<style>
+  .theme {
+    order: 1;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 12px;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .theme:hover { color: var(--color-primary); }
+  svg { display: block; width: 20px; height: 20px; }
+  .sun, :global([data-theme='dark']) .moon { display: none; }
+  :global([data-theme='dark']) .sun { display: inline; }
+
+  @media screen and (min-width: 768px) {
+    .theme { margin: 0 -12px 0 calc(var(--space-xl) - 12px); }
+  }
+</style>
