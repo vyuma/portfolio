@@ -17,6 +17,8 @@ export async function getStaticPaths() {
   }));
 }
 
+// 記事が少ないタグページは内容が薄いので、検索結果に出さない
+const INDEX_FROM = 3;
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 
@@ -24,8 +26,8 @@ function fmtDate(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 ---
-<BaseLayout pageTitle={`「${tag}」の記事 | 坊田裕磨（やづや）`} description={`坊田裕磨（やづや）のブログから、「${tag}」の記事をまとめています。`} crumbs={[['ブログ', '/blog/'], [tag, `/tags/${tag}/`]]} fullWidth>
-  <PageHero title={`#${tag}`} subtitle={`${posts.length} posts`} />
+<BaseLayout pageTitle={`「${tag}」の記事 | 坊田裕磨（やづや）`} description={`坊田裕磨（やづや）のブログから、「${tag}」の記事をまとめています。`} crumbs={[['ブログ', '/blog/'], [tag, `/tags/${tag}/`]]} noindex={posts.length < INDEX_FROM} fullWidth>
+  <PageHero title={`#${tag}`} subtitle={`${posts.length}件の記事`} />
   <div class="page-container">
     <ul class="post-list">
       {posts.map(post => (

@@ -12,7 +12,7 @@ for (const post of posts) {
 }
 const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 ---
-<BaseLayout pageTitle="ブログのタグ一覧 | 坊田裕磨（やづや）" description="坊田裕磨（やづや）のブログ記事を、タグごとに探せます。" crumbs={[['ブログ', '/blog/'], ['タグ一覧', '/tags/']]} fullWidth>
+<BaseLayout pageTitle="ブログのタグ一覧 | 坊田裕磨（やづや）" description="坊田裕磨（やづや）のブログ記事を、タグごとに探せます。" crumbs={[['ブログ', '/blog/'], ['タグ一覧', '/tags/']]} noindex fullWidth>
   <PageHero title="タグ一覧" />
   <div class="page-container">
     {tags.length === 0 ? (

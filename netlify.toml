@@ -1,0 +1,6 @@
+# 旧サイト（vyumaportfolio.netlify.app）を bodayuma.com に転送する。Cloudflare では使われない
+[[redirects]]
+  from = "/*"
+  to = "https://bodayuma.com/:splat"
+  status = 301
+  force = true

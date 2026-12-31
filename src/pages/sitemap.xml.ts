@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 
 // 固定ページは src/pages から自動で集めるので、ページを足せばサイトマップにも載る
 const files = Object.keys(import.meta.glob('./**/*.astro'));
-const redirects = ['/about/', '/timeline/', '/404/'];
+const redirects = ['/about/', '/timeline/', '/404/', '/tags/'];
 
 export async function GET({ site }: APIContext) {
   const pages = files
@@ -12,7 +12,9 @@ export async function GET({ site }: APIContext) {
     .filter(p => !redirects.includes(p));
 
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  const tags = [...new Set(posts.flatMap(p => p.data.tags))];
+  // 記事が3件未満のタグページは noindex（tags/[tag].astro）なので載せない
+  const tags = [...new Set(posts.flatMap(p => p.data.tags))]
+    .filter(t => posts.filter(p => p.data.tags.includes(t)).length >= 3);
 
   const entries: { path: string; lastmod?: Date }[] = [
     ...pages.sort().map(path => ({ path })),

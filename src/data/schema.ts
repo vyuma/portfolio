@@ -1,6 +1,6 @@
 /** 検索エンジンとAI検索に、誰のサイトかを伝える構造化データ（schema.org）。画面に出している事実だけを載せる */
 import { highlightGroups, type Highlight } from './achievements';
-import { products } from './products';
+import { products, type Product } from './products';
 import { profile, socials } from './profile';
 
 const clean = (s: string) => s.replaceAll('\u200b', '');
@@ -48,10 +48,17 @@ export const breadcrumb = (site: URL, ...items: [name: string, path: string][]) 
   })),
 });
 
+const geneon: Product = {
+  name: 'Geneon',
+  description: '6G時代に需要が増える高周波回路の設計を、AIエージェントで自動化するプロジェクト。',
+  awards: ['未踏アドバンスト IPA 2026年度上期 採択'],
+  url: 'https://geneon.ai',
+};
+
 export const productList = (site: URL) => ({
   '@type': 'ItemList',
   name: '坊田裕磨の開発プロダクト',
-  itemListElement: products.map((p, i) => ({
+  itemListElement: [geneon, ...products].map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     item: {
