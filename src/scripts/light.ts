@@ -1,6 +1,6 @@
 /** 白い画面をゆっくり流れる、青から緑の光の帯。点滅はしない。 */
 const FRAG = `#version 300 es
-precision highp float; uniform vec2 size,mouse; uniform float time; out vec4 o;
+precision highp float; uniform vec2 size; uniform float time; out vec4 o;
 vec3 spectrum(float t){
   t=clamp(t,0.,1.)*3.;
   vec3 a=vec3(.36,.28,1.), b=vec3(.06,.52,1.), c=vec3(.02,.84,.95), d=vec3(.22,.95,.60);
@@ -8,11 +8,9 @@ vec3 spectrum(float t){
 }
 void main(){
   vec2 p=gl_FragCoord.xy/size; float a=size.x/size.y, x=p.x*max(a,.8); vec3 col=vec3(1.);
-  float m=p.x-mouse.x, near=exp(-m*m*8.);
   for(int i=0;i<8;i++){
     float k=float(i), y=.52-k*.070+p.x*.20
       +.11*sin(x*1.25+time*.19+k*.42)+.045*sin(x*2.7-time*.24+k*.95)+.018*sin(x*5.3+time*.3+k*2.1);
-    y+=near*clamp(mouse.y-y,-.3,.3)*(.32-k*.03);
     float d=p.y-y, fold=.5+.5*sin(x*1.7-time*.13+k*2.4);
     // 上側は鋭く、下側は長く尾を引く。fold で布のように表情が変わる
     float edge=mix(.0035,.05,fold*fold), tail=.07+.17*fold;
@@ -57,22 +55,18 @@ function run(canvas: HTMLCanvasElement) {
   const q = gl.getAttribLocation(prog, 'q');
   gl.enableVertexAttribArray(q);
   gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
-  const [size, mouse, clock] = ['size', 'mouse', 'time'].map(n => gl.getUniformLocation(prog, n));
+  const [size, clock] = ['size', 'time'].map(n => gl.getUniformLocation(prog, n));
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const at = { x: 0.7, y: 0.4, tx: 0.7, ty: 0.4 };
-  let raf = 0, last = 0, moved = -1e4, time = 8, onScreen = false;
+  let raf = 0, last = 0, time = 8, onScreen = false;
 
   function frame(ms: number) {
     raf = 0;
-    // 流れはゆっくりなので、カーソルが動いていない間は約30fpsで足りる
-    if (!still.matches && ms - moved > 1500 && ms - last < 30) return queue();
+    // 流れはゆっくりなので、約30fpsで足りる
+    if (!still.matches && ms - last < 30) return queue();
     const dt = Math.min(0.05, Math.max(0, (ms - last) / 1000));
     last = ms;
     if (!still.matches) time += dt;
-    const ease = 1 - Math.exp(-dt * 2);
-    at.x += (at.tx - at.x) * ease;
-    at.y += (at.ty - at.y) * ease;
     // もともと柔らかい光なので、小さく描いて引き伸ばしても見た目はほぼ変わらない
     const dpr = Math.min(devicePixelRatio, 1.5, Math.sqrt(MAX_PIXELS / (canvas.clientWidth * canvas.clientHeight)));
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
@@ -82,7 +76,6 @@ function run(canvas: HTMLCanvasElement) {
       gl!.viewport(0, 0, w, h);
     }
     gl!.uniform2f(size, w, h);
-    gl!.uniform2f(mouse, at.x, at.y);
     gl!.uniform1f(clock, time);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
     canvas.dataset.ready = '';
@@ -94,11 +87,4 @@ function run(canvas: HTMLCanvasElement) {
 
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; queue(); }).observe(canvas);
   addEventListener('resize', queue);
-  canvas.parentElement!.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || still.matches) return;
-    moved = performance.now();
-    const box = canvas.getBoundingClientRect();
-    at.tx = (e.clientX - box.left) / box.width;
-    at.ty = 1 - (e.clientY - box.top) / box.height;
-  });
 }
