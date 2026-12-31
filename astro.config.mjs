@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+import { csp } from "./csp.mjs";
 import { siteFonts } from "./fonts.mjs";
 
 // https://astro.build/config
@@ -14,5 +15,5 @@ export default defineConfig({
   compressHTML: true,
   // 指定しないと、スクロール連動のアニメーションが、ブラウザの読めない短い書き方に圧縮されて止まる
   vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
-  integrations: [siteFonts()]
+  integrations: [siteFonts(), csp()]
 });
