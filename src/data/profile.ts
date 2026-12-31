@@ -41,6 +41,7 @@ export const profile = {
 export const socials = [
   { id: 'x', label: 'X（旧Twitter）', account: '@yaduya2', url: 'https://x.com/yaduya2' },
   { id: 'github', label: 'GitHub', account: 'vyuma', url: 'https://github.com/vyuma' },
+  { id: 'qiita', label: 'Qiita', account: 'vyuma', url: 'https://qiita.com/vyuma' },
   { id: 'linkedin', label: 'LinkedIn', account: 'Yuma Boda', url: 'https://www.linkedin.com/in/yuma-boda-4821b02b8/' },
   { id: 'facebook', label: 'Facebook', account: '坊田裕磨', url: 'https://www.facebook.com/profile.php?id=61568847274162' },
 ] as const;

@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { achievements, highlightGroups } from '../data/achievements';
+import { articles } from '../data/articles';
 import { products } from '../data/products';
 import { profile, socials } from '../data/profile';
 import { highlightText } from '../data/schema';
@@ -42,6 +43,7 @@ ${products.map(p => `- ${p.url || p.githubUrl ? `[${p.name}](${p.url ?? p.github
 ## ブログ
 
 ${posts.map(p => `- [${p.data.title}](${url(`/blog/${p.id}/`)}): ${p.data.description}`).join('\n')}
+${articles.map(a => `- [${a.title}](${a.url}): ${a.description}（${a.site}）`).join('\n')}
 
 ## 公式アカウント
 
