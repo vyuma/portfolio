@@ -1,0 +1,80 @@
+/** 検索エンジンとAI検索に、誰のサイトかを伝える構造化データ（schema.org）。画面に出している事実だけを載せる */
+import { highlightGroups, type Highlight } from './achievements';
+import { products } from './products';
+import { profile, socials } from './profile';
+
+const clean = (s: string) => s.replaceAll('\u200b', '');
+const abs = (path: string, site: URL) => new URL(path, site).href;
+
+/** 「2026年9月 OpenAI Codex Student Builder Fest 優勝（Poietra）」 */
+export const highlightText = (h: Highlight) => {
+  const [y, m] = h.date.split('.');
+  return clean(`${y}年${m}月 ${h.event} ${h.result}${h.product ? `（${h.product}）` : ''}`);
+};
+
+const awards = highlightGroups
+  .flatMap(g => g.items)
+  .filter(h => /賞|優勝|グランプリ|顕彰|位|1st|Award/.test(h.result + h.event) && !/^採択|^国内プログラム採択/.test(h.result))
+  .map(highlightText);
+
+const personRef = (site: URL) => ({ '@type': 'Person', '@id': abs('/#person', site), name: profile.name, url: site.href });
+
+export const person = (site: URL) => ({
+  ...personRef(site),
+  alternateName: profile.alternateNames,
+  description: profile.summary,
+  jobTitle: 'フルスタックエンジニア',
+  affiliation: { '@type': 'CollegeOrUniversity', name: '名古屋大学大学院 医学系研究科' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: '名古屋大学 理学部物理学科' },
+  knowsAbout: profile.interests,
+  award: awards,
+  sameAs: socials.map(s => s.url),
+});
+
+export const website = (site: URL) => ({
+  '@type': 'WebSite',
+  '@id': abs('/#website', site),
+  url: site.href,
+  name: '坊田 裕磨（やづや）',
+  alternateName: ['やづや', 'bodayuma'],
+  inLanguage: 'ja',
+  publisher: { '@id': abs('/#person', site) },
+});
+
+export const breadcrumb = (site: URL, ...items: [name: string, path: string][]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['トップ', '/'] as [string, string], ...items].map(([name, path], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: abs(path, site),
+  })),
+});
+
+export const productList = (site: URL) => ({
+  '@type': 'ItemList',
+  name: '坊田裕磨の開発プロダクト',
+  itemListElement: products.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'CreativeWork',
+      name: p.name,
+      description: p.description,
+      ...(p.url && { url: p.url }),
+      ...(p.githubUrl && { sameAs: p.githubUrl }),
+      ...(p.awards.length && { award: p.awards.map(clean) }),
+      contributor: { '@id': abs('/#person', site) },
+    },
+  })),
+});
+
+export const blogPosting = (site: URL, path: string, d: { title: string; description: string; pubDate: Date; updatedDate?: Date; tags: string[] }) => ({
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString().slice(0, 10),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString().slice(0, 10),
+  keywords: d.tags,
+  inLanguage: 'ja',
+  mainEntityOfPage: abs(path, site),
+  image: abs('/og.jpg', site),
+  author: personRef(site),
+});

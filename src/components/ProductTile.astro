@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import OpenButton from './OpenButton.astro';
 import type { Product } from '../data/products';
 
 interface Props {
@@ -27,8 +28,8 @@ const { product, large = false } = Astro.props;
     )}
     {(product.url || product.githubUrl) && (
       <p class="links">
-        {product.url && <a class="text-link" href={product.url} target="_blank" rel="noopener noreferrer">{product.name}を開く</a>}
-        {product.githubUrl && <a class="text-link" href={product.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>}
+        {product.url && <OpenButton href={product.url} label={`${product.name}を開く`} small />}
+        {product.githubUrl && <OpenButton href={product.githubUrl} label="GitHubを開く" small quiet />}
       </p>
     )}
   </div>
@@ -86,7 +87,7 @@ const { product, large = false } = Astro.props;
     font-weight: 500;
   }
 
-  .links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-sm); }
+  .links { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
 
   @media (min-width: 900px) {
     .large { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--space-2xl); align-items: center; }

@@ -3,12 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Geneon from '../components/Geneon.astro';
 import ProductTile from '../components/ProductTile.astro';
+import { productList } from '../data/schema';
 import { products } from '../data/products';
 
 const [first, ...rest] = products;
 ---
-<BaseLayout pageTitle="プロダクト | 坊田裕磨（やづや）" fullWidth>
-  <PageHero title="プロダクト" subtitle="ハッカソンと未踏で、チームでつくってきたもの。" />
+<BaseLayout pageTitle="開発プロダクト | 坊田裕磨（やづや）"
+  description="坊田裕磨（やづや）が開発したプロダクトの一覧。高周波回路をAIで設計するGeneon、姿勢改善アプリPiiiN、動画制作ツールPoietra、物理学習サービスPhysiquestなどを紹介しています。"
+  crumbs={[['開発プロダクト', '/products/']]}
+  schema={[productList(Astro.site!)]}
+  fullWidth>
+  <PageHero title="開発プロダクト" subtitle="ハッカソンと未踏で、チームでつくってきたもの。" />
   <Geneon />
   <div class="container list">
     <ProductTile product={first} large />

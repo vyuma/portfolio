@@ -2,19 +2,34 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import { breadcrumb, person, website } from '../data/schema';
 
 interface Props {
   pageTitle?: string;
   description?: string;
   fullWidth?: boolean;
+  /** 検索結果に出さない */
+  noindex?: boolean;
+  /** パンくず。トップより下の階層 */
+  crumbs?: [name: string, path: string][];
+  /** このページだけの構造化データ */
+  schema?: object[];
 }
 
 const {
   pageTitle = '坊田 裕磨（やづや）– ポートフォリオ',
   description = '坊田 裕磨（bodayuma）のポートフォリオサイトです。フルスタックエンジニアリングをしながら幅広い開発を行なっています。',
   fullWidth = false,
+  noindex = false,
+  crumbs = [],
+  schema = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const site = Astro.site!;
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [website(site), person(site), ...(crumbs.length ? [breadcrumb(site, ...crumbs)] : []), ...schema],
+}).replaceAll('<', '\\u003c');
 ---
 <html lang="ja">
   <head>
@@ -33,7 +48,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <link rel="alternate" type="application/rss+xml" title="坊田裕磨（やづや）のブログ" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/plain" title="AI向けの要約（llms.txt）" href="/llms.txt" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />

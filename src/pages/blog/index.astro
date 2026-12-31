@@ -10,7 +10,7 @@ function fmtDate(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 ---
-<BaseLayout pageTitle="ブログ | 坊田裕磨（やづや）" description="やづやのブログ。開発・ハッカソン・研究の記録。" fullWidth>
+<BaseLayout pageTitle="ブログ | 坊田裕磨（やづや）" description="坊田裕磨（やづや）のブログ。開発、ハッカソン、研究の記録です。" crumbs={[['ブログ', '/blog/']]} fullWidth>
   <PageHero title="ブログ" subtitle="開発、ハッカソン、研究の記録です。" />
 
   <div class="page-container">
@@ -43,7 +43,7 @@ function fmtDate(d: Date) {
     )}
 
     <div class="blog-footer">
-      <a href="/tags" class="footer-link">タグ一覧</a>
+      <a href="/tags/" class="footer-link">タグ一覧</a>
       <span class="footer-sep">·</span>
       <a href="/rss.xml" class="footer-link">RSS</a>
     </div>

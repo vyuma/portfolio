@@ -4,8 +4,12 @@ import PageHero from '../components/PageHero.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
 import { profile } from '../data/profile';
 ---
-<BaseLayout pageTitle="経歴 | 坊田裕磨（やづや）" fullWidth>
-  <PageHero title="経歴" subtitle="物理学から医学へ。学業、役職、インターン、受賞の歩みです。" />
+<BaseLayout pageTitle="経歴・プロフィール | 坊田裕磨（やづや）"
+  description="坊田裕磨（やづや）のプロフィールと経歴。名古屋大学 理学部物理学科から大学院 医学系研究科へ進み、研究と並行して開発と起業活動をしています。学業、役職、インターン、所属をまとめています。"
+  crumbs={[['経歴・プロフィール', '/career/']]}
+  fullWidth>
+  <PageHero title="経歴・プロフィール" subtitle="物理学から医学へ。学業、役職、インターン、受賞の歩みです。" />
+  <p class="container summary">{profile.summary}</p>
   <div class="container layout">
     <CareerTimeline />
     <aside>
@@ -16,6 +20,7 @@ import { profile } from '../data/profile';
 </BaseLayout>
 
 <style>
+  .summary { margin-bottom: var(--space-3xl); }
   .layout { display: grid; gap: var(--space-3xl); }
   h2 { margin: 0 0 var(--space-md); font-size: var(--text-xl); }
   ul { list-style: none; margin: 0; padding: 0; }

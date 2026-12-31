@@ -115,7 +115,9 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
   p { margin: 0; max-width: none; }
   .result { color: var(--color-primary); font-weight: 500; }
   .desc { font-size: var(--text-sm); color: var(--color-text-muted); }
-  .links { display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: var(--text-sm); margin-top: var(--space-xs); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); font-size: var(--text-sm); margin-top: var(--space-xs); }
+  .links a { --line: var(--color-border); color: var(--color-text-muted); font-weight: 400; }
+  .links a:hover { color: var(--color-primary); }
 
   @media (min-width: 800px) {
     .year { grid-template-columns: 9rem 1fr; }

@@ -4,7 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import FoodCard from '../components/FoodCard.astro';
 import { foods } from '../data/foods';
 ---
-<BaseLayout pageTitle="好きなお店 | 坊田裕磨（やづや）" fullWidth>
+<BaseLayout pageTitle="好きなお店 | 坊田裕磨（やづや）"
+  description="坊田裕磨（やづや）のお気に入りのお店を、写真とあわせて紹介しています。"
+  crumbs={[['好きなお店', '/food/']]}
+  fullWidth>
   <PageHero title="好きなお店" subtitle="お気に入りのお店です。" />
   <div class="container">
     <div class="food-grid">

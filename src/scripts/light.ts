@@ -27,7 +27,18 @@ void main(){
   o=vec4(col,1.);
 }`;
 
+const MAX_PIXELS = 450_000;
+
+/** 画面に入って初めて準備する。見えていない波のために、ページを開く速さを落とさない */
 export function startLight(canvas: HTMLCanvasElement) {
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    run(canvas);
+  }, { rootMargin: '200px' }).observe(canvas);
+}
+
+function run(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl2', { antialias: false });
   if (!gl) return;
   const prog = gl.createProgram()!;
@@ -62,7 +73,8 @@ export function startLight(canvas: HTMLCanvasElement) {
     const ease = 1 - Math.exp(-dt * 2);
     at.x += (at.tx - at.x) * ease;
     at.y += (at.ty - at.y) * ease;
-    const dpr = Math.min(devicePixelRatio, 1.5);
+    // もともと柔らかい光なので、小さく描いて引き伸ばしても見た目はほぼ変わらない
+    const dpr = Math.min(devicePixelRatio, 1.5, Math.sqrt(MAX_PIXELS / (canvas.clientWidth * canvas.clientHeight)));
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;

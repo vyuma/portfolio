@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { achievements } from '../data/achievements';
 import AchievementList from '../components/AchievementList.astro';
 ---
-<BaseLayout pageTitle="実績 | 坊田裕磨（やづや）" fullWidth>
-  <PageHero title="実績" subtitle="2022年からの受賞、採択、登壇、活動の記録です。" />
+<BaseLayout pageTitle="受賞・登壇実績 | 坊田裕磨（やづや）"
+  description={`坊田裕磨（やづや）の受賞、採択、登壇の一覧（${achievements.length}件）。OpenAI Codex Student Builder Fest優勝、U-22プログラミング・コンテスト入賞、未踏アドバンスト採択などを年ごとに掲載しています。`}
+  crumbs={[['受賞・登壇実績', '/achievements/']]}
+  fullWidth>
+  <PageHero title="受賞・登壇実績" subtitle="2022年からの受賞、採択、登壇、活動の記録です。" />
   <div class="container">
     <AchievementList />
   </div>

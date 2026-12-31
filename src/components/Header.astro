@@ -15,16 +15,12 @@ import Hamburger from './Hamburger.astro';
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: rgb(255 255 255 / 0.72);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background-color: rgb(255 255 255 / 0.95);
   }
 
   @supports (animation-timeline: scroll()) {
     .site-header {
       background-color: transparent;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
       animation: header-solid linear both;
       animation-timeline: scroll();
       animation-range: 0 80px;
@@ -32,8 +28,8 @@ import Hamburger from './Hamburger.astro';
   }
 
   @keyframes header-solid {
-    from { background-color: rgb(255 255 255 / 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
-    to { background-color: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    from { background-color: rgb(255 255 255 / 0); }
+    to { background-color: rgb(255 255 255 / 0.95); }
   }
 
   .site-nav {

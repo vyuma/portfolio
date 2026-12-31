@@ -3,6 +3,10 @@ export const profile = {
   nameOrigin: 'boudayuuma → yadu + ya → yaduya → やづや',
   handle: 'やづや',
   nameEn: 'Yuma Boda',
+  reading: 'ぼうだ ゆうま',
+  alternateNames: ['やづや', 'ぼうだ ゆうま', 'Yuma Boda', 'bodayuma', 'yaduya'],
+  /** 経歴ページ、構造化データ、llms.txt で共通の自己紹介 */
+  summary: '坊田裕磨（ぼうだ ゆうま、ハンドルネームはやづや）は、名古屋大学大学院 医学系研究科の修士1年で、フルスタックエンジニアです。データ駆動生物学研究室で意思決定系を研究しながら、IPA 未踏アドバンスト事業のイノベータとして、高周波回路をAIで自動設計する「Geneon」を開発しています。物理学習サービス「Physiquest」と名大アントレ部「NueStar」の代表も務めています。',
   affiliation: '名古屋大学大学院 医学系研究科 医科学専攻 修士1年',
   lab: 'データ駆動生物学研究室',
   interests: [

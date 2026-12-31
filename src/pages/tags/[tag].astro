@@ -24,7 +24,7 @@ function fmtDate(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 ---
-<BaseLayout pageTitle={`#${tag} - vyuma`} fullWidth>
+<BaseLayout pageTitle={`「${tag}」の記事 | 坊田裕磨（やづや）`} description={`坊田裕磨（やづや）のブログから、「${tag}」の記事をまとめています。`} crumbs={[['ブログ', '/blog/'], [tag, `/tags/${tag}/`]]} fullWidth>
   <PageHero title={`#${tag}`} subtitle={`${posts.length} posts`} />
   <div class="page-container">
     <ul class="post-list">
@@ -40,7 +40,7 @@ function fmtDate(d: Date) {
       ))}
     </ul>
     <div class="page-footer">
-      <a href="/tags" class="footer-link">タグ一覧へ戻る</a>
+      <a href="/tags/" class="footer-link">タグ一覧へ戻る</a>
     </div>
   </div>
 </BaseLayout>
