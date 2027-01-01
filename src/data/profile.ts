@@ -59,6 +59,7 @@ export const linkedOrganizations = [
   { name: '100program', url: 'https://100program.jp/' },
   { name: "MIRAI CREATOR'Z", url: 'https://web.mirai-creatorz.com/list' },
   { name: '学生アイディアファクトリー', url: 'https://si-fa.net/' },
+  { name: 'Google AI 公式学生アンバサダー', url: 'https://blog.google/intl/ja-jp/feed/google-ai/' },
   { name: '学術サーバー', url: 'https://gakusabanu.github.io/gakusaba/' },
   { name: '全国自主ゼミサークルの会', url: 'https://sites.google.com/view/national-academic-circles/' },
 ];
