@@ -46,7 +46,18 @@ export const otherProfiles = [
 export const nuestar = { name: 'NueStar', url: 'https://nuestar.app' };
 
 /** 所属の一覧でリンクにする団体。名前の先頭で見分ける */
-export const linkedOrganizations = [nuestar, { name: 'Physiquest', url: 'https://www.physiquest.net' }];
+export const linkedOrganizations = [
+  nuestar,
+  { name: 'Physiquest', url: 'https://www.physiquest.net' },
+  { name: 'アプリ開発団体 jack', url: 'https://www.jackapp.jp/' },
+  { name: 'STECH', url: 'https://stech.jinnen.co.jp/' },
+  { name: '一般社団法人未踏', url: 'https://www.mitou.org/index.html' },
+  { name: 'MeltingHack', url: 'https://melting-hack.tokyo/' },
+  { name: 'JPHACKS', url: 'https://jphacks.com/' },
+  { name: '100program', url: 'https://100program.jp/' },
+  { name: "MIRAI CREATOR'Z", url: 'https://web.mirai-creatorz.com/list' },
+  { name: '学生アイディアファクトリー', url: 'https://si-fa.net/' },
+];
 
 export const socials = [
   { id: 'x', label: 'X（旧Twitter）', account: '@yaduya2', url: 'https://x.com/yaduya2' },
