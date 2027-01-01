@@ -130,7 +130,6 @@ export const en: Record<string, string> = {
   'Google AI 公式学生アンバサダー 就任': 'Google AI Student Ambassador', 'Google AI学生アンバサダープログラムに採択。Weekly MVP・Campus MVPに選出': 'Chosen as Weekly MVP and Campus MVP.',
   '学生アイデアファクトリー サマーキャンプ 実行委員': 'Organizing committee, Student Idea Factory summer camp',
   'アイクリスタル株式会社 長期インターン': 'Long-term internship at Aixtal', 'アイクリスタル株式会社': 'Aixtal', '機械学習分野での実務経験': 'Hands-on machine learning work.',
-  'クイックとイノベーション ハッカソンインターン': 'Hackathon internship', 'クイックとイノベーション': 'Quick and Innovation',
   'AVILEN 1週間インターン 個人賞受賞': 'One-week internship at AVILEN, Individual Award', 'AIコンサルタント業務を経験し個人賞を受賞': 'Worked as an AI consultant.',
   'GA Technology 1dayインターン': 'One-day internship at GA technologies',
   'キーエンス財団 一時奨学金 採択': 'Keyence Foundation scholarship', 'キーエンス財団': 'Keyence Foundation',

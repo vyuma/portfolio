@@ -4,6 +4,8 @@ export interface CareerEntry {
   title: string;
   organization: string;
   description?: string;
+  /** 公式ページ。見出しがリンクになる */
+  url?: string;
   category: 'education' | 'role' | 'intern' | 'award' | 'certification';
 }
 
@@ -12,6 +14,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2022, 3),
     title: '名古屋大学 理学部物理学科 入学',
+    url: 'https://www.phys.nagoya-u.ac.jp/',
     organization: '名古屋大学',
     description: '理学部物理学科に入学。教職課程も同時に履修開始。',
     category: 'education',
@@ -38,6 +41,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 2),
     title: '総長顕彰 正課外活動への取り組み表彰',
+    url: 'https://note.com/nagoyauniversity/n/na7818f04dbf5',
     organization: '名古屋大学',
     description: '正課外活動での顕著な功績を認められ総長より表彰',
     category: 'award',
@@ -45,6 +49,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 3),
     title: '名古屋大学 医学系研究科 入学',
+    url: 'https://www.med.nagoya-u.ac.jp/medical_J/',
     organization: '名古屋大学',
     description: '医学系研究科修士課程に進学',
     category: 'education',
@@ -52,6 +57,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 4),
     title: 'CIBoG卓越大学院プログラム 採択',
+    url: 'https://cibog.med.nagoya-u.ac.jp/',
     organization: '名古屋大学',
     description: '卓越大学院プログラムCIBoGに採択',
     category: 'education',
@@ -62,6 +68,7 @@ export const careers: CareerEntry[] = [
     startDate: new Date(2022, 5),
     endDate: new Date(2024, 5),
     title: '名大学術サーバー 創設 / 代表・副代表・システムマネージャー歴任',
+    url: 'https://gakusabanu.github.io/gakusaba/',
     organization: '名大学術サーバー',
     description: '自主ゼミサークルを創設し、代表・副代表・システムマネージャーを歴任',
     category: 'role',
@@ -69,6 +76,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2023, 4),
     title: 'Physiquest メンバー / 運営 / 代表',
+    url: 'https://www.physiquest.net',
     organization: 'Physiquest',
     description: '物理学教育Webサイトの運営・代表を務める',
     category: 'role',
@@ -76,6 +84,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2024, 3),
     title: '全国自主ゼミサークル 創設 / 副代表・運営・顧問 歴任',
+    url: 'https://sites.google.com/view/national-academic-circles/',
     organization: '全国自主ゼミサークルの会',
     description: '全国の自主ゼミサークルの代表者によるサークルを創設。副代表兼務。',
     category: 'role',
@@ -84,6 +93,7 @@ export const careers: CareerEntry[] = [
     startDate: new Date(2024, 3),
     endDate: new Date(2025, 2),
     title: 'jack アドバイス係',
+    url: 'https://www.jackapp.jp/',
     organization: 'jack',
     description: '名大アプリ開発団体jackのアドバイス係に就任',
     category: 'role',
@@ -92,6 +102,7 @@ export const careers: CareerEntry[] = [
     startDate: new Date(2024, 5),
     endDate: new Date(2024, 11),
     title: 'jack AI Competition for Koi-Koi (jACK) 運営委員長',
+    url: 'https://www.jackapp.jp/',
     organization: 'jack',
     description: 'AI花札コンペティションの運営委員長を務める',
     category: 'role',
@@ -100,6 +111,7 @@ export const careers: CareerEntry[] = [
     startDate: new Date(2025, 1),
     endDate: new Date(2025, 5),
     title: 'cAc Coyote-AI-Competition 総合運営委員長',
+    url: 'https://www.jackapp.jp/',
     organization: 'jack × C0de',
     description: 'コヨーテAIコンペティションの総合運営委員長としてjackとC0deで共催',
     category: 'role',
@@ -107,12 +119,14 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2025, 3),
     title: '学生アイデアファクトリー 学生委員',
+    url: 'https://si-fa.net/',
     organization: '学生アイデアファクトリー',
     category: 'role',
   },
   {
     startDate: new Date(2025, 7),
     title: '100program アラムナイメンター',
+    url: 'https://100program.jp/',
     organization: '100program',
     description: '100programの後輩をメンタリング',
     category: 'role',
@@ -120,6 +134,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2025, 9),
     title: 'Google AI 公式学生アンバサダー 就任',
+    url: 'https://blog.google/intl/ja-jp/feed/google-ai/',
     organization: 'Google',
     description: 'Google AI学生アンバサダープログラムに採択。Weekly MVP・Campus MVPに選出',
     category: 'role',
@@ -127,6 +142,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 6),
     title: '学生アイデアファクトリー サマーキャンプ 実行委員',
+    url: 'https://si-fa.net/',
     organization: '学生アイデアファクトリー',
     category: 'role',
   },
@@ -135,19 +151,15 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2024, 4),
     title: 'アイクリスタル株式会社 長期インターン',
+    url: 'https://aixtal.com/',
     organization: 'アイクリスタル株式会社',
     description: '機械学習分野での実務経験',
     category: 'intern',
   },
   {
-    startDate: new Date(2024, 7),
-    title: 'クイックとイノベーション ハッカソンインターン',
-    organization: 'クイックとイノベーション',
-    category: 'intern',
-  },
-  {
     startDate: new Date(2025, 2),
     title: 'AVILEN 1週間インターン 個人賞受賞',
+    url: 'https://avilen.co.jp/',
     organization: 'AVILEN',
     description: 'AIコンサルタント業務を経験し個人賞を受賞',
     category: 'intern',
@@ -155,6 +167,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 5),
     title: 'GA Technology 1dayインターン',
+    url: 'https://www.ga-tech.co.jp/',
     organization: 'GA Technology',
     category: 'intern',
   },
@@ -163,12 +176,14 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2024, 4),
     title: 'キーエンス財団 一時奨学金 採択',
+    url: 'https://www.keyence-foundation.or.jp/',
     organization: 'キーエンス財団',
     category: 'certification',
   },
   {
     startDate: new Date(2024, 6),
     title: '松尾研究室 深層学習基礎講座 修了',
+    url: 'https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-learning/',
     organization: '東京大学 松尾研究室',
     description: 'GCI受講と深層学習基礎講座を同時に修了',
     category: 'certification',
@@ -176,30 +191,35 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2024, 8),
     title: '松尾研究室 深層生成AI講座 修了',
+    url: 'https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/',
     organization: '東京大学 松尾研究室',
     category: 'certification',
   },
   {
     startDate: new Date(2025, 2),
     title: '松尾研 GCI 修了',
+    url: 'https://gci2.t.u-tokyo.ac.jp/',
     organization: '東京大学 松尾研究室',
     category: 'certification',
   },
   {
     startDate: new Date(2025, 6),
     title: 'Tongali Lean Launch Pad 採択・修了',
+    url: 'https://tongali.net/events/llp2025/',
     organization: 'Tongali',
     category: 'certification',
   },
   {
     startDate: new Date(2025, 6),
     title: 'Glow Tech Nagoya 採択・修了',
+    url: 'https://www.city.nagoya.jp/jigyou/sangyou/1026688/1026777/1034544/1026783.html',
     organization: 'Glow Tech Nagoya',
     category: 'certification',
   },
   {
     startDate: new Date(2025, 7),
     title: 'Aichi Startup Battle 2025 採択・修了',
+    url: 'https://aichi-startup-battle.pref.aichi.jp/battle2025/',
     organization: 'Aichi Startup Battle',
     category: 'certification',
   },
@@ -213,6 +233,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 5),
     title: 'JStarX スタンフォードコース 国内プログラム採択',
+    url: 'https://www.jetro.go.jp/services/j-starx/pre-startup.html',
     organization: 'JStarX',
     category: 'certification',
   },
@@ -221,6 +242,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2024, 8),
     title: 'SFプロトタイプハッカソン2024 優勝・プログラミング賞',
+    url: 'https://www.nagoyatv.com/hackathon-electricsheep/archive2024/',
     organization: 'Electric Sheep',
     description: '全国学生対抗ハッカソンで優勝・プログラミング賞を同時受賞',
     category: 'award',
@@ -228,6 +250,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2025, 1),
     title: 'LINE Yahoo open hack U 最優秀賞・Happy Hacking賞',
+    url: 'https://hacku.yahoo.co.jp/hacku2025_nagoya/',
     organization: 'LINE Yahoo',
     description: 'Physiquestで最優秀賞とHappy Hacking賞をW受賞',
     category: 'award',
@@ -235,6 +258,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2025, 10),
     title: 'JPHACKS Award Day 審査員特別賞 / innovator認定 / CyberAgent賞 / ハウテレビジョン賞 4冠',
+    url: 'https://jphacks.com/2025/result/innovator/',
     organization: 'JPHACKS',
     description: 'SUDOでJPHACKS Award Dayにて4冠達成',
     category: 'award',
@@ -242,6 +266,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2025, 10),
     title: 'Tongali アイディアピッチ2025 決勝 3冠',
+    url: 'https://tongali.net/pitch-contest2025/#result',
     organization: 'Tongali',
     description: 'Physiquestでtongali優秀賞・海外チャレンジ賞・野村證券賞の3冠',
     category: 'award',
@@ -249,12 +274,14 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 4),
     title: 'Hack-1グランプリ 2026 オンライン枠 グランプリ・オーディエンス賞',
+    url: 'https://developers.gmo.jp/cultures/interview/83991/',
     organization: 'Hack1グランプリ',
     category: 'award',
   },
   {
     startDate: new Date(2026, 5),
     title: '未踏アドバンスト 採択',
+    url: 'https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html',
     organization: 'IPA（情報処理推進機構）',
     description: '書面審査・二次面接を経て未踏アドバンスト事業に採択',
     category: 'award',
@@ -262,6 +289,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 6),
     title: 'IVS SPIKATHON 優勝',
+    url: 'https://adlab.lne.st/2026/07/27/advance-lab-kataiwaspikathon/',
     organization: 'IVS',
     description: 'IVS 2026にてチーム「AIer」でSPIKATHON優勝',
     category: 'award',
@@ -269,12 +297,14 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 7),
     title: 'MIRAI CREATOR\'Z 選出',
+    url: 'https://web.mirai-creatorz.com/list',
     organization: 'MIRAI CREATOR\'Z',
     category: 'certification',
   },
   {
     startDate: new Date(2026, 8),
     title: 'OpenAI Codex Student Builder Fest 2026 優勝',
+    url: 'https://www.instagram.com/reel/DhhmZrRhr4N/',
     organization: 'OpenAI',
     description: 'Poietraで優勝し、サンフランシスコのOpenAI DevDay 2026に参加',
     category: 'award',
@@ -282,12 +312,14 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 9),
     title: 'Tongali 博士プログラム route3 採択',
+    url: 'https://tongali.net/tongali-md2026/',
     organization: 'Tongali',
     category: 'certification',
   },
   {
     startDate: new Date(2026, 9),
     title: 'グッドデザイン・ニューホープ賞 入選',
+    url: 'https://newhope.g-mark.org/award2026.html',
     organization: '日本デザイン振興会',
     description: 'PiiiN',
     category: 'award',
@@ -295,6 +327,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 10),
     title: '技育展 2026 準優勝・CyberAgent賞・Works Human Intelligence賞',
+    url: 'https://prtimes.jp/main/html/rd/p/000000102.000045025.html',
     organization: '技育プロジェクト',
     description: 'PiiiN',
     category: 'award',
@@ -302,6 +335,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 10),
     title: 'U-22プログラミング・コンテスト 経済産業省\u200b商務情報政策局長賞',
+    url: 'https://u22procon.com/report/final.html',
     organization: 'U-22プログラミング・コンテスト',
     description: 'Poietra',
     category: 'award',
@@ -309,6 +343,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2025, 5),
     title: 'Tongali ビジネスプランコンテスト2025 SMBC日興証券賞',
+    url: 'https://tongali.net/biz-contest2025/#result',
     organization: 'Tongali',
     description: '「ハッカソン支援エージェント」（チーム「Plannect」）で準決勝・決勝に進出',
     category: 'award',
@@ -316,6 +351,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 1),
     title: 'Tongali Demo Day Beyond the Challenge Award',
+    url: 'https://tongali.net/events/demoday2026/',
     organization: 'Tongali',
     description: 'Physiquestで登壇、EXPOで展示',
     category: 'award',
@@ -323,6 +359,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 1),
     title: 'Tongali インド研修 ピッチコンテスト 1st place',
+    url: 'https://tongali.net/events/india-acceleration/',
     organization: 'Tongali',
     description: 'Physiquest',
     category: 'award',
@@ -330,6 +367,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 2),
     title: 'GTIE SEP 2025 成果報告会 ピッチ オーディエンス賞 3位',
+    url: 'https://gtie.jp/',
     organization: 'GTIE',
     description: 'Tokyo Innovation Baseでピッチ',
     category: 'award',
@@ -337,6 +375,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 5),
     title: 'Tongali ビジネスプランコンテスト2026 tongali賞 3位・海外チャレンジ賞',
+    url: 'https://tongali.net/biz-contest2026/#result',
     organization: 'Tongali',
     description: 'ロボット義手「I-arm」のチームで受賞',
     category: 'award',
@@ -344,6 +383,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 9),
     title: 'Tongali STAPS 優秀賞',
+    url: 'https://stationai.co.jp/staps',
     organization: 'Tongali',
     description: 'ロボット義手「I-arm」のチームメンバーとして参加',
     category: 'award',

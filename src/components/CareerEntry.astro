@@ -32,7 +32,7 @@ const dateStr = `${entry.startDate.getFullYear()}/${String(entry.startDate.getMo
       <span class:list={['career-badge', cat.className]}>{t(cat.label)}</span>
       <time class="career-date">{dateStr}</time>
     </div>
-    <h3 class="career-title">{t(entry.title)}</h3>
+    <h3 class="career-title">{entry.url ? <a href={entry.url} target="_blank" rel="noopener noreferrer">{t(entry.title)}</a> : t(entry.title)}</h3>
     <p class="career-org">{t(entry.organization)}</p>
     {entry.description && <p class="career-desc">{t(entry.description)}</p>}
   </div>
@@ -116,6 +116,20 @@ const dateStr = `${entry.startDate.getFullYear()}/${String(entry.startDate.getMo
     font-weight: 500;
     margin: var(--space-xs) 0;
   }
+
+  .career-title a { color: inherit; }
+  .career-title a::after {
+    content: '';
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-left: 0.5rem;
+    background: var(--color-text-light);
+    mask: var(--arrow) center / contain no-repeat;
+    transition: transform 0.3s, background-color 0.3s;
+  }
+  .career-title a:hover { color: var(--color-primary); text-decoration: none; }
+  .career-title a:hover::after { background: currentColor; transform: translate(2px, -2px); }
 
   .career-org {
     font-size: var(--text-sm);

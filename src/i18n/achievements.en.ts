@@ -21,7 +21,6 @@ export const achievementsEn: Record<number, [title: string, description?: string
   9: ['100program, 6th cohort final presentation', 'Presented at the final event of the program.', 'Built a psychology-based app that supports learning.'],
   10: ['National independent seminar camp: planner and host', 'Hosted a camp for leaders of independent study groups from across Japan.'],
   11: ['Geek Camp', 'Built "GitHub Community", where people compete by number of commits.'],
-  306: ['Hackathon internship at Quick and Innovation', 'Took part as a hackathon intern.'],
   14: ['Matsuo Lab: Deep Generative Models', 'Studied deep generative models.', 'Completed'],
   12: ['Electric Sheep: National Student Sci-Fi Prototyping Hackathon 2024', 'Students from across Japan built sci-fi prototypes. It taught me how much teamwork and management matter.', '1st place and Programming Award'],
   13: ['Mercari LLM/AI Hackathon 2024', 'A chance to think about what LLMs can do and the future of engineers.'],
