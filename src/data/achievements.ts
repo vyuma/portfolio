@@ -1375,7 +1375,7 @@ export interface Highlight {
   url?: string;
 }
 
-/** トップページに出す実績。結果の強さでまとめる（各グループは新しい順） */
+/** トップページに出す実績。結果の強さでまとめる（各グループは新しい順。総長顕彰だけは「入賞」の先頭に置く） */
 export const highlightGroups: { title: string; items: Highlight[] }[] = [
   {
     title: '優勝',
@@ -1391,11 +1391,11 @@ export const highlightGroups: { title: string; items: Highlight[] }[] = [
   {
     title: '入賞',
     items: [
+      { event: '名古屋大学 総長顕彰', result: '正課外活動への取り組み', date: '2026.3', url: 'https://note.com/nagoyauniversity/n/na7818f04dbf5' },
       { event: '技育展 決勝', result: '準優勝、CyberAgent賞ほか', product: 'PiiiN', date: '2026.11', url: 'https://prtimes.jp/main/html/rd/p/000000102.000045025.html' },
       { event: 'U-22プログラミング・コンテスト', result: '経済産業省\u200b商務情報政策局長賞', product: 'Poietra', date: '2026.11', url: 'https://u22procon.com/report/final.html' },
       { event: 'ゆめがたり 学生生成AIコンテスト', result: '準グランプリ', date: '2026.10', url: 'https://koubo.jp/article/130815' },
       { event: 'グッドデザイン・ニューホープ賞', result: '入選', product: 'PiiiN', date: '2026.10', url: 'https://newhope.g-mark.org/award2026.html' },
-      { event: '名古屋大学 総長顕彰', result: '正課外活動への取り組み', date: '2026.3', url: 'https://note.com/nagoyauniversity/n/na7818f04dbf5' },
       { event: 'JPHACKS Award Day', result: '審査員特別賞、innovator認定ほか', product: 'SUDO', date: '2025.11', url: 'https://jphacks.com/2025/result/innovator/' },
     ],
   },
