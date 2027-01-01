@@ -44,7 +44,7 @@ export const products: Product[] = [
   {
     name: 'Physiquest',
     description: 'アニメーションと教科書攻略、掲示板で、物理学を体感しながら学べる無料のプラットフォーム。',
-    awards: ['Tongali アイディアピッチコンテスト 3冠（優秀賞・海外チャレンジ賞・野村證券賞）', 'Tongali インド研修 ピッチコンテスト 1st place', 'LINEヤフー Open Hack U 最優秀賞・Happy Hacking賞', '100program Social Impact賞', '技育博 DeNA賞・CARTA賞', 'Hack with AI 優秀賞'],
+    awards: ['Tongali アイディアピッチコンテスト 3冠（優秀賞・海外チャレンジ賞・野村證券賞）', 'Tongali インド研修 ピッチコンテスト 1st place', 'LINEヤフー Open Hack U 最優秀賞・Happy Hacking賞', '100program Social Impact賞', '技育博 DeNA賞・CARTA賞', 'Hack with AI 優秀賞', 'JStarX スタンフォードコース 国内プログラム採択'],
     image: physiquest,
     url: 'https://www.physiquest.net/planets',
     githubUrl: 'https://github.com/vyuma/physiquest_animation_generator',

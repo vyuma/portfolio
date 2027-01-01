@@ -117,6 +117,7 @@ export const projects: Project[] = [
       ['値を変えて法則の動きを試したり、掲示板で質問したりできます。力学、電磁気学、熱力学、量子力学などを扱っています。', 'You can change values to see how a law behaves, and ask questions on the forum. Topics include mechanics, electromagnetism, thermodynamics and quantum mechanics.'],
     ],
     awards: [
+      { date: '2026.6', event: ['JStarX スタンフォードコース', 'J-StarX Stanford Course'], result: ['国内プログラム採択', 'Selected for the domestic program'], url: 'https://www.jetro.go.jp/services/j-starx/pre-startup.html' },
       { date: '2026.2', event: ['Tongali インド研修 ピッチコンテスト', 'Tongali India training pitch contest'], result: ['1st place', '1st place'], url: 'https://tongali.net/events/india-acceleration/' },
       { date: '2026.2', event: ['Tongali Demo Day', 'Tongali Demo Day'], result: ['Beyond the Challenge Award', 'Beyond the Challenge Award'], url: 'https://tongali.net/events/demoday2026/' },
       { date: '2026.2', event: ['技育博 2025 vol.6', 'Geekhaku 2025 vol.6'], result: ['DeNA賞・CARTA賞', 'DeNA Award, CARTA Award'], url: 'https://geek.supporterz.jp/geekhaku/2025' },
