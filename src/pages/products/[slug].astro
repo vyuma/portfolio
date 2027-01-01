@@ -46,7 +46,7 @@ const path = `/products/${p.slug}/`;
 
     {p.slug === 'challenge-sheet' ? (
       <section class="live">
-        <h2>{l('いま募集中のコンテスト', 'Open for applications now')}</h2>
+        <h2>{l('いま募集中のコンテスト（自動で更新されます）', 'Open for applications now (updated automatically)')}</h2>
         <Contests en={en} server:defer>
           <div slot="fallback" class="loading"><p>{l('最新の募集を読み込んでいます。', 'Loading the latest contests.')}</p></div>
         </Contests>
