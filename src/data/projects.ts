@@ -253,6 +253,7 @@ export const projects: Project[] = [
       ] },
     ],
     awards: [
+      { date: '2025.12', event: ['技育博 2025 vol.5', 'Geekhaku 2025 vol.5'], result: ['WingArc1st賞・CARTA賞', 'WingArc1st Award, CARTA Award'], url: 'https://geek.supporterz.jp/geekhaku/2025' },
       { date: '2025.11', event: ['JPHACKS 2025 Award Day', 'JPHACKS 2025 Award Day'], result: ['審査員特別賞・JPHACKS Innovator認定', 'Special Jury Award, JPHACKS Innovator'], url: 'https://jphacks.com/2025/result/innovator/' },
       { date: '2025.11', event: ['JPHACKS 2025 企業賞', 'JPHACKS 2025 company awards'], result: ['CyberAgent賞・ハウテレビジョン賞', 'CyberAgent Award, Howtelevision Award'], url: 'https://jphacks.com/2025/result/company/' },
       { date: '2025.10', event: ['JPHACKS 2025 Hack Day 名古屋会場', 'JPHACKS 2025 Hack Day Nagoya'], result: ['パソナ賞', 'Pasona Award'], url: 'https://jphacks.com/2025/hackday/ng/' },

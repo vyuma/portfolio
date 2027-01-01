@@ -86,7 +86,7 @@ export const products: Product[] = [
   {
     name: 'SUDO',
     description: '教えたいことを言葉で伝えると、数式が動く解説動画をAIが作る、数学講師のためのアプリ。',
-    awards: ['JPHACKS 2025 審査員特別賞・innovator認定・CyberAgent賞・ハウテレビジョン賞・パソナ賞'],
+    awards: ['JPHACKS 2025 審査員特別賞・innovator認定・CyberAgent賞・ハウテレビジョン賞・パソナ賞', '技育博 WingArc1st賞・CARTA賞'],
     githubUrl: 'https://github.com/jphacks/ng_2501',
   },
   {

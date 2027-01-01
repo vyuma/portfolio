@@ -8,6 +8,7 @@ const { en, l, t } = useLang(Astro.url);
 const kinds: Record<AchievementKind, string> = {
   award: l('受賞', 'Awards'),
   selected: l('採択・修了', 'Programs'),
+  organized: l('主催・サポート', 'Organizing & support'),
   activity: l('登壇・活動', 'Talks & activities'),
 };
 
@@ -28,6 +29,7 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
 <div class="filters" role="group" aria-label={l('種類で絞り込む', 'Filter by type')}>
   <button type="button" data-filter="award" aria-pressed="true">{kinds.award} {count('award')}</button>
   <button type="button" data-filter="selected" aria-pressed="false">{kinds.selected} {count('selected')}</button>
+  <button type="button" data-filter="organized" aria-pressed="false">{kinds.organized} {count('organized')}</button>
   <button type="button" data-filter="activity" aria-pressed="false">{kinds.activity} {count('activity')}</button>
   <button type="button" data-filter="all" aria-pressed="false">{l('すべて', 'All')} {items.length}</button>
 </div>
@@ -77,6 +79,14 @@ const count = (k: AchievementKind) => items.filter(i => i.kind === k).length;
   }
 
   buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter!)));
+
+  // /achievements/#organized のように、種類を選んだ状態で開ける
+  const fromHash = () => {
+    const hash = location.hash.slice(1);
+    if ([...buttons].some(b => b.dataset.filter === hash)) apply(hash);
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
 </script>
 
 <style>

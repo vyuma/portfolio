@@ -7,6 +7,8 @@ export interface Achievement {
   url: string[];
   tags: string[];
   results: string;
+  /** 主催、運営、メンターなど、開く側として関わったイベント */
+  organized?: boolean;
 }
 
 export const achievements: Achievement[] = [
@@ -42,6 +44,7 @@ export const achievements: Achievement[] = [
     url: [],
     tags: ['community', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 202,
@@ -62,6 +65,7 @@ export const achievements: Achievement[] = [
     url: [],
     tags: ['community', 'lecture'],
     results: '',
+    organized: true,
   },
   {
     id: 1,
@@ -214,6 +218,7 @@ export const achievements: Achievement[] = [
     url: [],
     tags: ['community', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 11,
@@ -299,11 +304,12 @@ export const achievements: Achievement[] = [
     id: 310,
     date: new Date(2024, 11),
     title: 'jack AI Competition for Koi-Koi (jACK) 運営委員長',
-    description: 'jack AI Competition for Koi-Koi (jACK) の運営・運営委員長を務めました。',
+    description: '花札の「こいこい」で対戦するAIの大会を、運営委員長として開きました。',
     urlDescription: [],
     url: [],
     tags: ['community', 'AI', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 16,
@@ -341,11 +347,12 @@ export const achievements: Achievement[] = [
     id: 19,
     date: new Date(2025, 1),
     title: '全国自主ゼミ合宿 in 東北大',
-    description: '東北仙台にて全国の自主ゼミの代表者が集まった合宿に参加/運営しました。',
+    description: '東北仙台にて全国の自主ゼミの代表者が集まった合宿に、参加者と運営を兼ねて加わりました。',
     urlDescription: [],
     url: [],
     tags: ['community'],
     results: '',
+    organized: true,
   },
   {
     id: 20,
@@ -478,6 +485,17 @@ export const achievements: Achievement[] = [
     results: '',
   },
   {
+    id: 562,
+    date: new Date(2025, 5),
+    title: 'Coyote AI Competition（cAc） 総合運営委員長',
+    description: 'カードゲーム「コヨーテ」で対戦するAIの大会を、jackとC0deの共催で開きました。',
+    urlDescription: ['開催概要（GitHub）'],
+    url: ['https://github.com/vyuma/cAc/blob/HEAD/cAc.md'],
+    tags: ['community', 'AI', 'leadership'],
+    results: '',
+    organized: true,
+  },
+  {
     id: 411,
     date: new Date(2025, 5),
     title: 'cAc Coyote-AI-Competition 一発対戦部門',
@@ -536,6 +554,7 @@ export const achievements: Achievement[] = [
     url: [],
     tags: ['community', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 417,
@@ -596,6 +615,7 @@ export const achievements: Achievement[] = [
     url: ['https://si-fa.net/report/report2025/'],
     tags: ['community', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 423,
@@ -691,11 +711,11 @@ export const achievements: Achievement[] = [
     id: 432,
     date: new Date(2025, 11),
     title: '技育博 vol.5 出場',
-    description: '技育博vol.5に出場。あにます・MRSTUDYの2プロダクトを展示しました。',
+    description: '技育博vol.5に出場。SUDO（チーム「あにます」）とMRSTUDYの2プロダクトを展示しました。',
     urlDescription: ['技育博2025'],
     url: ['https://geek.supporterz.jp/geekhaku/2025'],
     tags: ['hackathon', 'web'],
-    results: 'あにます WIngArc1st賞・CARTA賞 / MRSTUDY WIngArc1st賞・サイバーエージェント賞 計4冠！',
+    results: 'SUDO WingArc1st賞・CARTA賞 / MRSTUDY WingArc1st賞・サイバーエージェント賞 計4冠！',
   },
   {
     id: 433,
@@ -758,6 +778,7 @@ export const achievements: Achievement[] = [
     url: [],
     tags: ['community', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 505,
@@ -958,6 +979,7 @@ export const achievements: Achievement[] = [
     url: ['https://gdsc-jp.connpass.com/event/378883/'],
     tags: ['hackathon', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 525,
@@ -1078,6 +1100,7 @@ export const achievements: Achievement[] = [
     url: ['https://si-fa.net/news/si-fa2026-sc-report/'],
     tags: ['community', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 537,
@@ -1238,6 +1261,7 @@ export const achievements: Achievement[] = [
     url: ['https://gdsc-jp.connpass.com/event/409195/'],
     tags: ['hackathon', 'leadership'],
     results: '',
+    organized: true,
   },
   {
     id: 553,
@@ -1331,10 +1355,11 @@ export const achievements: Achievement[] = [
   },
 ];
 
-export type AchievementKind = 'award' | 'selected' | 'activity';
+export type AchievementKind = 'award' | 'selected' | 'organized' | 'activity';
 
-/** results の文言（採択は題名も）から、受賞 / 採択・修了 / 活動 を判定する */
+/** organized の印と、results の文言（採択は題名も）から種類を判定する */
 export function kindOf(a: Achievement): AchievementKind {
+  if (a.organized) return 'organized';
   if (/賞|優勝|グランプリ|入選|冠|位|MVP|顕彰/.test(a.results)) return 'award';
   if (/採択|選出|認定|合格|修了|取得|通過|進出/.test(a.results) || /採択/.test(a.title)) return 'selected';
   return 'activity';
