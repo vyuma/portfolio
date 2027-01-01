@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
-import { nuestar, profile } from '../data/profile';
+import { linkedOrganizations, profile } from '../data/profile';
 import { useLang } from '../i18n';
 
 const { l, t } = useLang(Astro.url);
+const organizations = profile.organizations.map(o => ({ label: t(o), url: linkedOrganizations.find(x => o.startsWith(x.name))?.url }));
 ---
 <BaseLayout pageTitle={l('経歴・プロフィール | 坊田裕磨（やづや）', 'Career and profile | Yuma Boda (yaduya)')}
   description={l(
@@ -20,7 +21,7 @@ const { l, t } = useLang(Astro.url);
     <CareerTimeline />
     <aside>
       <h2>{l('所属とコミュニティ', 'Communities')}</h2>
-      <ul>{profile.organizations.map(o => <li>{o.startsWith(nuestar.name) ? <a class="text-link" href={nuestar.url} target="_blank" rel="noopener noreferrer">{t(o)}</a> : t(o)}</li>)}</ul>
+      <ul>{organizations.map(o => <li>{o.url ? <a class="text-link" href={o.url} target="_blank" rel="noopener noreferrer">{o.label}</a> : o.label}</li>)}</ul>
     </aside>
   </div>
 </BaseLayout>

@@ -45,6 +45,9 @@ export const otherProfiles = [
 
 export const nuestar = { name: 'NueStar', url: 'https://nuestar.app' };
 
+/** 所属の一覧でリンクにする団体。名前の先頭で見分ける */
+export const linkedOrganizations = [nuestar, { name: 'Physiquest', url: 'https://www.physiquest.net' }];
+
 export const socials = [
   { id: 'x', label: 'X（旧Twitter）', account: '@yaduya2', url: 'https://x.com/yaduya2' },
   { id: 'github', label: 'GitHub', account: 'vyuma', url: 'https://github.com/vyuma' },
