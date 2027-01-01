@@ -92,7 +92,7 @@ export const en: Record<string, string> = {
   '審査員特別賞、innovator認定ほか': 'Special Jury Award, Innovator and more',
   'Tongali ビジネスプランコンテスト': 'Tongali Business Plan Contest', 'tongali賞 3位、海外チャレンジ賞': '3rd place, Overseas Challenge Award',
   'JStarX スタンフォードコース': 'J-StarX Stanford Course', '国内プログラム採択': 'Selected for the domestic program',
-  'GTIE SEP 成果報告会 ピッチ': 'GTIE SEP final event, pitch', 'オーディエンス賞 3位': '3rd place, Audience Award',
+  'GTIE SEP 成果報告会': 'GTIE SEP final event', 'ピッチ登壇': 'Pitched on stage',
   'Tongali インド研修 ピッチコンテスト': 'Tongali India training, pitch contest',
   'Tongali アイディアピッチコンテスト': 'Tongali Idea Pitch Contest', '優秀賞、野村證券賞、海外チャレンジ賞': 'Excellence, Nomura Securities and Overseas Challenge Awards',
   '採択、修了': 'Selected and completed', 'SMBC日興証券賞': 'SMBC Nikko Securities Award', 'ハッカソン支援AI': 'Hackathon Support Agent',
@@ -111,7 +111,7 @@ export const en: Record<string, string> = {
   '受賞作品まとめ（窓の杜）': 'Winning works (Mado no Mori)', '入選作品': 'Selected works',
 
   // 経歴
-  '教育': 'Education', '役職': 'Role', 'インターン': 'Internship', '受賞': 'Award', '採択・修了': 'Program',
+  '教育': 'Education', '役職': 'Role', 'インターン': 'Internship', '受賞': 'Award', '採択・修了': 'Program', '登壇': 'Talk',
   '名古屋大学 理学部物理学科 入学': 'Entered Nagoya University, Department of Physics', '理学部物理学科に入学。教職課程も同時に履修開始。': 'Started the teacher-training course at the same time.',
   '教員実習': 'Teaching practice', '教育実習を実施': 'Completed teaching practice at a school.',
   '名古屋大学 理学研究科博士前期課程 物理学領域 合格': 'Accepted to the master\'s program in physics, Graduate School of Science',
@@ -151,7 +151,7 @@ export const en: Record<string, string> = {
   '日本デザイン振興会': 'Japan Institute of Design Promotion', '技育プロジェクト': 'Geek Project',
   '「ハッカソン支援エージェント」（チーム「Plannect」）で準決勝・決勝に進出': 'Reached the final with Hackathon Support Agent, as team Plannect.',
   'Physiquestで登壇、EXPOで展示': 'Presented and exhibited Physiquest.',
-  'GTIE SEP 2025 成果報告会 ピッチ オーディエンス賞 3位': 'GTIE SEP 2025 final event, pitch: 3rd place, Audience Award', 'Tokyo Innovation Baseでピッチ': 'Pitched at Tokyo Innovation Base.',
+  'GTIE SEP 2025 成果報告会 ピッチ登壇': 'Pitched at the GTIE SEP 2025 final event', 'Tokyo Innovation Baseでピッチ': 'Pitched at Tokyo Innovation Base.',
   'ロボット義手「I-arm」のチームで受賞': 'Won with the team behind I-arm, a robotic prosthetic arm.', 'ロボット義手「I-arm」のチームメンバーとして参加': 'Joined as a member of the team behind I-arm, a robotic prosthetic arm.',
 
   // ブログ

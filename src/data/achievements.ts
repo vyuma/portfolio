@@ -817,7 +817,7 @@ export const achievements: Achievement[] = [
     urlDescription: ['開催レポート'],
     url: ['https://gtie-ee.com/news/sep2025-final-report/'],
     tags: ['project', 'startup'],
-    results: 'オーディエンス賞 3位！',
+    results: '',
   },
   {
     id: 511,
@@ -1378,7 +1378,7 @@ export const highlightGroups: { title: string; items: Highlight[] }[] = [
     items: [
       { event: 'Tongali ビジネスプランコンテスト', result: 'tongali賞 3位、海外チャレンジ賞', product: 'I-arm', date: '2026.6', url: 'https://tongali.net/biz-contest2026/#result' },
       { event: 'JStarX スタンフォードコース', result: '国内プログラム採択', date: '2026.6', url: 'https://www.jetro.go.jp/services/j-starx/pre-startup.html' },
-      { event: 'GTIE SEP 成果報告会 ピッチ', result: 'オーディエンス賞 3位', date: '2026.3', url: 'https://gtie-ee.com/news/sep2025-final-report/' },
+      { event: 'GTIE SEP 成果報告会', result: 'ピッチ登壇', product: 'Physiquest', date: '2026.3', url: 'https://gtie-ee.com/news/sep2025-final-report/' },
       { event: 'Tongali インド研修 ピッチコンテスト', result: '1st place', product: 'Physiquest', date: '2026.2', url: 'https://tongali.net/events/india-acceleration/' },
       { event: 'Tongali Demo Day', result: 'Beyond the Challenge Award', product: 'Physiquest', date: '2026.2', url: 'https://tongali.net/events/demoday2026/' },
       { event: 'Tongali アイディアピッチコンテスト', result: '優秀賞、野村證券賞、海外チャレンジ賞', product: 'Physiquest', date: '2025.11', url: 'https://tongali.net/pitch-contest2025/#result' },

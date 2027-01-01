@@ -6,7 +6,7 @@ export interface CareerEntry {
   description?: string;
   /** 公式ページ。見出しがリンクになる */
   url?: string;
-  category: 'education' | 'role' | 'intern' | 'award' | 'certification';
+  category: 'education' | 'role' | 'intern' | 'award' | 'certification' | 'talk';
 }
 
 export const careers: CareerEntry[] = [
@@ -366,11 +366,11 @@ export const careers: CareerEntry[] = [
   },
   {
     startDate: new Date(2026, 2),
-    title: 'GTIE SEP 2025 成果報告会 ピッチ オーディエンス賞 3位',
+    title: 'GTIE SEP 2025 成果報告会 ピッチ登壇',
     url: 'https://gtie-ee.com/news/sep2025-final-report/',
     organization: 'GTIE',
     description: 'Tokyo Innovation Baseでピッチ',
-    category: 'award',
+    category: 'talk',
   },
   {
     startDate: new Date(2026, 5),

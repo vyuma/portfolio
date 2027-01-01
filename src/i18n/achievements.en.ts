@@ -79,7 +79,7 @@ export const achievementsEn: Record<number, [title: string, description?: string
   507: ['Tongali Overseas Entry Training in India', 'Joined the training and pitched at a local contest.', '1st place in the pitch contest'],
   508: ['Spring School of Theoretical Biology (SSTB)', 'Joined the spring school.'],
   509: ['Graduation research presentation', 'Presented my graduation research.'],
-  510: ['Pitch at the GTIE SEP 2025 final event', 'Pitched at Tokyo Innovation Base.', '3rd place, Audience Award'],
+  510: ['Pitch at the GTIE SEP 2025 final event', 'Pitched at Tokyo Innovation Base.'],
   511: ['Nagoya lead, GDGoC Hackathon', 'Led the Nagoya venue.'],
   512: ['Nagoya University President\'s Award', 'Honored by the president for outstanding extracurricular activities.', 'President\'s Award'],
   513: ['Entered the Graduate School of Medicine, Nagoya University', 'Started the master\'s program.'],
