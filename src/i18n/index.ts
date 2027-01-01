@@ -1,7 +1,8 @@
+import { projects } from '../data/projects';
 import { en as dict } from './en';
 
-/** 英語版があるページ。ここにない場所（ブログ記事など）は日本語だけ。worker/index.js の PAGES とそろえる */
-const TRANSLATED = /^\/(?:(?:achievements|products|career|contact|food|blog)\/?)?$/;
+/** 英語版があるページ。ここにない場所（ブログ記事など）は日本語だけ */
+const TRANSLATED = new RegExp(`^/(?:(?:achievements|products(?:/(?:${projects.map(p => p.slug).join('|')}))?|career|contact|food|blog)/?)?$`);
 
 const missing = new Set<string>();
 

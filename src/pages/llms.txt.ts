@@ -1,5 +1,6 @@
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
+import { projects } from '../data/projects';
 import { achievements, highlightGroups } from '../data/achievements';
 import { articles } from '../data/articles';
 import { products } from '../data/products';
@@ -33,6 +34,10 @@ ${highlightGroups.map(g => `### ${g.title}\n\n${g.items.map(h => `- ${h.url ? `[
 
 - [Geneon](https://geneon.ai): 6G時代に需要が増える高周波回路の設計を、AIエージェントで自動化するプロジェクト。未踏アドバンスト 2026年度上期採択。
 ${products.map(p => `- ${p.url || p.githubUrl ? `[${p.name}](${p.url ?? p.githubUrl})` : p.name}: ${p.description}${p.role ? `担当: ${p.role}。` : ''}${p.awards.length ? `受賞: ${p.awards.join('、')}。` : ''}`).join('\n')}
+
+## プロダクトの詳しい紹介
+
+${projects.map(p => `- [${p.name}：${p.tagline[0]}](${url(`/products/${p.slug}/`)}): ${p.summary[0]}${p.credit[0]}`).join('\n')}
 
 ## ページ
 

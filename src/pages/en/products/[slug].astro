@@ -1,0 +1,8 @@
+---
+// 英語版。中身は日本語版と同じ部品で、URLが /en/ なので英語になる
+import Page from '../../products/[slug].astro';
+import { projects } from '../../../data/projects';
+
+export const getStaticPaths = () => projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+---
+<Page {...Astro.props} />

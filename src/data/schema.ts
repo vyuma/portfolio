@@ -1,4 +1,5 @@
 /** 検索エンジンとAI検索に、誰のサイトかを伝える構造化データ（schema.org）。画面に出している事実だけを載せる */
+import type { Project } from './projects';
 import { highlightGroups, type Highlight } from './achievements';
 import { products, type Product } from './products';
 import { nuestar, otherProfiles, profile, socials } from './profile';
@@ -48,6 +49,20 @@ export const breadcrumb = (site: URL, home: string, homePath: string, ...items: 
   itemListElement: [[home, homePath] as [string, string], ...items].map(([name, path], i) => ({
     '@type': 'ListItem', position: i + 1, name, item: abs(path, site),
   })),
+});
+
+/** プロダクトの個別ページ */
+export const projectSchema = (site: URL, p: Project, en: boolean) => ({
+  '@type': 'CreativeWork',
+  '@id': abs(`/products/${p.slug}/#product`, site),
+  name: p.name,
+  description: p.summary[en ? 1 : 0],
+  url: p.url,
+  mainEntityOfPage: abs(`${en ? '/en' : ''}/products/${p.slug}/`, site),
+  ...(p.githubUrl && { sameAs: p.githubUrl }),
+  award: p.awards.map(a => `${a.date} ${a.event[en ? 1 : 0]} ${a.result[en ? 1 : 0]}`),
+  contributor: { '@id': abs('/#person', site) },
+  subjectOf: p.sources.map(s => ({ '@type': 'WebPage', name: s.label[en ? 1 : 0], url: s.url })),
 });
 
 const geneon: Product = {

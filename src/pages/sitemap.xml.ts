@@ -1,5 +1,6 @@
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
+import { projects } from '../data/projects';
 
 // 固定ページは src/pages から自動で集めるので、ページを足せばサイトマップにも載る
 const files = Object.keys(import.meta.glob('./**/*.astro'));
@@ -18,6 +19,7 @@ export async function GET({ site }: APIContext) {
 
   const entries: { path: string; lastmod?: Date }[] = [
     ...pages.sort().map(path => ({ path })),
+    ...projects.flatMap(p => [`/products/${p.slug}/`, `/en/products/${p.slug}/`]).map(path => ({ path })),
     ...posts.map(p => ({ path: `/blog/${p.id}/`, lastmod: p.data.updatedDate ?? p.data.pubDate })),
     ...tags.map(t => ({ path: `/tags/${t}/` })),
   ];

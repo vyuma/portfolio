@@ -4,7 +4,7 @@ import OpenButton from './OpenButton.astro';
 import { useLang } from '../i18n';
 import mitou from '../assets/mitou-advanced.png';
 // 未踏アドバンスト採択プロジェクト。出典: IPA 2026年度上期実施プロジェクト概要
-const { l } = useLang(Astro.url);
+const { l, to } = useLang(Astro.url);
 ---
 <section class="geneon" aria-labelledby="geneon-title">
   <div class="inner">
@@ -13,7 +13,8 @@ const { l } = useLang(Astro.url);
       <h2 id="geneon-title">Geneon</h2>
       <p class="lead">{l('6G時代に需要が増える高周波回路の設計を、AIエージェントで自動化するプロジェクトです。3人チームの機械学習エンジニアとして開発しています。', 'A project that uses AI agents to automate the design of high-frequency circuits, in growing demand for 6G. I work on it as the machine learning engineer in a team of three.')}</p>
       <p class="links">
-        <OpenButton href="https://geneon.ai" label={l('Geneonの詳細', 'About Geneon')} small />
+        <OpenButton href="https://geneon.ai" label={l('Geneonを開く', 'Open Geneon')} small />
+        <OpenButton href={to('/products/geneon/')} label={l('詳しく見る', 'Details')} small quiet />
         <OpenButton href="https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html" label={l('IPAのプロジェクト概要を開く', 'Project summary by IPA (Japanese)')} small quiet />
       </p>
     </div>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import OpenButton from './OpenButton.astro';
 import { useLang } from '../i18n';
+import { projectPath } from '../data/projects';
 import type { Product } from '../data/products';
 
 interface Props {
@@ -10,8 +11,9 @@ interface Props {
   large?: boolean;
 }
 
-const { l, t } = useLang(Astro.url);
+const { l, t, to } = useLang(Astro.url);
 const { product, large = false } = Astro.props;
+const detail = projectPath(product.name);
 ---
 <article class:list={['tile', { large }]}>
   {product.image && (
@@ -21,7 +23,7 @@ const { product, large = false } = Astro.props;
   )}
   <div class="body">
     <h3>
-      {t(product.name)}
+      {detail ? <a href={to(detail)}>{t(product.name)}</a> : t(product.name)}
       {product.role && <span class="role">{t(product.role)}</span>}
     </h3>
     <p>{t(product.description)}</p>
@@ -31,7 +33,8 @@ const { product, large = false } = Astro.props;
     {(product.url || product.githubUrl) && (
       <p class="links">
         {product.url && <OpenButton href={product.url} label={l(`${product.name}を開く`, `Open ${t(product.name)}`)} small />}
-        {product.githubUrl && <OpenButton href={product.githubUrl} label={l('GitHubを開く', 'Open GitHub')} small quiet />}
+        {detail && <OpenButton href={to(detail)} label={l('詳しく見る', 'Details')} small quiet />}
+        {product.githubUrl && !detail && <OpenButton href={product.githubUrl} label={l('GitHubを開く', 'Open GitHub')} small quiet />}
       </p>
     )}
   </div>
@@ -68,6 +71,9 @@ const { product, large = false } = Astro.props;
     font-size: var(--text-xl);
     font-weight: 500;
   }
+
+  h3 a { color: inherit; }
+  h3 a:hover { color: var(--color-primary); text-decoration: none; }
 
   .role {
     margin-left: var(--space-sm);

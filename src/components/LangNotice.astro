@@ -1,0 +1,47 @@
+---
+import { useLang } from '../i18n';
+
+// 日本語のページを、日本語を使わない設定のブラウザで開いた人にだけ、英語版があることを知らせる
+const { en, other, pair } = useLang(Astro.url);
+---
+{!en && pair && (
+  <aside class="lang-notice" lang="en" aria-label="Language" data-nosnippet hidden>
+    <a href={other} hreflang="en" data-choose="en">View this page in English</a>
+    <button type="button" data-choose="ja" aria-label="Close">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" /></svg>
+    </button>
+  </aside>
+)}
+
+<script>
+  const notice = document.querySelector<HTMLElement>('.lang-notice');
+  if (notice && !/(?:^|;\s*)lang=/.test(document.cookie) && !navigator.languages.some(x => /^ja\b/i.test(x))) {
+    notice.hidden = false;
+    notice.addEventListener('click', e => {
+      const chosen = (e.target as Element).closest<HTMLElement>('[data-choose]')?.dataset.choose;
+      if (!chosen) return;
+      document.cookie = `lang=${chosen}; path=/; max-age=31536000; samesite=lax`;
+      notice.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .lang-notice:not([hidden]) {
+    position: fixed;
+    z-index: 90;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    display: flex;
+    align-items: center;
+    padding-left: 1.25rem;
+    border-radius: var(--radius-full);
+    background: var(--color-button);
+    box-shadow: 0 0 0 1px var(--color-button-ring), var(--shadow-lg);
+    font-size: var(--text-sm);
+  }
+
+  a { padding: 0.75rem 0; color: var(--color-text); font-weight: 500; }
+  button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-text-muted); cursor: pointer; }
+  svg { width: 1.125rem; height: 1.125rem; }
+</style>

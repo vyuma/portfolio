@@ -6,16 +6,9 @@
   // 公開先は独自ドメインだけにする
   "workers_dev": false,
   "preview_urls": false,
-  // distをそのまま配信する。日本語ページの入口だけ、言語の判定（worker/index.js）を先に通す
-  "main": "worker/index.js",
+  // distをそのまま配信する。言語での自動転送はしない（検索エンジンに日本語のトップを読んでもらうため）
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": [
-      "/",
-      "/achievements/", "/products/", "/career/", "/contact/", "/food/", "/blog/",
-      "/achievements", "/products", "/career", "/contact", "/food", "/blog"
-    ],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

@@ -22,7 +22,7 @@ const links = [
 </div>
 
 <script>
-  // 選んだ言語を覚える。次に開いたときも同じ言語で表示する（worker/index.js）
+  // 選んだ言語を覚える。選んだ人には、英語版の案内を出さない（LangNotice.astro）
   document.querySelector<HTMLAnchorElement>('[data-lang]')!.addEventListener('click', e => {
     const lang = (e.currentTarget as HTMLElement).dataset.lang;
     document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;

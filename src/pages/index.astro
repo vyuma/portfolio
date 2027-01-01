@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OpenButton from '../components/OpenButton.astro';
 import Social from '../components/Social.astro';
 import { products } from '../data/products';
+import { projectPath } from '../data/projects';
 import { achievements, highlightGroups } from '../data/achievements';
 import { profile } from '../data/profile';
 import mitou from '../assets/mitou-advanced.png';
@@ -21,7 +22,7 @@ const story = [
     logo: mitou,
     text: l('未踏アドバンスト事業のイノベータ。高周波回路をAIで自動設計する「Geneon」を、3人チームの機械学習エンジニアとして開発しています。応募206件から17件の採択です。', 'Innovator in MITOU Advanced, a Japanese government-backed program for IT talent run by IPA. I am the machine learning engineer in a team of three building Geneon, which designs high-frequency circuits with AI. 17 of 206 applications were selected.'),
     links: [
-      { label: l('Geneonの詳細', 'About Geneon'), url: 'https://geneon.ai' },
+      { label: l('Geneonの詳細', 'About Geneon'), url: to('/products/geneon/') },
       { label: l('IPAのプロジェクト概要を開く', 'Project summary by IPA (Japanese)'), url: 'https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html' },
     ],
   },
@@ -76,7 +77,10 @@ const tones = [
             <h2>{t(p.name)}</h2>
             <p>{t(p.description)}</p>
             {p.awards.length > 0 && <ul>{p.awards.slice(0, 3).map(a => <li>{t(a)}</li>)}</ul>}
-            <OpenButton href={p.url!} label={l(`${p.name}を開く`, `Open ${t(p.name)}`)} />
+            <p class="open-links">
+              <OpenButton href={p.url!} label={l(`${p.name}を開く`, `Open ${t(p.name)}`)} />
+              {projectPath(p.name) && <OpenButton href={to(projectPath(p.name)!)} label={l('詳しく見る', 'Details')} quiet />}
+            </p>
           </div>
           <Image src={p.image!} alt={l(`${p.name}の画面`, `Screenshot of ${t(p.name)}`)} widths={[480, 720, 960, 1200, 1800]} quality={75} sizes="(min-width: 900px) 60vw, calc(100vw - 2.5rem)" />
         </div>
@@ -263,6 +267,7 @@ const tones = [
   .panel + .panel { margin-top: -24px; }
   .panel .wrap { display: grid; gap: var(--space-2xl); align-items: center; }
   .panel h2 { margin: 0 0 var(--space-md); font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem); }
+  .panel .open-links { display: flex; flex-wrap: wrap; column-gap: var(--space-sm); margin: 0; }
   .panel ul { list-style: none; margin: var(--space-lg) 0 0; padding: 0; font-size: var(--text-sm); font-weight: 500; }
   .panel li { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--color-hairline); }
   .panel img { width: 100%; border-radius: 10px; box-shadow: 0 30px 60px -30px rgb(27 60 110 / 0.35); }

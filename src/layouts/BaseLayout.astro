@@ -1,5 +1,6 @@
 ---
 import Header from '../components/Header.astro';
+import LangNotice from '../components/LangNotice.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import { breadcrumb, person, website } from '../data/schema';
@@ -22,7 +23,7 @@ interface Props {
 const { en, l, t, to, pair } = useLang(Astro.url);
 const {
   pageTitle = l('坊田 裕磨（やづや）– ポートフォリオ', 'Yuma Boda (yaduya) – Portfolio'),
-  description = l('坊田 裕磨（やづや / yaduya）のポートフォリオサイトです。フルスタックエンジニアリングをしながら幅広い開発を行なっています。', 'Portfolio of Yuma Boda (yaduya / やづや), a full-stack engineer who builds a wide range of products alongside medical research at Nagoya University.'),
+  description = l('坊田裕磨（やづや / yaduya）は名古屋大学大学院医学系研究科の修士1年、フルスタックエンジニア。2026年度未踏アドバンスト採択。GeneonやPiiiNを開発。', 'Yuma Boda (yaduya / やづや) is a full-stack engineer and first-year master\'s student in medicine at Nagoya University. Selected for MITOU Advanced 2026. Builds Geneon and PiiiN.'),
   fullWidth = false,
   noindex = false,
   crumbs = [],
@@ -104,6 +105,7 @@ const jsonLd = JSON.stringify({
       </main>
     )}
     <Footer />
+    <LangNotice />
     <script>
       import "../scripts/menu.js";
     </script>
