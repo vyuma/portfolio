@@ -109,7 +109,7 @@ export const en: Record<string, string> = {
   'ワークショップ': 'Workshop', '登壇プログラム': 'Program', '研修プログラム': 'Training program', '名古屋大学の紹介記事': 'Nagoya University article', 'ハッカソン': 'Hackathon',
   'NEP公式サイト': 'NEP official site', '受賞インタビュー': 'Winner interview', '技育博2026': 'Geekhaku 2026', 'プロジェクト概要': 'Project summary', '採択の紹介記事': 'Article',
   '優勝の紹介記事': 'Article on the win', '公式サイト': 'Official site', 'ChatGPT公式Instagram': 'ChatGPT on Instagram', '教育家庭新聞': 'Kyoiku Katei Shimbun', '結果の記事': 'Results article',
-  '受賞結果': 'Results', '決勝大会の発表': 'Final announcement', '発表の動画': 'Presentation video', '優勝チームの発表': 'Winner announcement', '開催概要（GitHub）': 'Event overview (GitHub)', '技育博 WingArc1st賞・CARTA賞': 'Geekhaku: WingArc1st Award, CARTA Award', 'チーム紹介の動画': 'Team introduction video', 'インタビュー動画': 'Interview video', '技育展2026': 'Geekten 2026', '最終審査会レポート': 'Final report',
+  '受賞結果': 'Results', '決勝大会の発表': 'Final announcement', '発表の動画': 'Presentation video', '優勝チームの発表': 'Winner announcement', '表彰の紹介記事（note）': 'Article on the awards (note)', '開催概要（GitHub）': 'Event overview (GitHub)', '技育博 WingArc1st賞・CARTA賞': 'Geekhaku: WingArc1st Award, CARTA Award', 'チーム紹介の動画': 'Team introduction video', 'インタビュー動画': 'Interview video', '技育展2026': 'Geekten 2026', '最終審査会レポート': 'Final report',
   '受賞作品まとめ（窓の杜）': 'Winning works (Mado no Mori)', '入選作品': 'Selected works',
 
   // 経歴

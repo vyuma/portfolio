@@ -86,4 +86,7 @@ const inSite = href.startsWith('/');
   /* 一覧の中で使う、ひと回り小さい大きさ */
   .small { --orb: 1rem; gap: 0.875rem; min-height: 2.75rem; margin-top: 0; padding-left: 1.25rem; font-size: var(--text-sm); }
   .small svg { width: 2rem; height: 2rem; padding: 0.45rem; }
+
+  /* 幅の狭いスマホでは詰める。フォントが届く前後で、並んだボタンの段数が変わるのを防ぐ */
+  @media (max-width: 374px) { .small { gap: 0.5rem; } }
 </style>

@@ -33,7 +33,7 @@ const path = `/products/${p.slug}/`;
         <p class="summary">{pick(p.summary)}</p>
         <p class="links">
           {p.url && <OpenButton href={p.url} label={l(`${name}を開く`, `Open ${name}`)} small />}
-          {p.githubUrl && <OpenButton href={p.githubUrl} label={l('GitHubを開く', 'Open GitHub')} small quiet />}
+          {p.githubUrl && <OpenButton href={p.githubUrl} label="GitHub" small quiet />}
         </p>
       </div>
       <dl>

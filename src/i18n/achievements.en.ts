@@ -64,7 +64,7 @@ export const achievementsEn: Record<number, [title: string, description?: string
   425: ['JPHACKS Award Day', 'Advanced to JPHACKS Award Day.', 'Four honors: Special Jury Award, JPHACKS Innovator, CyberAgent Award and Howtelevision Award'],
   426: ['Yumegatari Student Generative AI Contest, final', 'Reached the final.', '3rd place'],
   427: ['C0de Hackathon', 'Took part in the C0de Hackathon.', 'Works Human Intelligence Award'],
-  428: ['Google AI Student Ambassador, Weekly MVP', 'Chosen as Weekly MVP among the official ambassadors.', 'Weekly MVP'],
+  428: ['Google AI Student Ambassador, Weekly MVP', 'Won the app and tool category of the Weekly Challenge with an app that turns phones into glow sticks for a school festival.', 'Weekly MVP'],
   429: ['Geekten, finalist', 'Advanced to the final of Geekten.', 'Finalist'],
   430: ['Guest on Kanameya Campus Jack Radio', 'Appeared as a guest.'],
   431: ['Lightning talk at Matsuriba vol.12', 'Gave a lightning talk.'],

@@ -671,9 +671,9 @@ export const achievements: Achievement[] = [
     id: 428,
     date: new Date(2025, 10),
     title: 'Google AI 公式アンバサダー Weekly MVP',
-    description: 'Google AIの公式アンバサダーとしてWeekly MVPに選出されました。',
-    urlDescription: [],
-    url: [],
+    description: '学園祭でスマホをペンライトにするアプリで、Weekly Challengeのアプリ・ツール開発部門のMVPに選ばれました。',
+    urlDescription: ['表彰の紹介記事（note）'],
+    url: ['https://note.com/e9eef3_/n/nb73eaba394ce'],
     tags: ['AI', 'community'],
     results: 'Weekly MVP選出！',
   },
@@ -1418,7 +1418,7 @@ export const highlightGroups: { title: string; items: Highlight[] }[] = [
     items: [
       { event: '未踏アドバンスト', result: 'IPA 2026年度上期', product: 'Geneon', date: '2026.6', url: 'https://www.ipa.go.jp/jinzai/mitou/advanced/2026first/gaiyou-fj-1.html' },
       { event: 'CIBoG卓越大学院プログラム', result: '名古屋大学', date: '2026.5', url: 'https://cibog.med.nagoya-u.ac.jp/' },
-      { event: 'Google AI 公式学生アンバサダー', result: 'Weekly MVP、Campus MVP', date: '2025.10', url: 'https://blog.google/intl/ja-jp/feed/google-ai/' },
+      { event: 'Google AI 公式学生アンバサダー', result: 'Weekly MVP、Campus MVP', date: '2025.10', url: 'https://note.com/e9eef3_/n/nb73eaba394ce' },
     ],
   },
 ];
