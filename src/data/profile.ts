@@ -66,6 +66,7 @@ export const linkedOrganizations = [
   { name: 'SparVeX', url: 'https://si-fa.net/tag/alumni/' },
   { name: 'Acompany', url: 'https://www.acompany.tech/' },
   { name: 'Glow Tech Nagoya', url: 'https://www.city.nagoya.jp/jigyou/sangyou/1026688/1026777/1034544/1026783.html' },
+  { name: 'Airport', url: 'https://x.com/Airport25973138' },
   { name: '全国自主ゼミサークルの会', url: 'https://sites.google.com/view/national-academic-circles/' },
 ];
 
