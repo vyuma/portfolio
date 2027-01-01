@@ -3,6 +3,7 @@ import piiin from '../assets/products/piiin.jpg';
 import poietra from '../assets/products/poietra.jpg';
 import tokenwar from '../assets/products/tokenwar.jpg';
 import physiquest from '../assets/products/physiquest.jpg';
+import challengeSheet from '../assets/products/challenge-sheet.jpg';
 import vivant from '../assets/products/vivant.jpg';
 
 export interface Product {
@@ -45,6 +46,15 @@ export const products: Product[] = [
     url: 'https://www.physiquest.net/planets',
     githubUrl: 'https://github.com/vyuma/physiquest_animation_generator',
     role: '代表',
+  },
+  {
+    name: '魔法のチャレンジシート',
+    description: '学生が応募できるハッカソンやビジコンを、締切の近い順に探せるサイト。URLを入れるとAIが日程や賞金を読み取ります。名大アントレ部「NueStar」で公開しています。',
+    awards: [],
+    image: challengeSheet,
+    matted: true,
+    url: 'https://nuestar.app/competitions',
+    role: '制作',
   },
   {
     name: 'TOKEN WAR 2026',

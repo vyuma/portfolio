@@ -38,6 +38,13 @@ export const profile = {
   ],
 };
 
+/** 本人のページとして検索エンジンに伝えるもの。画面には出さない */
+export const otherProfiles = [
+  { label: '未踏名鑑', url: 'https://scrapbox.io/mitou-meikan/%E5%9D%8A%E7%94%B0_%E8%A3%95%E7%A3%A8' },
+];
+
+export const nuestar = { name: 'NueStar', url: 'https://nuestar.app' };
+
 export const socials = [
   { id: 'x', label: 'X（旧Twitter）', account: '@yaduya2', url: 'https://x.com/yaduya2' },
   { id: 'github', label: 'GitHub', account: 'vyuma', url: 'https://github.com/vyuma' },

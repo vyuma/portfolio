@@ -47,6 +47,31 @@ const { detailed = false } = Astro.props;
     color: var(--color-text);
     font-size: var(--text-sm);
     font-weight: 500;
+    position: relative;
+    isolation: isolate;
+    transition: color 0.2s;
+  }
+
+  /* カーソルを乗せると蛍光色が左から右へ流れ込み、離すと右へ抜けていく */
+  a::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0.3rem -0.625rem;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, #5cf0ff, #4dffc3 60%, #a8ff78);
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  @keyframes sweep { from { clip-path: inset(0 100% 0 0); } }
+
+  a:focus-visible { color: var(--color-ink); text-decoration: none; }
+  a:focus-visible::before { clip-path: inset(0); transition: none; animation: sweep 0.4s cubic-bezier(0.2, 0, 0, 1); }
+
+  @media (hover: hover) {
+    a:hover { color: var(--color-ink); text-decoration: none; }
+    a:hover::before { clip-path: inset(0); transition: none; animation: sweep 0.4s cubic-bezier(0.2, 0, 0, 1); }
   }
 
   svg { width: 18px; height: 18px; flex-shrink: 0; }
@@ -65,6 +90,10 @@ const { detailed = false } = Astro.props;
     border-bottom: 1px solid var(--color-border);
     font-size: var(--text-xl);
   }
+
+  /* 大きい行では面にせず、下の線にだけ流す */
+  .detailed a::before { inset: auto 0 -2px; height: 3px; }
+  .detailed a:hover, .detailed a:focus-visible { color: var(--color-text); }
 
   .detailed svg { width: 24px; height: 24px; }
 

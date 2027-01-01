@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { achievements, highlightGroups } from '../data/achievements';
 import { articles } from '../data/articles';
 import { products } from '../data/products';
-import { profile, socials } from '../data/profile';
+import { nuestar, otherProfiles, profile, socials } from '../data/profile';
 import { en } from '../i18n/en';
 import { highlightText } from '../data/schema';
 
@@ -22,6 +22,7 @@ export async function GET({ site }: APIContext) {
 - 所属: ${profile.affiliation}（${profile.lab}）
 - 出身: 名古屋大学 理学部物理学科
 - 公式サイト: ${site!.href}
+- 代表を務める団体: [${nuestar.name}（名大アントレ部）](${nuestar.url})
 - English: ${en[profile.summary]} English site: ${url('/en/')}
 
 ## 主な実績
@@ -50,6 +51,7 @@ ${articles.map(a => `- [${a.title}](${a.url}): ${a.description}（${a.site}）`)
 ## 公式アカウント
 
 ${socials.map(s => `- [${s.label}（${s.account}）](${s.url})`).join('\n')}
+${otherProfiles.map(s => `- [${s.label}](${s.url})`).join('\n')}
 `;
   return new Response(text.replaceAll('\u200b', ''), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

@@ -1,7 +1,7 @@
 /** 検索エンジンとAI検索に、誰のサイトかを伝える構造化データ（schema.org）。画面に出している事実だけを載せる */
 import { highlightGroups, type Highlight } from './achievements';
 import { products, type Product } from './products';
-import { profile, socials } from './profile';
+import { nuestar, otherProfiles, profile, socials } from './profile';
 
 const clean = (s: string) => s.replaceAll('\u200b', '');
 const abs = (path: string, site: URL) => new URL(path, site).href;
@@ -29,7 +29,8 @@ export const person = (site: URL, t?: (s: string) => string) => ({
   alumniOf: { '@type': 'CollegeOrUniversity', name: t ? 'Department of Physics, Nagoya University' : '名古屋大学 理学部物理学科' },
   knowsAbout: t ? profile.interests.map(t) : profile.interests,
   award: t ? awardItems.map(h => `${h.date} ${t(h.event)}: ${t(h.result)}`) : awardItems.map(highlightText),
-  sameAs: socials.map(s => s.url),
+  memberOf: { '@type': 'Organization', ...nuestar },
+  sameAs: [...socials, ...otherProfiles].map(s => s.url),
 });
 
 export const website = (site: URL) => ({
