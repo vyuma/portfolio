@@ -4,6 +4,9 @@ import poietra from '../assets/products/poietra.jpg';
 import tokenwar from '../assets/products/tokenwar.jpg';
 import physiquest from '../assets/products/physiquest.jpg';
 import planty from '../assets/products/planty.jpg';
+import sudo from '../assets/products/sudo.png';
+import mrstudy from '../assets/products/mrstudy.jpg';
+import hackathonAgent from '../assets/products/hackathon-agent-stage.jpg';
 import challengeSheet from '../assets/products/challenge-sheet.jpg';
 import vivant from '../assets/products/vivant.jpg';
 
@@ -87,18 +90,25 @@ export const products: Product[] = [
     name: 'SUDO',
     description: '教えたいことを言葉で伝えると、数式が動く解説動画をAIが作る、数学講師のためのアプリ。',
     awards: ['JPHACKS 2025 審査員特別賞・innovator認定・CyberAgent賞・ハウテレビジョン賞・パソナ賞', '技育博 WingArc1st賞・CARTA賞'],
+    image: sudo,
+    notOnTop: true,
+    matted: true,
     githubUrl: 'https://github.com/jphacks/ng_2501',
   },
   {
     name: 'ハッカソン支援エージェント',
     description: 'アイデア出しから技術選定、進行管理まで、ハッカソンの参加者に伴走するAIエージェント。チーム「Plannect」で開発しました。',
     awards: ['Tongali ビジネスプランコンテスト2025 SMBC日興証券賞', '100program 優秀AI賞', '技育展 2025 決勝進出'],
+    image: hackathonAgent,
+    notOnTop: true,
     githubUrl: 'https://github.com/vyuma/hackson_support_agent',
   },
   {
     name: 'MRSTUDY / WebStudy',
     description: 'ポンコツなAI受験生に教えて育てることで、自分の理解が深まる学習アプリ。',
     awards: ['Hack1グランプリ 日テレ賞', '技育博 WingArc1st賞・サイバーエージェント賞'],
+    image: mrstudy,
+    notOnTop: true,
     githubUrl: 'https://github.com/vyuma/web-mrstudy',
   },
   {

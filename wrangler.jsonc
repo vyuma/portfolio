@@ -6,9 +6,14 @@
   // 公開先は独自ドメインだけにする
   "workers_dev": false,
   "preview_urls": false,
-  // ビルド済みのページを配信する。サーバーで動くのは募集一覧（Contests.astro）だけで、Workerの入口はAstroが用意する。
+  // ビルド済みのページを配信する。サーバーで動くのは、募集一覧（Contests.astro）とブログの転送だけ。
   // 言語での自動転送はしない（検索エンジンに日本語のトップを読んでもらうため）
+  // ブログは先にWorkerを通し、元のサイトがある記事を転送する（src/worker.ts）。
+  // ここに書いたURLだけがWorkerに届くので、募集一覧（/_server-islands/）も要る
+  "main": "./src/worker.ts",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/blog/*", "/_server-islands/*"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

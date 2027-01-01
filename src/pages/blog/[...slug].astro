@@ -29,6 +29,7 @@ const readingMinutes = Math.max(1, Math.round((post.body ?? '').length / 500));
 <BaseLayout pageTitle={`${post.data.title} | 坊田裕磨（やづや）`}
   description={post.data.description}
   ogType="article"
+  original={post.data.source?.redirect ? post.data.source.url : undefined}
   crumbs={[['ブログ', '/blog/'], [post.data.title, `/blog/${post.id}/`]]}
   schema={[blogPosting(Astro.site!, `/blog/${post.id}/`, post.data)]}>
   <article class="post">
@@ -41,6 +42,7 @@ const readingMinutes = Math.max(1, Math.round((post.body ?? '').length / 500));
       </div>
       <h1 class="post-title">{post.data.title}</h1>
       <p class="post-desc">{post.data.description}</p>
+      {post.data.source && <p class="post-source">初出：<a class="text-link" href={post.data.source.url} target="_blank" rel="noopener noreferrer">{post.data.source.name}</a>（{d.getFullYear()}年{d.getMonth() + 1}月{d.getDate()}日）{post.data.source.redirect && <br />}{post.data.source.redirect && 'このページは、元の記事が開けないときのための控えです。'}</p>}
       {post.data.tags.length > 0 && (
         <div class="post-tags">
           {post.data.tags.map(tag => (
@@ -130,6 +132,8 @@ const readingMinutes = Math.max(1, Math.round((post.body ?? '').length / 500));
     max-width: none;
   }
 
+  .post-source { margin: var(--space-md) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+
   .post-tags {
     display: flex;
     flex-wrap: wrap;
@@ -172,6 +176,10 @@ const readingMinutes = Math.max(1, Math.round((post.body ?? '').length / 500));
     font-weight: 500;
     margin: var(--space-xl) 0 var(--space-sm);
   }
+
+  .prose :global(h4) { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--text-base); font-weight: 500; }
+  .prose :global(blockquote) { margin: var(--space-lg) 0; padding: var(--space-xs) 0 var(--space-xs) var(--space-lg); border-left: 2px solid var(--color-border); color: var(--color-text-muted); }
+  .prose :global(a) { overflow-wrap: anywhere; }
 
   .prose :global(p) {
     margin: 0 0 var(--space-md);

@@ -20,7 +20,8 @@ export async function GET({ site }: APIContext) {
   const entries: { path: string; lastmod?: Date }[] = [
     ...pages.sort().map(path => ({ path })),
     ...projects.flatMap(p => [`/products/${p.slug}/`, `/en/products/${p.slug}/`]).map(path => ({ path })),
-    ...posts.map(p => ({ path: `/blog/${p.id}/`, lastmod: p.data.updatedDate ?? p.data.pubDate })),
+    // 元のサイトへ転送する記事は載せない
+    ...posts.filter(p => !p.data.source?.redirect).map(p => ({ path: `/blog/${p.id}/`, lastmod: p.data.updatedDate ?? p.data.pubDate })),
     ...tags.map(t => ({ path: `/tags/${t}/` })),
   ];
 

@@ -9,8 +9,9 @@ const { en, l, t } = useLang(Astro.url);
 
 const posts = [
   ...(await getCollection('blog', ({ data }) => !data.draft)).map(p => ({ ...p.data, href: `/blog/${p.id}/`, site: undefined })),
-  ...articles.map(a => ({ ...a, href: a.url })),
+  ...articles.map(a => ({ ...a, href: a.url, source: undefined })),
 ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
+const years = [...new Set(posts.map(p => p.pubDate.getFullYear()))];
 
 function fmtDate(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
@@ -23,29 +24,34 @@ function fmtDate(d: Date) {
     {posts.length === 0 ? (
       <p class="empty">まだ記事がありません。</p>
     ) : (
-      <ul class="post-list">
-        {posts.map(post => (
-          <li class="post-row">
-            <a href={post.href} class="post-link" {...(post.site && { target: '_blank', rel: 'noopener noreferrer' })}>
-              <time class="post-date" datetime={post.pubDate.toISOString()}>
-                {fmtDate(post.pubDate)}
-              </time>
-              <div class="post-main">
-                <h2 class="post-title">{t(post.title)}</h2>
-                <p class="post-desc">{t(post.description)}{post.site && l(`（${post.site}）`, ` (${post.site})`)}</p>
-                {post.tags.length > 0 && (
-                  <div class="post-tags">
-                    {post.tags.map(tag => (
-                      <span class="post-tag">{t(tag)}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <span class="post-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      years.map(year => (
+        <section class="year">
+          <h2>{year}</h2>
+        <ul class="post-list">
+          {posts.filter(p => p.pubDate.getFullYear() === year).map(post => (
+            <li class="post-row">
+              <a href={post.href} class="post-link" {...((post.site || post.source?.redirect) && { target: '_blank', rel: 'noopener noreferrer', 'data-astro-prefetch': 'false' })}>
+                <time class="post-date" datetime={post.pubDate.toISOString()}>
+                  {fmtDate(post.pubDate)}
+                </time>
+                <div class="post-main">
+                  <h3 class="post-title">{t(post.title)}</h3>
+                  <p class="post-desc">{t(post.description)}{post.site && l(`（${post.site}）`, ` (${post.site})`)}{post.source && l(`（${post.source.name}）`, ` (${t(post.source.name)})`)}</p>
+                  {post.tags.length > 0 && (
+                    <div class="post-tags">
+                      {post.tags.map(tag => (
+                        <span class="post-tag">{t(tag)}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <span class="post-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        </section>
+      ))
     )}
 
     <div class="blog-footer">
@@ -56,6 +62,10 @@ function fmtDate(d: Date) {
 </BaseLayout>
 
 <style>
+  .year { margin-top: var(--space-2xl); }
+  .year:first-child { margin-top: 0; }
+  .year h2 { margin: 0 0 var(--space-md); font-size: var(--text-2xl); font-weight: 500; font-variant-numeric: tabular-nums; }
+
   .page-container {
     width: 100%;
     max-width: var(--max-width);

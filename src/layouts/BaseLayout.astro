@@ -10,6 +10,8 @@ interface Props {
   pageTitle?: string;
   description?: string;
   fullWidth?: boolean;
+  /** 元の記事が別のサイトにあるとき、そのURL */
+  original?: string;
   /** 検索結果に出さない */
   noindex?: boolean;
   /** パンくず。トップより下の階層 */
@@ -26,11 +28,12 @@ const {
   description = l('坊田裕磨（やづや / yaduya）は名古屋大学大学院医学系研究科の修士1年、フルスタックエンジニア。2026年度未踏アドバンスト採択。GeneonやPiiiNを開発。', 'Yuma Boda (yaduya / やづや) is a full-stack engineer and first-year master\'s student in medicine at Nagoya University. Selected for MITOU Advanced 2026. Builds Geneon and PiiiN.'),
   fullWidth = false,
   noindex = false,
+  original,
   crumbs = [],
   schema = [],
   ogType = 'website',
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = original ?? new URL(Astro.url.pathname, Astro.site);
 const site = Astro.site!;
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',

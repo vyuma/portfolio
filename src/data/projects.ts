@@ -23,6 +23,8 @@ export interface Project {
   /** 画面の画像（products.ts の image）の代わりに見せる写真 */
   photo?: { src: ImageMetadata; alt: Text };
   /** YouTubeの動画。長い配信は、発表が始まる秒数を start に書く */
+  /** 動画の表紙と同じ絵になるときなど、個別ページに画像を出さない */
+  hideShot?: boolean;
   videos?: { id: string; start?: number; title: Text }[];
   /** 工夫したことなどの箇条書き */
   sections?: { title: Text; items: Text[] }[];
@@ -267,6 +269,28 @@ export const projects: Project[] = [
     sources: [
       { label: ['JPHACKS Innovatorと審査員特別賞の一覧', 'JPHACKS Innovators and Special Jury Awards (Japanese)'], url: 'https://jphacks.com/2025/result/innovator/' },
       { label: ['JPHACKS 2025 企業賞の一覧', 'JPHACKS 2025 company awards (Japanese)'], url: 'https://jphacks.com/2025/result/company/' },
+    ],
+  },
+  {
+    slug: 'mrstudy',
+    name: 'MRSTUDY / WebStudy',
+    tagline: ['キャラクターと一緒に勉強するMRアプリ', 'Study with a character in mixed reality'],
+    summary: ['MRSTUDYは、キャラクターと通話しながら勉強し、終わったらその日の内容を教えてあげることで復習できる学習アプリです。WebアプリとMRグラスを組み合わせています。', 'MRSTUDY is a study app: you work on a call with a character, then review the day by teaching it what you learned. It combines a web app with mixed-reality glasses.'],
+    credit: ['坊田裕磨（やづや）がチームで開発しました。', 'Built by Yuma Boda (yaduya) with a team.'],
+    body: [
+      ['「友達と一緒に勉強する」体験を、ひとりの部屋でもできるようにしたアプリです。勉強中は、画面の中のキャラクターと通話をつないだまま進めます。', 'It brings the feeling of studying with a friend to a room of your own. While you work, you stay on a call with a character on screen.'],
+      ['勉強が終わると、キャラクターから「勉強教えて」とメッセージが届きます。MRグラスをかけると、キャラクターが自分の部屋に現れ、今日の内容を質問してきます。答えるうちに復習になり、続けるほど親密度が上がります。', 'When you finish, the character messages you: “teach me what you studied.” Put on the glasses and it appears in your room and asks about the day. Answering becomes your review, and you grow closer the more you keep at it.'],
+      ['Web版では、タイマーで勉強時間を測り、終わったあとに3Dキャラクターと学んだ内容について話せます。', 'In the web version, you time your study session and then talk about what you learned with a 3D character.'],
+    ],
+    awards: [
+      { date: '2025.12', event: ['技育博 2025 vol.5', 'Geekhaku 2025 vol.5'], result: ['WingArc1st賞・サイバーエージェント賞', 'WingArc1st Award, CyberAgent Award'], url: 'https://geek.supporterz.jp/geekhaku/2025' },
+      { date: '2025.6', event: ['Hack-1グランプリ 2025', 'Hack-1 Grand Prix 2025'], result: ['日テレ賞', 'Nippon TV Award'], url: 'https://www.iii.u-tokyo.ac.jp/research/20250725report' },
+    ],
+    githubUrl: 'https://github.com/vyuma/web-mrstudy',
+    hideShot: true,
+    videos: [{ id: 'CABc6CY4Op0', title: ['MRSTUDYの紹介動画', 'MRSTUDY introduction (Japanese)'] }],
+    sources: [
+      { label: ['Hack-1グランプリ2025の開催レポート（東京大学 情報学環）', 'Hack-1 Grand Prix 2025 report (University of Tokyo, Japanese)'], url: 'https://www.iii.u-tokyo.ac.jp/research/20250725report' },
     ],
   },
   {
