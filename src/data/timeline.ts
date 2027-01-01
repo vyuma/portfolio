@@ -75,7 +75,7 @@ export const timeLines: TimeLine[] = [
     {
         id:6,
         date: new Date(2024,7),
-        title:"学生アイディアファクトリー",
+        title:"学生アイデアファクトリー",
         description:"学習のための心理学とAIと教育を合わせたアプリケーションを作成しました。",
         urlDescription:["プロジェクト","発表ポスター"],
         url:["https://si-fa.net/report/report2024/","https://si-fa.net/report-elements/report2024/20240025.pdf"],

@@ -168,7 +168,7 @@ export const achievements: Achievement[] = [
   {
     id: 6,
     date: new Date(2024, 5),
-    title: '学生アイディアファクトリー 採択',
+    title: '学生アイデアファクトリー 採択',
     description: '学習のための心理学とAIと教育を合わせたアプリケーションを作成しました。',
     urlDescription: ['プロジェクト', '発表ポスター'],
     url: ['https://si-fa.net/report/report2024/', 'https://si-fa.net/report-elements/report2024/20240025.pdf'],
@@ -440,8 +440,8 @@ export const achievements: Achievement[] = [
   {
     id: 406,
     date: new Date(2025, 3),
-    title: '学生アイディアファクトリー 学生委員に就任',
-    description: '学生アイディアファクトリーの学生委員になりました。',
+    title: '学生アイデアファクトリー 学生委員に就任',
+    description: '学生アイデアファクトリーの学生委員になりました。',
     urlDescription: [],
     url: [],
     tags: ['community', 'leadership'],
@@ -600,8 +600,8 @@ export const achievements: Achievement[] = [
   {
     id: 422,
     date: new Date(2025, 9),
-    title: '学生アイディアファクトリー 最終プレゼン 学生委員',
-    description: '学生アイディアファクトリーの最終プレゼンに学生委員として参加しました。',
+    title: '学生アイデアファクトリー 最終プレゼン 学生委員',
+    description: '学生アイデアファクトリーの最終プレゼンに学生委員として参加しました。',
     urlDescription: ['開催レポート'],
     url: ['https://si-fa.net/report/report2025/'],
     tags: ['community', 'leadership'],
@@ -902,8 +902,8 @@ export const achievements: Achievement[] = [
   {
     id: 518,
     date: new Date(2026, 2),
-    title: '学生アイディアファクトリー スポンサー交流会・学生交流会 出席',
-    description: '学生アイディアファクトリーのスポンサー交流会・学生交流会に出席しました。',
+    title: '学生アイデアファクトリー スポンサー交流会・学生交流会 出席',
+    description: '学生アイデアファクトリーのスポンサー交流会・学生交流会に出席しました。',
     urlDescription: [],
     url: [],
     tags: ['community'],
@@ -1082,8 +1082,8 @@ export const achievements: Achievement[] = [
   {
     id: 536,
     date: new Date(2026, 6),
-    title: '学生アイディアファクトリー サマーキャンプ 実行委員',
-    description: '学生アイディアファクトリーのサマーキャンプ実行委員を務めました。',
+    title: '学生アイデアファクトリー サマーキャンプ 実行委員',
+    description: '学生アイデアファクトリーのサマーキャンプ実行委員を務めました。',
     urlDescription: ['開催報告'],
     url: ['https://si-fa.net/news/si-fa2026-sc-report/'],
     tags: ['community', 'leadership'],

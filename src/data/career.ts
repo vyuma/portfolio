@@ -106,8 +106,8 @@ export const careers: CareerEntry[] = [
   },
   {
     startDate: new Date(2025, 3),
-    title: '学生アイディアファクトリー 学生委員',
-    organization: '学生アイディアファクトリー',
+    title: '学生アイデアファクトリー 学生委員',
+    organization: '学生アイデアファクトリー',
     category: 'role',
   },
   {
@@ -126,8 +126,8 @@ export const careers: CareerEntry[] = [
   },
   {
     startDate: new Date(2026, 6),
-    title: '学生アイディアファクトリー サマーキャンプ 実行委員',
-    organization: '学生アイディアファクトリー',
+    title: '学生アイデアファクトリー サマーキャンプ 実行委員',
+    organization: '学生アイデアファクトリー',
     category: 'role',
   },
 
