@@ -76,7 +76,7 @@ export const en: Record<string, string> = {
   'SFプロトタイプハッカソン 2025 デザイン賞': 'Sci-Fi Prototyping Hackathon 2025: Design Award',
   'JPHACKS 2023 BFTスポンサー賞': 'JPHACKS 2023: BFT Sponsor Award',
   'Tongali ビジネスプランコンテスト2026 tongali賞 3位・海外チャレンジ賞': 'Tongali Business Plan Contest 2026: 3rd place, Overseas Challenge Award',
-  'Tongali STAPS 優秀賞': 'Tongali STAPS: Excellence Award',
+  'STAPS 優秀賞': 'STAPS: Excellence Award', '愛知県': 'Aichi Prefecture',
 
   // 主な実績
   '優勝': '1st place', '入賞': 'Awards', 'ビジネス': 'Business', '採択': 'Programs',

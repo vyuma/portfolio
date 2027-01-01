@@ -113,7 +113,7 @@ export const achievementsEn: Record<number, [title: string, description?: string
   541: ['OpenAI DevDay 2026', 'Attended OpenAI\'s developer conference in San Francisco.'],
   542: ['Lightning talk at the MITOU camp, Mt. Takao'],
   543: ['Lightning talk at STECH FES 2026', 'Talked about my visit to OpenAI DevDay.'],
-  544: ['Tongali STAPS', 'Joined as a member of the team behind I-arm, a robotic prosthetic arm.', 'Excellence Award'],
+  544: ['STAPS', 'Joined as a member of the team behind I-arm, a robotic prosthetic arm.', 'Excellence Award'],
   545: ['Yumegatari Student Generative AI Contest, final', '', '2nd place'],
   546: ['Tongali Doctoral Program, route 3', '', 'Selected'],
   547: ['jogi hack', '', 'Excellence Award and DMM Award'],

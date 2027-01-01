@@ -367,7 +367,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 2),
     title: 'GTIE SEP 2025 成果報告会 ピッチ オーディエンス賞 3位',
-    url: 'https://gtie.jp/',
+    url: 'https://gtie-ee.com/news/sep2025-final-report/',
     organization: 'GTIE',
     description: 'Tokyo Innovation Baseでピッチ',
     category: 'award',
@@ -382,9 +382,9 @@ export const careers: CareerEntry[] = [
   },
   {
     startDate: new Date(2026, 9),
-    title: 'Tongali STAPS 優秀賞',
+    title: 'STAPS 優秀賞',
     url: 'https://stationai.co.jp/staps',
-    organization: 'Tongali',
+    organization: '愛知県',
     description: 'ロボット義手「I-arm」のチームメンバーとして参加',
     category: 'award',
   },

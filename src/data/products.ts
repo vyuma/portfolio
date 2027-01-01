@@ -110,7 +110,7 @@ export const products: Product[] = [
   {
     name: 'I-arm',
     description: 'ロボットによる義手。',
-    awards: ['Tongali ビジネスプランコンテスト2026 tongali賞 3位・海外チャレンジ賞', 'Tongali STAPS 優秀賞'],
+    awards: ['Tongali ビジネスプランコンテスト2026 tongali賞 3位・海外チャレンジ賞', 'STAPS 優秀賞'],
     role: 'メンバー',
   },
 ];
