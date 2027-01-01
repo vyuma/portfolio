@@ -3,6 +3,7 @@ import piiin from '../assets/products/piiin.jpg';
 import poietra from '../assets/products/poietra.jpg';
 import tokenwar from '../assets/products/tokenwar.jpg';
 import physiquest from '../assets/products/physiquest.jpg';
+import planty from '../assets/products/planty.jpg';
 import challengeSheet from '../assets/products/challenge-sheet.jpg';
 import vivant from '../assets/products/vivant.jpg';
 
@@ -73,6 +74,13 @@ export const products: Product[] = [
     url: 'https://vivant.tv/',
   },
   {
+    name: 'planty',
+    description: '地球儀に思い出を「花」として植え、世界中の人と分かち合うサービス。',
+    awards: ['SFプロトタイプハッカソン 2025 デザイン賞'],
+    image: planty,
+    url: 'https://planty.shakenokiri.me/',
+  },
+  {
     name: 'ハッカソン支援エージェント',
     description: 'アイデア出しから技術選定、進行管理まで、ハッカソンの参加者に伴走するAIエージェント。チーム「Plannect」で開発しました。',
     awards: ['Tongali ビジネスプランコンテスト2025 SMBC日興証券賞', '100program 優秀AI賞', '技育展 2025 決勝進出'],
@@ -91,9 +99,10 @@ export const products: Product[] = [
     githubUrl: 'https://github.com/vyuma/mathgirl',
   },
   {
-    name: 'Anima Link / planty',
-    description: 'センサーの値をAIが読み解き、植物の状態を言葉にして伝えるIoTプロダクト。',
-    awards: ['SFプロトタイプハッカソン 2024 優勝・プログラミング賞', 'SFプロトタイプハッカソン 2025 デザイン賞'],
+    name: 'Anima Link',
+    description: '地図で見つけた動物とAIで話しながら、行き先を決めない旅を楽しむアプリ。',
+    awards: ['SFプロトタイプハッカソン 2024 優勝・プログラミング賞'],
+    url: 'https://mobility-adventure.shakenokiri.me/search',
   },
   {
     name: 'ねむりチャット',

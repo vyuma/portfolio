@@ -23,7 +23,7 @@ export async function GET({ site }: APIContext) {
 - 所属: ${profile.affiliation}（${profile.lab}）
 - 出身: 名古屋大学 理学部物理学科
 - 公式サイト: ${site!.href}
-- 代表を務める団体: [${nuestar.name}（名大アントレ部）](${nuestar.url})
+- 代表を務める団体: [${nuestar.name}（名大アントレ部）](${nuestar.url}): ${projects.find(p => p.org)!.org!.body[1][0]}
 - English: ${en[profile.summary]} English site: ${url('/en/')}
 
 ## 主な実績

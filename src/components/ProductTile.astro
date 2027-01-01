@@ -30,7 +30,7 @@ const detail = projectPath(product.name);
     {product.awards.length > 0 && (
       <ul class="awards">{product.awards.map(a => <li>{t(a)}</li>)}</ul>
     )}
-    {(product.url || product.githubUrl) && (
+    {(product.url || product.githubUrl || detail) && (
       <p class="links">
         {product.url && <OpenButton href={product.url} label={l(`${product.name}を開く`, `Open ${t(product.name)}`)} small />}
         {detail && <OpenButton href={to(detail)} label={l('詳しく見る', 'Details')} small quiet />}

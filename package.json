@@ -11,6 +11,7 @@
     "deploy:redirect": "wrangler deploy -c redirect/wrangler.jsonc"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.11",
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.5"
   },

@@ -39,12 +39,13 @@ export const en: Record<string, string> = {
   'Claude CodeやCodexで1年に使ったトークン数を診断し、ポスターとランキングにするサイト。': 'A site that adds up the tokens you used in a year with Claude Code and Codex, and turns them into a poster and a ranking.',
   'ドラマ『VIVANT』の「任務成果報告」画面で自分の報告書を作れる、非公式ファンサイト。': 'An unofficial fan site for the TV drama VIVANT, where you make your own "mission report" screen.',
   '魔法のチャレンジシート': 'Magic Challenge Sheet',
+  '地図で見つけた動物とAIで話しながら、行き先を決めない旅を楽しむアプリ。': 'An app for journeys without a destination, talking through AI with animals you find on the map.',
+  '地球儀に思い出を「花」として植え、世界中の人と分かち合うサービス。': 'A service for planting memories as flowers on a globe and sharing them with people around the world.',
   '学生が応募できるハッカソンやビジコンを、締切の近い順に探せるサイト。URLを入れるとAIが日程や賞金を読み取ります。名大アントレ部「NueStar」で公開しています。': 'A site for finding hackathons and business contests open to students, sorted by deadline. Enter a URL and AI reads the dates and prizes. Published by NueStar, the entrepreneurship club at Nagoya University.',
   'ハッカソン支援エージェント': 'Hackathon Support Agent',
   'アイデア出しから技術選定、進行管理まで、ハッカソンの参加者に伴走するAIエージェント。チーム「Plannect」で開発しました。': 'An AI agent that supports hackathon teams from brainstorming to choosing technology and managing progress. Built by team Plannect.',
   'ポンコツなAI受験生に教えて育てることで、自分の理解が深まる学習アプリ。': 'A study app where you deepen your own understanding by teaching a clumsy AI student.',
   '3Dキャラクターの「アリス」と声で会話しながら勉強を進められる学習サポートアプリ。': 'A study app where you learn by talking with Alice, a 3D character.',
-  'センサーの値をAIが読み解き、植物の状態を言葉にして伝えるIoTプロダクト。': 'An IoT product in which AI reads sensor values and puts how a plant is doing into words.',
   'ねむりチャット': 'Nemuri Chat',
   '「ねむりちゃん」と文字や音声で話せるチャットアプリ。v3まで作り続けています。': 'An app for chatting with Nemuri-chan by text or voice, now in its third version.',
   'ITエンジニアの働きすぎをAIで検知し、健康管理を助けるアプリ。': 'An app that uses AI to detect when engineers overwork, and helps them look after their health.',
@@ -107,7 +108,7 @@ export const en: Record<string, string> = {
   'ワークショップ': 'Workshop', '登壇プログラム': 'Program', '研修プログラム': 'Training program', '名古屋大学の紹介記事': 'Nagoya University article', 'ハッカソン': 'Hackathon',
   'NEP公式サイト': 'NEP official site', '受賞インタビュー': 'Winner interview', '技育博2026': 'Geekhaku 2026', 'プロジェクト概要': 'Project summary', '採択の紹介記事': 'Article',
   '優勝の紹介記事': 'Article on the win', '公式サイト': 'Official site', 'ChatGPT公式Instagram': 'ChatGPT on Instagram', '教育家庭新聞': 'Kyoiku Katei Shimbun', '結果の記事': 'Results article',
-  '受賞結果': 'Results', '決勝大会の発表': 'Final announcement', '配信アーカイブ': 'Stream archive', '技育展2026': 'Geekten 2026', '最終審査会レポート': 'Final report',
+  '受賞結果': 'Results', '決勝大会の発表': 'Final announcement', '発表の動画': 'Presentation video', '優勝チームの発表': 'Winner announcement', 'チーム紹介の動画': 'Team introduction video', 'インタビュー動画': 'Interview video', '技育展2026': 'Geekten 2026', '最終審査会レポート': 'Final report',
   '受賞作品まとめ（窓の杜）': 'Winning works (Mado no Mori)', '入選作品': 'Selected works',
 
   // 経歴

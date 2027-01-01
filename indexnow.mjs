@@ -7,7 +7,7 @@ const SITE = 'https://bodayuma.com';
 const LIST = new URL('./.wrangler/indexnow.json', import.meta.url);
 
 const urls = xml => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replaceAll('&amp;', '&'));
-const local = path => readFile(new URL(`./dist${path}`, import.meta.url), 'utf8');
+const local = path => readFile(new URL(`./dist/client${path}`, import.meta.url), 'utf8');
 const live = async url => {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000), redirect: 'manual' });
   return res.ok ? res.text() : '';

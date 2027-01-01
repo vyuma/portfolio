@@ -289,7 +289,7 @@ export const careers: CareerEntry[] = [
   {
     startDate: new Date(2026, 6),
     title: 'IVS SPIKATHON 優勝',
-    url: 'https://adlab.lne.st/2026/07/27/advance-lab-kataiwaspikathon/',
+    url: 'https://prtimes.com/main/html/rd/p/000000046.000092044.html',
     organization: 'IVS',
     description: 'IVS 2026にてチーム「AIer」でSPIKATHON優勝',
     category: 'award',

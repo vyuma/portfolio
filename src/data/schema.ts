@@ -52,15 +52,16 @@ export const breadcrumb = (site: URL, home: string, homePath: string, ...items: 
 });
 
 /** プロダクトの個別ページ */
-export const projectSchema = (site: URL, p: Project, en: boolean) => ({
+export const projectSchema = (site: URL, p: Project, en: boolean, name: string) => ({
   '@type': 'CreativeWork',
   '@id': abs(`/products/${p.slug}/#product`, site),
-  name: p.name,
+  name,
   description: p.summary[en ? 1 : 0],
-  url: p.url,
+  ...(p.url && { url: p.url }),
   mainEntityOfPage: abs(`${en ? '/en' : ''}/products/${p.slug}/`, site),
   ...(p.githubUrl && { sameAs: p.githubUrl }),
-  award: p.awards.map(a => `${a.date} ${a.event[en ? 1 : 0]} ${a.result[en ? 1 : 0]}`),
+  ...(p.awards.length && { award: p.awards.map(a => `${a.date} ${a.event[en ? 1 : 0]} ${a.result[en ? 1 : 0]}`) }),
+  ...(p.org && { publisher: { '@type': 'Organization', name: p.org.name, url: p.org.url, description: p.org.body[0][en ? 1 : 0] } }),
   contributor: { '@id': abs('/#person', site) },
   subjectOf: p.sources.map(s => ({ '@type': 'WebPage', name: s.label[en ? 1 : 0], url: s.url })),
 });
