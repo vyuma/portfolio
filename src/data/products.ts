@@ -12,6 +12,8 @@ export interface Product {
   description: string;
   awards: string[];
   image?: ImageMetadata;
+  /** 画像があっても、トップページには載せない */
+  notOnTop?: boolean;
   /** 画面が暗いプロダクトは、明るい台紙の上に載せて見せる */
   matted?: boolean;
   /** 公開中のサイト */
@@ -42,7 +44,7 @@ export const products: Product[] = [
   {
     name: 'Physiquest',
     description: 'アニメーションと教科書攻略、掲示板で、物理学を体感しながら学べる無料のプラットフォーム。',
-    awards: ['Tongali アイディアピッチコンテスト 3冠（優秀賞・海外チャレンジ賞・野村證券賞）', 'Tongali インド研修 ピッチコンテスト 1st place', 'LINEヤフー Open Hack U 最優秀賞・Happy Hacking賞', '100program Social Impact賞', '技育博 DeNA賞・CARTA賞', 'Hack with AI 優秀賞', 'JPHACKS 2025 審査員特別賞・innovator認定・CyberAgent賞・ハウテレビジョン賞・パソナ賞（SUDO）'],
+    awards: ['Tongali アイディアピッチコンテスト 3冠（優秀賞・海外チャレンジ賞・野村證券賞）', 'Tongali インド研修 ピッチコンテスト 1st place', 'LINEヤフー Open Hack U 最優秀賞・Happy Hacking賞', '100program Social Impact賞', '技育博 DeNA賞・CARTA賞', 'Hack with AI 優秀賞'],
     image: physiquest,
     url: 'https://www.physiquest.net/planets',
     githubUrl: 'https://github.com/vyuma/physiquest_animation_generator',
@@ -78,7 +80,14 @@ export const products: Product[] = [
     description: '地球儀に思い出を「花」として植え、世界中の人と分かち合うサービス。',
     awards: ['SFプロトタイプハッカソン 2025 デザイン賞'],
     image: planty,
+    notOnTop: true,
     url: 'https://planty.shakenokiri.me/',
+  },
+  {
+    name: 'SUDO',
+    description: '教えたいことを言葉で伝えると、数式が動く解説動画をAIが作る、数学講師のためのアプリ。',
+    awards: ['JPHACKS 2025 審査員特別賞・innovator認定・CyberAgent賞・ハウテレビジョン賞・パソナ賞'],
+    githubUrl: 'https://github.com/jphacks/ng_2501',
   },
   {
     name: 'ハッカソン支援エージェント',

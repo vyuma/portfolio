@@ -234,6 +234,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'sudo',
+    name: 'SUDO',
+    tagline: ['数学講師のための動画生成アプリ', 'A video generator for math teachers'],
+    summary: ['SUDOは、教えたいことを言葉で伝えると、数式が動く解説動画をAIが作るアプリです。JPHACKS 2025で、審査員特別賞やJPHACKS Innovator認定など5つの賞を受けました。', 'SUDO is an app that turns a math teacher\'s words into an explainer video with moving equations. It received five honors at JPHACKS 2025, including the Special Jury Award and JPHACKS Innovator.'],
+    team: ['あにます！', 'あにます！ (Animasu)'],
+    credit: ['坊田裕磨（やづや）がチーム「あにます！」で開発しました。', 'Built by Yuma Boda (yaduya) in team Animasu.'],
+    body: [
+      ['塾で数学を教える中で、式の意味が分からないまま丸暗記してしまう生徒を多く見たことが、開発のきっかけです。', 'It began with teaching math at a cram school and seeing many students memorize formulas without understanding them.'],
+      ['教える順番や強調したいところ、生徒のつまずきを普段の言葉で伝えると、その意図に沿った動画ができます。紙や黒板では伝えにくい図形の変形や関数の動きを、授業や個別の質問にすぐ使えます。', 'Describe the order, the points to stress and where students get stuck, and it makes a video to match. Shapes and functions that are hard to show on paper can be used right away in class or for individual questions.'],
+    ],
+    sections: [
+      { title: ['技術の工夫', 'How it works'], items: [
+        ['AIエージェントが、数学アニメーション用のライブラリ「Manim」のコードを書き、検査、実行、エラーの修正までを自動で繰り返します。', 'An AI agent writes code for Manim, a math animation library, then checks it, runs it and fixes errors on its own.'],
+        ['生成されたコードは、実行する前に危険な処理がないかを確かめます。', 'Generated code is checked for dangerous operations before it runs.'],
+        ['編集では変わる部分だけを書き換え、速さと費用を抑えています。', 'Edits rewrite only the parts that change, which keeps it fast and inexpensive.'],
+        ['意味の近い動画を検索して、ほかの人が作った動画も活用できます。', 'Search finds videos with a similar meaning, so videos made by others can be reused.'],
+      ] },
+    ],
+    awards: [
+      { date: '2025.11', event: ['JPHACKS 2025 Award Day', 'JPHACKS 2025 Award Day'], result: ['審査員特別賞・JPHACKS Innovator認定', 'Special Jury Award, JPHACKS Innovator'], url: 'https://jphacks.com/2025/result/innovator/' },
+      { date: '2025.11', event: ['JPHACKS 2025 企業賞', 'JPHACKS 2025 company awards'], result: ['CyberAgent賞・ハウテレビジョン賞', 'CyberAgent Award, Howtelevision Award'], url: 'https://jphacks.com/2025/result/company/' },
+      { date: '2025.10', event: ['JPHACKS 2025 Hack Day 名古屋会場', 'JPHACKS 2025 Hack Day Nagoya'], result: ['パソナ賞', 'Pasona Award'], url: 'https://jphacks.com/2025/hackday/ng/' },
+    ],
+    githubUrl: 'https://github.com/jphacks/ng_2501',
+    videos: [
+      { id: 'iyhTQFKciaY', title: ['SUDOの紹介動画', 'SUDO introduction (Japanese)'] },
+      { id: 'piaNsc6ilBI', title: ['JPHACKS 2025 Award Dayのインタビュー', 'Interview at JPHACKS 2025 Award Day (Japanese)'] },
+    ],
+    sources: [
+      { label: ['JPHACKS Innovatorと審査員特別賞の一覧', 'JPHACKS Innovators and Special Jury Awards (Japanese)'], url: 'https://jphacks.com/2025/result/innovator/' },
+      { label: ['JPHACKS 2025 企業賞の一覧', 'JPHACKS 2025 company awards (Japanese)'], url: 'https://jphacks.com/2025/result/company/' },
+    ],
+  },
+  {
     slug: 'hackathon-support-agent',
     name: 'ハッカソン支援エージェント',
     tagline: ['ハッカソンの開発に伴走するAI', 'AI that works alongside hackathon teams'],

@@ -12,7 +12,7 @@ import { useLang } from '../i18n';
 
 const { en, l, t, to } = useLang(Astro.url);
 
-const shown = products.filter(p => p.image);
+const shown = products.filter(p => p.image && !p.notOnTop);
 const story = [
   { when: l('2022年から2026年', '2022 to 2026'), title: l('物理学', 'Physics'), text: l('名古屋大学 理学部物理学科。計算生物物理研究室で、生物物理学を研究しました。', 'Department of Physics, Nagoya University. I studied biophysics in the computational biophysics lab.') },
   { when: l('2026年から', 'Since 2026'), title: l('医学', 'Medicine'), text: l('名古屋大学大学院 医学系研究科 修士1年。データ駆動生物学研究室で、意思決定系の研究をしています。', 'First-year master\'s student at the Graduate School of Medicine, Nagoya University. I study decision-making in a data-driven biology lab.') },
