@@ -53,6 +53,7 @@ export const linkedOrganizations = [
   { name: 'アプリ開発団体 jack', url: 'https://www.jackapp.jp/' },
   { name: 'GDGoC Nagoya', url: 'https://gdg.community.dev/gdg-on-campus-nagoya-university-nagoya-japan/' },
   { name: 'STECH', url: 'https://stech.jinnen.co.jp/' },
+  { name: 'TAIR', url: 'https://adjoining-yuzu-a03.notion.site/TAIR-7116efca02e24f70b74dbf634c40a516' },
   { name: '一般社団法人未踏', url: 'https://www.mitou.org/index.html' },
   { name: 'MeltingHack', url: 'https://melting-hack.tokyo/' },
   { name: 'JPHACKS', url: 'https://jphacks.com/' },
