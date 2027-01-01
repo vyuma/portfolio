@@ -51,6 +51,7 @@ export const linkedOrganizations = [
   nuestar,
   { name: 'Physiquest', url: 'https://www.physiquest.net' },
   { name: 'アプリ開発団体 jack', url: 'https://www.jackapp.jp/' },
+  { name: 'GDGoC Nagoya', url: 'https://gdg.community.dev/gdg-on-campus-nagoya-university-nagoya-japan/' },
   { name: 'STECH', url: 'https://stech.jinnen.co.jp/' },
   { name: '一般社団法人未踏', url: 'https://www.mitou.org/index.html' },
   { name: 'MeltingHack', url: 'https://melting-hack.tokyo/' },
