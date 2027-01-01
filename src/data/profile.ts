@@ -29,7 +29,8 @@ export const profile = {
     'Acompany Fellow Membership',
     "MIRAI CREATOR'Z",
     '学生アイディアファクトリー2026 実行委員',
-    'SuperVeX（学生アイディアファクトリー学生団体）',
+    'SparVeX（学生アイディアファクトリー学生団体）',
+    '学術サーバー（名大の自主ゼミ団体）創設者',
     '全国自主ゼミサークルの会 現顧問',
     'Google AI 公式学生アンバサダー 2025',
     'Airport（OICX）',
@@ -57,6 +58,8 @@ export const linkedOrganizations = [
   { name: '100program', url: 'https://100program.jp/' },
   { name: "MIRAI CREATOR'Z", url: 'https://web.mirai-creatorz.com/list' },
   { name: '学生アイディアファクトリー', url: 'https://si-fa.net/' },
+  { name: '学術サーバー', url: 'https://gakusabanu.github.io/gakusaba/' },
+  { name: '全国自主ゼミサークルの会', url: 'https://sites.google.com/view/national-academic-circles/' },
 ];
 
 export const socials = [
