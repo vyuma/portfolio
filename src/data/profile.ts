@@ -62,6 +62,10 @@ export const linkedOrganizations = [
   { name: '学生アイディアファクトリー', url: 'https://si-fa.net/' },
   { name: 'Google AI 公式学生アンバサダー', url: 'https://blog.google/intl/ja-jp/feed/google-ai/' },
   { name: '学術サーバー', url: 'https://gakusabanu.github.io/gakusaba/' },
+  { name: '北大心理ゼミ / 北大未来開拓クラブ', url: 'https://miraikaitaku.com/' },
+  { name: 'SparVeX', url: 'https://si-fa.net/tag/alumni/' },
+  { name: 'Acompany', url: 'https://www.acompany.tech/' },
+  { name: 'Glow Tech Nagoya', url: 'https://www.city.nagoya.jp/jigyou/sangyou/1026688/1026777/1034544/1026783.html' },
   { name: '全国自主ゼミサークルの会', url: 'https://sites.google.com/view/national-academic-circles/' },
 ];
 

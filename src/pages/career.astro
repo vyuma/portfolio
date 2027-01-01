@@ -6,7 +6,9 @@ import { linkedOrganizations, profile } from '../data/profile';
 import { useLang } from '../i18n';
 
 const { l, t } = useLang(Astro.url);
-const organizations = profile.organizations.map(o => ({ label: t(o), url: linkedOrganizations.find(x => o.startsWith(x.name))?.url }));
+// リンクのあるものを先に並べる
+const organizations = profile.organizations.map(o => ({ label: t(o), url: linkedOrganizations.find(x => o.startsWith(x.name))?.url }))
+  .sort((a, b) => Number(!a.url) - Number(!b.url));
 ---
 <BaseLayout pageTitle={l('経歴・プロフィール | 坊田裕磨（やづや）', 'Career and profile | Yuma Boda (yaduya)')}
   description={l(
